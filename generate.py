@@ -681,10 +681,24 @@ h2 a:hover {{ text-decoration: underline; }}
   .back-to-top {{ background: #f5f5f7; color: #000; }}
 }}
 /* 图表放大弹窗样式 */
-.chart-modal-content {{ position: fixed; top: 10vh; left: 2vw; width: 96vw; height: 80vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
+.modal-overlay {{ position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; display: none; opacity: 0; transition: opacity .25s; }}
+.modal-overlay.show {{ display: block; opacity: 1; }}
+.chart-modal-content {{ position: fixed; top: 8vh; left: 2vw; width: 96vw; height: 84vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
 .chart-modal-content.show {{ display: flex; transform: scale(1); opacity: 1; }}
-.chart-modal-body {{ padding: 10px; flex: 1; position: relative; min-height: 0; }}
-@media (prefers-color-scheme: dark) {{ .chart-modal-content {{ background: #1c1c1e; }} }}
+.modal-header {{ display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; }}
+.modal-header h2 {{ margin: 0; font-size: 15px; font-weight: 600; color: #1d1d1f; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.modal-header button {{ flex: 0 0 auto; border: none; background: #f2f2f7; color: #6e6e73; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; line-height: 32px; text-align: center; cursor: pointer; padding: 0; }}
+.modal-header button:active {{ background: #e5e5ea; }}
+.chart-modal-hint {{ font-size: 11px; color: #98989d; text-align: center; padding: 0 12px 4px; }}
+.chart-modal-body {{ padding: 0 8px 8px; flex: 1; position: relative; min-height: 0; display: flex; flex-direction: column; }}
+.chart-modal-scroll {{ flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; cursor: grab; }}
+.chart-modal-scroll::-webkit-scrollbar {{ height: 4px; }}
+.chart-modal-scroll::-webkit-scrollbar-thumb {{ background: rgba(0,0,0,0.18); border-radius: 2px; }}
+.chart-modal-inner {{ position: relative; height: 100%; width: 100%; }}
+/* 全屏（安卓/桌面）与 iPhone 伪全屏 */
+.chart-modal-content:fullscreen, .chart-modal-content:-webkit-full-screen, .chart-modal-content.pseudo-fs {{ top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; transform: none; }}
+.chart-modal-content:fullscreen .chart-modal-hint, .chart-modal-content:-webkit-full-screen .chart-modal-hint, .chart-modal-content.pseudo-fs .chart-modal-hint {{ display: none; }}
+@media (prefers-color-scheme: dark) {{ .chart-modal-content {{ background: #1c1c1e; }} .modal-header h2 {{ color: #f5f5f7; }} .modal-header button {{ background: #2c2c2e; color: #98989d; }} .modal-overlay {{ background: rgba(0,0,0,0.7); }} }}
 
 /* ==== UI 轻量优化 ==== */
 .summary {{ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
@@ -742,10 +756,16 @@ h2 a:hover {{ text-decoration: underline; }}
 <div class="chart-modal-content" id="chart-modal-content">
   <div class="modal-header">
     <h2 id="chart-modal-title">图表放大</h2>
-    <button class="close-btn" onclick="closeChartModal()">✕</button>
+    <button id="chart-fs-btn" onclick="toggleChartFullscreen()" title="全屏 / 横屏">⛶</button>
+    <button onclick="closeChartModal()">✕</button>
   </div>
+  <div class="chart-modal-hint" id="chart-modal-hint">🔄 点 ⛶ 全屏横屏看；也可左右拖动平移</div>
   <div class="chart-modal-body">
-    <canvas id="chart-modal-canvas"></canvas>
+    <div class="chart-modal-scroll" id="chart-modal-scroll">
+      <div class="chart-modal-inner" id="chart-modal-inner">
+        <canvas id="chart-modal-canvas"></canvas>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -966,6 +986,92 @@ document.addEventListener('DOMContentLoaded', () => {{
   setTimeout(lazyRenderCharts, 500);
 }});
 let modalChartInstance = null;
+let modalCfgRef = null;
+let modalFullscreen = false;
+let modalResizeTimer = null;
+
+function canElementFullscreen(el) {{
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen);
+}}
+
+function isSmallScreen() {{
+  return window.innerWidth < 820;
+}}
+
+// 按「数据点数量 × 每点最小宽度」决定画布宽度，超出可视宽度就横向滚动
+function applyModalLayout() {{
+  const cfg = modalCfgRef;
+  const scroll = document.getElementById('chart-modal-scroll');
+  const inner = document.getElementById('chart-modal-inner');
+  if (!cfg || !scroll || !inner) return;
+  const avail = scroll.clientWidth || (window.innerWidth - 24);
+  const n = (cfg.labels || []).length || 12;
+  const per = isSmallScreen() ? 22 : 13;
+  inner.style.width = Math.max(avail, n * per) + 'px';
+  if (modalChartInstance) modalChartInstance.resize();
+}}
+
+async function enterChartFullscreen() {{
+  const el = document.getElementById('chart-modal-content');
+  if (canElementFullscreen(el)) {{
+    try {{ el.requestFullscreen ? await el.requestFullscreen() : el.webkitRequestFullscreen(); }} catch (e) {{}}
+  }} else {{
+    // iPhone Safari / 微信：不支持元素全屏，退化为铺满视口
+    el.classList.add('pseudo-fs');
+  }}
+  modalFullscreen = true;
+  try {{ if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }} catch (e) {{}}
+  clearTimeout(modalResizeTimer);
+  modalResizeTimer = setTimeout(applyModalLayout, 350);
+}}
+
+async function exitChartFullscreen() {{
+  try {{ if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }} catch (e) {{}}
+  try {{
+    if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }} catch (e) {{}}
+  document.getElementById('chart-modal-content').classList.remove('pseudo-fs');
+  modalFullscreen = false;
+  clearTimeout(modalResizeTimer);
+  modalResizeTimer = setTimeout(applyModalLayout, 250);
+}}
+
+function toggleChartFullscreen() {{
+  if (modalFullscreen) exitChartFullscreen();
+  else enterChartFullscreen();
+}}
+
+document.addEventListener('fullscreenchange', () => {{
+  if (!(document.fullscreenElement || document.webkitFullscreenElement) && modalChartInstance) {{
+    modalFullscreen = false;
+    clearTimeout(modalResizeTimer);
+    modalResizeTimer = setTimeout(applyModalLayout, 250);
+  }}
+}});
+
+window.addEventListener('resize', () => {{
+  if (!modalChartInstance) return;
+  clearTimeout(modalResizeTimer);
+  modalResizeTimer = setTimeout(applyModalLayout, 150);
+}});
+
+// 桌面端：按住拖动平移
+(function () {{
+  const scroll = document.getElementById('chart-modal-scroll');
+  if (!scroll) return;
+  let down = false, startX = 0, startLeft = 0;
+  scroll.addEventListener('mousedown', e => {{
+    if (scroll.scrollWidth <= scroll.clientWidth) return;
+    down = true; startX = e.pageX; startLeft = scroll.scrollLeft; scroll.style.cursor = 'grabbing';
+  }});
+  scroll.addEventListener('mousemove', e => {{
+    if (down) scroll.scrollLeft = startLeft - (e.pageX - startX);
+  }});
+  ['mouseup', 'mouseleave'].forEach(ev => scroll.addEventListener(ev, () => {{
+    down = false; scroll.style.cursor = 'grab';
+  }}));
+}})();
 
 function openChartModal(chartId, title) {{
   document.getElementById('chart-modal-overlay').classList.add('show');
@@ -975,6 +1081,7 @@ function openChartModal(chartId, title) {{
 
   const originalCfg = macroData[chartId.replace('chart-', '')];
   if (!originalCfg) return;
+  modalCfgRef = originalCfg;
 
   if (modalChartInstance) {{
     modalChartInstance.destroy();
@@ -1054,9 +1161,21 @@ function openChartModal(chartId, title) {{
   }}
 
   modalChartInstance = new Chart(canvas.getContext('2d'), config);
+
+  const hint = document.getElementById('chart-modal-hint');
+  if (hint) {{
+    hint.innerText = canElementFullscreen(document.getElementById('chart-modal-content'))
+      ? '🔄 点 ⛶ 全屏横屏看；也可左右拖动平移'
+      : '🔄 全屏后请手动把手机横过来；可左右拖动平移';
+  }}
+
+  // 手机上点开即自动全屏并尝试锁横屏（iPhone 走伪全屏，靠手动旋转）
+  if (isSmallScreen()) enterChartFullscreen();
+  else applyModalLayout();
 }}
 
 function closeChartModal() {{
+  if (modalFullscreen) exitChartFullscreen();
   document.getElementById('chart-modal-overlay').classList.remove('show');
   document.getElementById('chart-modal-content').classList.remove('show');
   document.body.style.overflow = '';
@@ -1064,6 +1183,7 @@ function closeChartModal() {{
     modalChartInstance.destroy();
     modalChartInstance = null;
   }}
+  modalCfgRef = null;
 }}
 </script>
 </body>
