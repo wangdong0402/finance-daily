@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30 05:47",
+  "updated": "2026-11-30 14:06",
   "periods": {
     "20d": {
       "inflow": [
@@ -135,11 +135,6 @@
           "main_net": 8.26
         },
         {
-          "name": "电网设备",
-          "change": 0.0,
-          "main_net": 8.26
-        },
-        {
           "name": "白色家电",
           "change": 0.0,
           "main_net": 6.52
@@ -158,6 +153,11 @@
           "name": "港口航运",
           "change": 0.0,
           "main_net": 4.69
+        },
+        {
+          "name": "饮料制造",
+          "change": 0.0,
+          "main_net": 4.21
         }
       ],
       "outflow": [
@@ -214,8 +214,110 @@
       ]
     },
     "5d": {
-      "inflow": [],
-      "outflow": []
+      "inflow": [
+        {
+          "name": "通信设备",
+          "change": 0.0,
+          "main_net": 83.76
+        },
+        {
+          "name": "半导体",
+          "change": 0.0,
+          "main_net": 30.88
+        },
+        {
+          "name": "元件",
+          "change": 0.0,
+          "main_net": 27.66
+        },
+        {
+          "name": "汽车零部件",
+          "change": 0.0,
+          "main_net": 24.31
+        },
+        {
+          "name": "消费电子",
+          "change": 0.0,
+          "main_net": 23.0
+        },
+        {
+          "name": "文化传媒",
+          "change": 0.0,
+          "main_net": 19.19
+        },
+        {
+          "name": "自动化设备",
+          "change": 0.0,
+          "main_net": 18.94
+        },
+        {
+          "name": "电池",
+          "change": 0.0,
+          "main_net": 18.02
+        },
+        {
+          "name": "通用设备",
+          "change": 0.0,
+          "main_net": 16.69
+        },
+        {
+          "name": "银行",
+          "change": 0.0,
+          "main_net": 16.43
+        }
+      ],
+      "outflow": [
+        {
+          "name": "工程机械",
+          "change": 0.0,
+          "main_net": -5.96
+        },
+        {
+          "name": "保险",
+          "change": 0.0,
+          "main_net": -4.81
+        },
+        {
+          "name": "电力",
+          "change": 0.0,
+          "main_net": -4.39
+        },
+        {
+          "name": "白酒",
+          "change": 0.0,
+          "main_net": -4.21
+        },
+        {
+          "name": "汽车整车",
+          "change": 0.0,
+          "main_net": -3.1
+        },
+        {
+          "name": "钢铁",
+          "change": 0.0,
+          "main_net": -2.33
+        },
+        {
+          "name": "煤炭开采加工",
+          "change": 0.0,
+          "main_net": -1.59
+        },
+        {
+          "name": "小家电",
+          "change": 0.0,
+          "main_net": -0.98
+        },
+        {
+          "name": "油气开采及服务",
+          "change": 0.0,
+          "main_net": -0.96
+        },
+        {
+          "name": "家居用品",
+          "change": 0.0,
+          "main_net": -0.83
+        }
+      ]
     }
   }
 }
