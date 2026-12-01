@@ -1,7 +1,207 @@
 {
-  "updated": "2026-11-30T14:04:17.283303+00:00",
-  "count": 135,
+  "updated": "2026-12-01T00:02:45.768397+00:00",
+  "count": 117,
   "items": [
+    {
+      "title": "Anthropic CEO提出AI立法五项原则，称已推迟下一代模型训练至少六周",
+      "link": "https://www.jiemian.com/article/15393075.html",
+      "summary": "当地时间11月30日，Anthropic首席执行官达里奥·阿莫代伊发布文章《我们必须控制前沿AI发展速度》，提出前沿AI立法的五项原则，包括风险评估、强制测试与审计、设立嵌入式评估人员、限制AI递归自我改进速度，以及控制前沿AI发展节奏。阿莫代伊同时披露，Anthropic已采取多项自主措施：将下一代模型预训练时间从原定11月推迟至明年1月，至少延后六周，以加强模型权重安全和对齐能力；将部分技术人员转向安全与监控项目，并开始对新训练模型实施14天等待期，在此期间不将其用于提升未来模型的能力。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:45:02+00:00"
+    },
+    {
+      "title": "美联储12月加息25个基点的概率为94.1%",
+      "link": "https://www.jiemian.com/article/15393066.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:34:52+00:00"
+    },
+    {
+      "title": "伊朗高官：若美重启战争将引发“最严重经济危机”",
+      "link": "https://www.jiemian.com/article/15393056.html",
+      "summary": "据美国有线电视新闻网11月30日报道，伊朗最高国家安全委员会秘书雷扎伊警告说，如果美国总统特朗普重启与伊朗的战争，将会引发美国“本世纪最严重的经济危机”。雷扎伊在接受美国有线电视新闻网独家采访时说，“美国经济的命脉如今就在我们脚下”，伊朗将打击美国企业在中东地区建设的数据中心。他说，“届时美国将爆发本世纪最严重的经济危机，其严重程度甚至会超过1929年的危机”，“美国资本市场将遭遇大规模崩盘……美国没有哪个家庭的投资和财富能够幸免”。（新华社）",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:33:29+00:00"
+    },
+    {
+      "title": "中方呼吁尽快重振“两国方案”，实现真正全面停火",
+      "link": "https://www.jiemian.com/article/15393045.html",
+      "summary": "中国常驻联合国代表傅聪11月30日在安理会巴以问题公开会上发言，呼吁在加沙实现真正的全面停火。傅聪说，去年11月安理会通过第2803号决议，要求各方秉持善意，毫不拖延地执行停火。一年过去了，加沙局势并未得到根本改善，和平愿景仍然遥不可及。中方敦促有关各方，特别是以色列展现政治意愿，全面履行停火协议，实现真正的持久停火。傅聪指出，巴勒斯坦问题是21世纪最大的历史不公。“两国方案”是解决巴勒斯坦问题的正确途径。国际社会应当锚定“两国方案”大方向，采取不可逆的行动，维护巴勒斯坦问题的政治解决前景。要坚持“巴人治巴”原则，推进约旦河西岸治理和加沙战后重建。（央视新闻）",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:31:58+00:00"
+    },
+    {
+      "title": "界面早报 | 我国对部分腿式机器人相关物项实施出口管制；11月份205款国产网络游戏获批",
+      "link": "https://www.jiemian.com/article/15392628.html",
+      "summary": "奈雪的茶回应网传创始人资不抵税：不实信息；Anthropic发布格密码学研究论文，称尚未对现实安全系统构成威胁；安理会就下任联合国秘书长遴选举行第十轮意向性投票，追平史上最多次数；美股收盘：三大指数集体收涨、存储股集体大涨，英伟达11月累跌超25%、苹果月线五连涨。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:31:12+00:00"
+    },
+    {
+      "title": "两融新规落地首日一线观察，投资者关注点转向账户实操",
+      "link": "https://www.jiemian.com/article/15393040.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:30:33+00:00"
+    },
+    {
+      "title": "海尔智家大白电全球布局新增量",
+      "link": "https://www.jiemian.com/article/15390694.html",
+      "summary": "面对内外市场压力，海尔智家大白电一边以持续变革巩固存量市场份额，一边前置布局全球产能，以制造能力为基石，打开全球新增量。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:30:00+00:00"
+    },
+    {
+      "title": "黄仁勋被质询",
+      "link": "https://www.jiemian.com/article/15393018.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:29:31+00:00"
+    },
+    {
+      "title": "思科携手AWS推出AI智能体安全运营解决方案",
+      "link": "https://www.jiemian.com/article/15393017.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:28:33+00:00"
+    },
+    {
+      "title": "国际油价11月暴跌近21%",
+      "link": "https://www.jiemian.com/article/15393011.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:27:58+00:00"
+    },
+    {
+      "title": "Jim Cramer says Anthropic's stock rebound 'changes everything' for the market",
+      "link": "https://www.cnbc.com/2026/11/30/jim-cramer-anthropic-stock-rebound-ai-market.html",
+      "summary": "The rebound in Anthropic shares changes everything for the AI trade, CNBC's Jim Cramer said Monday.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T23:27:29+00:00"
+    },
+    {
+      "title": "券商12月“金股”密集出炉，三大方向投资机遇获重视",
+      "link": "https://www.jiemian.com/article/15392997.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:27:19+00:00"
+    },
+    {
+      "title": "金价强劲反弹，产业链公司多举措应对波动",
+      "link": "https://www.jiemian.com/article/15392990.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:26:57+00:00"
+    },
+    {
+      "title": "AWS推出Quick AI原生办公工具，新增文档、表格及演示文稿功能",
+      "link": "https://www.jiemian.com/article/15393006.html",
+      "summary": "当地时间11月30日，亚马逊云科技（AWS）宣布升级AI办公平台AWS Quick，推出AI原生文档、表格和演示文稿工具Quick Docs、Quick Sheets及Quick Slides，并新增行业专用AI资源目录、主动式助手和语音交互功能，进一步整合企业日常办公应用与AI智能体。Quick Docs预计12月开放预览，Quick Sheets和Quick Slides计划于2027年1月开放预览。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:26:06+00:00"
+    },
+    {
+      "title": "三星争取成为亚马逊、谷歌下一代服务器CPU第二供应商，目标2028年量产",
+      "link": "https://www.jiemian.com/article/15392981.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:21:30+00:00"
+    },
+    {
+      "title": "【钛晨报】中国发布伦理指引规范智能机器人研发；中国对部分腿式机器人相关物项实施出口管制；大摩最新发声：新一轮上涨行情开启，应提高周期股以及高风险股票配置比例",
+      "link": "https://www.tmtpost.com/8223572.html",
+      "summary": "生物制造产业发展“十五五”规划发布；品胜旗舰店已下架全部充电宝；奈雪的茶回应网传创始人资不抵税：为不实信息；腾讯混元研究员谭旭加入智元机器人？智元：目前没有更多信息透露；DeepSeek招聘AI Agent方向实习生及全职员工；特朗普透露英伟达将推出两款全新芯片；Anthropic首席执行官：已将下一代模型的预训练推迟了至少六周；“2026中国企业500强”发布，千亿级企业扩容；12月5日起国内航线燃油附加费调整",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-11-30T23:20:00+00:00"
+    },
+    {
+      "title": "OpenAI限制研究人员利用AI开展可能破解加密技术的研究",
+      "link": "https://www.jiemian.com/article/15392980.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-11-30T23:18:34+00:00"
+    },
+    {
+      "title": "CNBC's The China Connection newsletter: World after Nvidia",
+      "link": "https://www.cnbc.com/2026/11/30/cnbcs-the-china-connection-newsletter-world-after-nvidia.html",
+      "summary": "China's artificial intelligence companies now have greater urgency to adhere to Beijing's self-sufficiency push.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T23:00:01+00:00"
+    },
+    {
+      "title": "Democrats slam House intelligence panel leadership's exclusion from Huang interview",
+      "link": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+      "summary": "Nvidia CEO Jensen Huang and company general counsel Tim Teter are due for transcribed interviews before House panels this week.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T22:34:10+00:00"
+    },
+    {
+      "title": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
+      "link": "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
+      "summary": "The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T22:02:52+00:00"
+    },
+    {
+      "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+      "link": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+      "summary": "\"We're looking seriously at a challenge\" of Trump's new tariff plans, Liberty Justice Center Chairman and CEO Sara Albrecht told CNBC.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T22:00:35+00:00"
+    },
+    {
+      "title": "Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs",
+      "link": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+      "summary": "Anthropic CEO Dario Amodei published an essay outlining five principles that could serve as a basis for potential AI legislation.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T21:16:20+00:00"
+    },
+    {
+      "title": "Netflix taps seasoned WBD execs for new film label",
+      "link": "https://www.cnbc.com/2026/11/30/netflix-pam-abdy-mike-de-luca-film-label.html",
+      "summary": "A month after departing Warner Bros. Discovery following the merger into Skydance, Pam Abdy and Mike De Luca have landed at Netflix.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-11-30T20:58:36+00:00"
+    },
+    {
+      "title": "U.S. crude oil posts biggest monthly loss since March 2020",
+      "link": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
+      "summary": "Brent and WTI are on track to fall sharply in November, ending a four-month run of monthly gains.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T20:13:09+00:00"
+    },
+    {
+      "title": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+      "link": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
+      "summary": "There have been growing questions about OPEC's stability and cohesion after the United Arab Emirates, previously a core member, exited the group in May.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T19:55:38+00:00"
+    },
     {
       "title": "跨境赌博防治条例",
       "link": "https://www.gov.cn/zhengce/content/202611/content_7087643.htm",
@@ -11,124 +211,92 @@
       "published": "2026-11-30T19:04:00+00:00"
     },
     {
-      "title": "土耳其净外储告急，央行变相加息300基点，黄金储备再受关注",
-      "link": "https://wallstreetcn.com/articles/3787008",
-      "summary": "土耳其正再度陷入外汇危机。央行净外汇资产跌破零，被迫通过技术手段实施变相加息，而此前四个月累计降息400基点的政策操作，如今看来代价高昂。 上周四， 土耳其央行（TCMB）悄然暂停一周期回购拍卖，将银行融资渠道推向利率走廊上限的隔夜窗口，实际融资成本从36%跳升至39%，相当于变相加息300基点。 整个过程没有会议，没有投票，没有声明。 原本押注12月10日央行降息100基点的交易员，已几乎全面撤回相关押注。 高盛土耳其经济学家Clemens Grafe在研究报告中指出，TCMB净外汇资产（扣除掉期后）已于11月25日跌破零，而今年1月29日这一数字还高达821亿美元， 至上周三已变为负7亿美",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:46:36+00:00"
+      "title": "AI has helped crack the No. 1 problem in math. What now?",
+      "link": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK’s Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the Fields Medal (the most pres",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-11-30T18:19:07+00:00"
     },
     {
-      "title": "Anthropic下一代模型训练至少推迟6周，CEO呼吁加强监管",
-      "link": "https://wallstreetcn.com/articles/3787010",
-      "summary": "在全球人工智能公司竞相推进模型迭代之际，Anthropic正在主动放慢部分前沿AI研发进程，以加强安全和网络防护。 当地时间周一， Anthropic首席执行官达里奥·阿莫代伊（Dario Amodei）在一篇最新文章中披露，公司已经推迟多项重要研发项目。 其中， 下一代AI模型的训练计划至少推迟六周，从原定的11月延后至明年1月；部分前沿模型的发布也将暂缓，直至建立更严格的滥用防护措施。 消息公布后，纳指100指数期货涨幅快速收窄，Anthropic美股盘前涨幅收窄至3.8%。 阿莫代伊同时披露，Anthropic已经发现并修复了超过1.8万个内部安全问题，并计划在新训练完成的前沿模型投入使",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:43:32+00:00"
+      "title": "王胜利拆解ID.AURA T6热销：一年后还能稳定过万才算“立住”",
+      "link": "http://www.eeo.com.cn/2026/1201/1108402.shtml",
+      "summary": "在国内新能源乘用车渗透率达到67.5%、合资份额跌破30%的背景下，ID.AURA T6的成绩被业界视为合资阵营少见的一场“翻身仗”。",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-11-30T18:10:18+00:00"
     },
     {
-      "title": "如果AI周期转向，投资者需要下调多少预期？",
-      "link": "https://wallstreetcn.com/articles/3787007",
-      "summary": "AI基础设施投资热潮持续推高相关股票估值，但随着费城半导体指数（SOX）较高点下跌40%，市场对AI泡沫破裂的担忧日益升温。 据追风交易台，伯恩斯坦（Bernstein）分析师Daniel Zhu在最新报告中系统测算了AI周期转向情景下的下行空间，并给出了各公司受损程度的量化排序。 在熊市情景下， 伯恩斯坦预计2027年超大规模云厂商资本支出将降至约8000亿美元，较当前市场共识的1.5万亿美元大幅缩水。 这一测算基于两个核心假设：AI基础设施建设瓶颈从半导体供应转向熟练劳动力，以及半导体价格涨幅全面回吐。 在覆盖的七家公司中，受冲击程度从高到低依次为： Lumentum、Coherent、C",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:27:14+00:00"
+      "title": "11月份我国制造业运行整体平稳",
+      "link": "http://www.eeo.com.cn/2026/1201/1108401.shtml",
+      "summary": "11月30日，国家统计局服务业调查中心和中国物流与采购联合会发布数据显示，11月份，制造业采购经理指数（PMI）为49.4%，比10月份上升0.1个百分点；非制造业商务活动指数为49.7%，与10月份持平；综合PMI产出指数为50.0%，比10月份上升0.3个百分点。 中国物流信息中心分析师文韬对《证券日报》记者表示，11月份，我国制造业运行整体平稳，部分基础原材料细分行业虽因季节性因素转入淡季，但消费旺季带动了部分高技术制造业...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-11-30T17:26:34+00:00"
     },
     {
-      "title": "大摩：MLCC市场规模五年翻倍，村田还有六成上涨空间",
-      "link": "https://wallstreetcn.com/articles/3787000",
-      "summary": "AI算力需求正将一场新的增长浪潮推向电子元器件行业 。随着数据中心建设持续扩张，服务器对高性能、多层陶瓷电容器（MLCC）的需求快速增长，加之产品小型化、高容量化趋势持续推进，这个长期被视为成熟产业的市场，正在迎来新一轮景气周期。 据追风交易台，11月29日，摩根士丹利发布最新日本电子元器件行业研究报告，预计全球MLCC市场规模将从2025年的146.7亿美元增长至2030年的316.6亿美元，五年间扩大至目前的2.16倍。仅2026年，市场规模就有望增长28.6%，达到188.6亿美元。 在这一轮产业扩张中，日本电子元器件巨头村田制作所（Murata）成为大摩最看好的标的。大摩给予村田「增持",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:19:30+00:00"
+      "title": "资管信托新规施行在即 银行理财非标投资模式生变",
+      "link": "http://www.eeo.com.cn/2026/1201/1108400.shtml",
+      "summary": "距离《资产管理信托管理办法》（以下简称《办法》）正式施行还有一个月时间，银行理财投资非标资产的传统模式正迎来调整。 为贯彻落实中央金融工作会议精神，规范信托公司资产管理业务发展，今年10月份，国家金融监督管理总局制定了《办法》，自2027年1月1日起施行。 广银理财相关部门负责人对《证券日报》记者表示，《办法》中有两条规定对银行理财影响最直接：一是单家理财子投资单只非标信托不得超过50%，非标信...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-11-30T17:26:23+00:00"
     },
     {
-      "title": "三星计划明年1月公开展示首款人形机器人",
-      "link": "https://wallstreetcn.com/articles/3786983",
-      "summary": "三星正将技术布局延伸至人形机器人，试图在半导体和智能手机之外寻找新的增长引擎。 据报道援引知情人士透露， 三星上周已向董事会展示一款人形机器人原型机，并计划于明年1月在美国国际消费类电子产品展览会（CES）上首次公开亮相 ，正式进入这一由特斯拉、宇树科技、波士顿动力等企业参与的赛道。 在首尔机器人研发中心的演示中，这款机器人展示了全身控制能力，以及通过手臂和手部抓取、操控物体的能力。不过，原型机的实际作业能力和商业化前景仍有待验证，三星能否将现有技术积累转化为具备市场竞争力的机器人产品，仍是关键考验。 从折叠屏技术到灵巧手研发 三星正在将智能手机领域积累的精密制造技术应用于机器人研发。今年7月",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:17:31+00:00"
+      "title": "现金流承压算力布局向“准”而行",
+      "link": "http://www.eeo.com.cn/2026/1201/1108399.shtml",
+      "summary": "■袁传玺 从已披露的三季报来看，港股头部互联网企业资本开支集体攀升至高位。腾讯第三季度现金口径资本开支651亿元，同比增长225%；阿里同期资本开支504.77亿元，同比增长60%，而其2025年公布的三年超3800亿元AI（人工智能）与云基础设施建设计划，规模将超过其过去十年在AI与云基础设施上的投入总和；投入节奏相对审慎的百度，第二季度资本开支也曾达到约114亿元，同比增长约200%，第三季度回落至约73亿元。 资本...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-11-30T17:26:16+00:00"
     },
     {
-      "title": "AI驱动黑客攻击激增！网络安全公司应接不暇、已无力接收新客户",
-      "link": "https://wallstreetcn.com/articles/3787005",
-      "summary": "AI驱动的黑客攻击正在将全球网络安全行业推向极限。据路透社对16家网络安全与保险机构的调查， 10月网络入侵事件普遍激增，多数公司报告的同比增幅在30%至100%之间，部分机构因应急响应能力不足，已开始拒绝新客户。 这一轮冲击与可自主执行复杂、长期任务的AI智能体工具普及密切相关，业内将其称为“黑色十月”。10月29日，就在以色列网络安全公司Sygnia Consulting拒绝多家受害企业求助的同一天，加密货币交易所Binance也遭遇60亿美元资产被盗事件。 网络安全企业已明显感受到压力。云安全公司Wiz称，疑似入侵调查请求增长三倍；Palo Alto Networks表示，攻击激增正在造",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:16:23+00:00"
+      "title": "Here’s what you need to know about AI’s potential threat to encryption",
+      "link": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+      "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-11-30T16:40:30+00:00"
     },
     {
-      "title": "零跑押注家庭第二辆车，争夺增购市场",
-      "link": "https://wallstreetcn.com/articles/3787004",
-      "summary": "零跑正在同时争取家庭车库里的不同位置。 零跑汽车高级副总裁兼首席运营官徐军在近日广州车展上的媒体沟通会上向华尔街见闻等表示，“家里有大车，再添置一台精品车”将成为重要购车场景，Lafa和A系列正是围绕这一判断布局。 在广州车展上，零跑推出全新Lafa5官方指导价10.58万至13.18万元，限时优惠价10.28万至12.88万元。上市一周年，这款掀背车的全球累计销量已接近8万辆。国内改款之外，它还将以海外名称B05进入西班牙生产体系。 这些动作发生在零跑产品线快速扩张的阶段。公司既经营家庭用车，也进入更紧凑、更强调个人使用的市场，试图在不同用途之间扩大品牌覆盖。 这一布局也让零跑的产品扩张有了",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T12:51:11+00:00"
+      "title": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+      "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
+      "summary": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-11-30T15:26:52+00:00"
     },
     {
-      "title": "小车卖出规模之后，萤火虫寻找利润空间",
-      "link": "https://wallstreetcn.com/articles/3787003",
-      "summary": "萤火虫正在尝试延长一款车的生意。 萤火虫在广州车展期间宣布，完成第10万辆交付。萤火虫品牌营销负责人、NIO Life业务负责人浦洋在沟通会上向华尔街见闻等透露，萤火虫“并不是一个毛利很好的产品”。与此同时，他提出要长期打磨这款车，继续拓展设计和衍生版本。 围绕现有车型，萤火虫也展开一系列产品动作，第七款特别版“片刻流金”登上展台，咖啡车、移动DJ车等改装作品集中展示，halo寻光系列首款车型“栖息地”则在此前亮相挪威。 品牌持续增加设计版本和使用场景，也开始将这些产品带到海外。 这些动作共同指向一个经营问题，在不持续增加全新车型的情况下，如何让同一款车覆盖更多消费者，并保持销售活力。 这对萤",
-      "source": "华尔街见闻",
+      "title": "广西将高质量推进城市更新 推动闲置资产盘活利用",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740331.shtml",
+      "summary": "中新网南宁11月30日电 (黄诗谊 林浩)11月30日，广西壮族自治区住房和城乡建设厅介绍，近日，广西壮族自治区人民政府印发《广西城市更新“十五五”规划》(以下简称《规划》)，围绕培育新动能、营造高品质生活空间、绿色低碳转型、增强安全韧性、传承八桂文化、提升治理能力等六大领域系统部署重点任务。",
+      "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-11-30T12:45:27+00:00"
+      "published": "2026-11-30T14:39:43+00:00"
     },
     {
-      "title": "亚马逊自研芯片的野心：在英伟达的地盘上分一杯羹",
-      "link": "https://wallstreetcn.com/articles/3786999",
-      "summary": "亚马逊正把自研AI芯片从“自用”推向“外卖”，试图在英伟达主导的AI算力市场撕开一道口子。 这是一场以数十亿美元计的豪赌，成败取决于它能否说服外部客户相信，Trainium不只是“便宜替代品”。 亚马逊CEO Andy Jassy在上月的财报电话会上首次明确表态， 公司将启动一项数十亿美元规模的业务，向其他企业出售自研AI芯片。 此前，高管们对这一计划只是暗示。亚马逊创始人Jeff Bezos认为，这项新业务有望成为亚马逊的 “第四大支柱” ，与Prime会员、在线商城和AWS并列。 负责芯片与AI模型业务的Peter DeSantis在媒体采访中表示， Bezos“可能只是把我们一直低调在说",
-      "source": "华尔街见闻",
+      "title": "银川推出40余项冬季文旅活动 邀游客乐享塞上暖冬",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740326.shtml",
+      "summary": "中新网银川11月30日电 (记者 李佩珊)11月30日，“冬日有约·畅游银川”2026-2027银川市冬季文旅活动媒体通气会在银川“城市之眼”人文会客厅举行。银川市文化旅游广电局携手银川文旅集团及多家核心景区集中对外推介冬季文旅大餐，围绕活动安排、惠民福利、服务保障等内容进行通报，诚邀各地游客走进银川，感受塞上暖冬独特魅力。",
+      "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-11-30T12:10:03+00:00"
+      "published": "2026-11-30T14:30:06+00:00"
     },
     {
-      "title": "中东供应恢复、全球过剩预期升温，油价或迎六月以来首个月度下跌",
-      "link": "https://wallstreetcn.com/articles/3786997",
-      "summary": "中东原油出口恢复与OPEC+产量政策分歧交织，全球石油供应过剩预期升温，国际油价11月或迎来6月以来首次月度下跌。 随着中东出口逐步恢复，市场对供应宽松和库存累积的担忧重新升温，油价本月累计跌幅已接近20%。 尽管地缘冲突仍对供应构成扰动，但市场定价逻辑正从供应中断风险转向供应过剩预期。 与此同时，OPEC+内部的产量分歧进一步增加了中期供应政策的不确定性。周日举行的会议未能就明年产量目标的关键依据达成协议。伊拉克对一项生产能力评估结果提出质疑，而该评估将直接影响成员国未来的产量基准。沙特、俄罗斯及其他成员国表示，将继续磋商并评估市场形势，暂未敲定新的产量安排。 OPEC+称，新的产量基准将在",
-      "source": "华尔街见闻",
+      "title": "广西有色金属及关键金属产业绿色转型迈入快车道",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740321.shtml",
+      "summary": "中新网南宁11月30日电 (陈秋霞 蒋雪林 王伟臣)广西壮族自治区第十三次党代会近日在南宁举行。会议披露，广西创新设立并高标准建设南丹关键金属高质量发展综合试验区(简称南丹试验区)，有色金属及关键金属产业绿色转型迈入快车道。",
+      "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-11-30T11:48:34+00:00"
+      "published": "2026-11-30T14:25:48+00:00"
     },
     {
-      "title": "大摩Wilson：投资者对美联储加息担忧过头了，应立即抄底美股",
-      "link": "https://wallstreetcn.com/articles/3786996",
-      "summary": "摩根士丹利策略师团队认为， 投资者应当立即买入美股，而不是等待美联储政策不确定性消散 。该团队由Michael Wilson领衔，其核心判断是： 市场对美联储加息幅度的定价过高，而金融条件已经收紧至2022年水平，这将迫使央行在明年转向更宽松的货币政策路径。 “ 我们认为牛市的下一阶段正在开启， ”Wilson团队在最新报告中写道。他们建议当下增持周期股以及部分人工智能相关标的，并点名博通（Broadcom）和Alphabet。 这一表态出现在美股经历剧烈抛售之后。由于担忧美联储为遏制高于目标的通胀而被迫持续加息，市场情绪明显承压。目前掉期交易员已定价到明年3月前将有两次加息。 Wilson团",
-      "source": "华尔街见闻",
+      "title": "金饰克价涨破1100元！业内人士提醒→",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740316.shtml",
+      "summary": "11月30日，国内金饰价格重新站上1100元/克关口。国内主流品牌足金饰品价格较上个交易日普遍上调约10元/克，集中报价在1103元/克附近。金饰克价此前经历一轮大幅回调，从年初高点1700元/克以上一度跌至千元附近，本次反弹后较11月中旬低点有所修复。",
+      "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-11-30T11:44:35+00:00"
-    },
-    {
-      "title": "特朗普：以色列组建新政府前不应袭击伊朗",
-      "link": "https://wallstreetcn.com/articles/3786993",
-      "summary": "中东局势再现新变数，后续走向仍存不确定性。据 新华社 援引美国媒体11月30日报道， 美国总统特朗普认为，以色列在组建新政府之前不应对伊朗发动新的打击 据报道，特朗普上周日晚间接受媒体采访时表示，以色列应先明确由谁组建政府，再考虑对伊朗采取军事行动。这一表态与以色列总理内塔尼亚胡推动恢复对伊打击的诉求存在分歧，也使其面临的政治压力进一步增加。 目前，内塔尼亚胡领导的是看守政府，其执政地位仍存在不确定性。特朗普此前也多次表示，计划在新年之后再决定对伊朗问题的下一步行动。短期内，以色列政府组建进展及美国政策取向，将成为影响局势的重要变量。 特朗普要求以色列先组建新政府，再考虑对伊打击 特朗普在接受",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T11:19:08+00:00"
-    },
-    {
-      "title": "Situational Awareness合伙人信中的66张图表：Anthropic、RSI与AI交易的未来",
-      "link": "https://wallstreetcn.com/articles/3786989",
-      "summary": "11月24日，前OpenAI研究员Leopold Aschenbrenner创办的投资机构Situational Awareness LP（以下简称“SALP”）发布第五封投资者信。信件讨论了AI技术进步、投资机会，以及基金经历大幅亏损后的调整。 Aschenbrenner曾在OpenAI超级对齐团队工作，2024年发表的文章《Situational Awareness》，讨论通用人工智能、算力建设和超级智能的发展路径。基金于同年11月开始运作，将对AI技术的判断应用于公开市场和非上市公司投资。 按照信中披露， 基金初始净资产略高于1亿美元，2026年初超过40亿美元，到6月底又增长近十倍，其",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T10:56:23+00:00"
-    },
-    {
-      "title": "六大行“注资”股市有了大结果：股票回购增持贷款签约超6300亿元",
-      "link": "https://wallstreetcn.com/articles/3786992",
-      "summary": "银行体系“驰援”股市的通道正在顺畅运作。 11月2日，央行会同金融监管总局、证监会召开支持资本市场两项工具座谈会，明确将股票回购增持贷款由阶段性安排转为长期制度性安排。 11月4日，政策迅速落地，回购增持再贷款利率由1.25%下调至1%，参与银行由原本21家全国性银行，扩大至26家。 随之而来是银行端和企业群体对于增持资本市场的热情持续升温。根据有关渠道的消息，截至11月30日，四大行历年来已签订（含承诺）上市公司股票回购增持贷款合同合计超6300亿元。 显然，从银行到上市公司关联群体，再到资本市场的通道已经跑通。 贷款合同超6300亿元 根据有关渠道披露的信息，工、农、中、建四大行签订的贷款",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T10:55:31+00:00"
-    },
-    {
-      "title": "腾讯发布AI原生语音助手Chatterfly，口述内容结合场景整理成稿",
-      "link": "https://wallstreetcn.com/articles/3786991",
-      "summary": "11月30日，腾讯发布AI原生语音助手Chatterfly，覆盖Windows、macOS、iOS和Android四端，鸿蒙版本即将发布。用户按住Fn键说出一段零散口述，松开后得到一份去掉语气词、理顺语序的成稿。 Chatterfly首期上线六项场景技能，包括工作汇报、会议纪要、项目推进、营销文案、备忘与待办，以及VibeCoding提示词优化。 腾讯方面称，产品会结合当前输入场景自动选择技能，同一段口述在不同应用界面内会适配对应文体。 除成稿外，用户还能用语音下达指令，完成联网问答、文本创作和对选中内容的修改。产品负责人肖进表示，希望用户未来在任意输入框中通过语音完成表达与任务执行。 腾讯介",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T10:51:33+00:00"
+      "published": "2026-11-30T14:14:29+00:00"
     },
     {
       "title": "民生调查局 | 警惕！你的关注、点赞和收藏正在被交易",
@@ -171,22 +339,6 @@
       "published": "2026-11-30T13:46:10+00:00"
     },
     {
-      "title": "山姆卖奶茶了！9.9元一杯，目前仅上海、广州门店有售",
-      "link": "https://www.jiemian.com/article/15392522.html",
-      "summary": "2026年以来，山姆餐吧陆续推出了多款新品。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:43:02+00:00"
-    },
-    {
-      "title": "宇树科技王兴兴：AI越强数据和算力越关键，大规模提升芯片产能是产业发展的迫切需求",
-      "link": "https://www.jiemian.com/article/15392562.html",
-      "summary": "11月30日，宇树科技董事长、创始人兼CEO王兴兴在第九届中国企业论坛上表示，随着AI能力不断增强，未来最重要的是数据和算力。他认为，未来几十年，算力上下游产业链将成为前景最好的产业，涵盖半导体、算力公司以及机器人终端算力应用等领域。针对行业现状，王兴兴表示，当前芯片产能远远不够，未来芯片产能需求将呈现数十倍至数百倍的增长，大规模提升芯片产能是产业发展的迫切需求。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:41:17+00:00"
-    },
-    {
       "title": "Bill Ackman sees a ‘bull run’ to end 2026",
       "link": "https://www.cnbc.com/2026/11/30/bill-ackman-sees-a-bull-run-to-end-2026.html",
       "summary": "Here's why Pershing Square's Bill Ackman sees a strong finish to end the year",
@@ -195,100 +347,12 @@
       "published": "2026-11-30T13:39:19+00:00"
     },
     {
-      "title": "药明康德特拉华州基地投产，成为公司在美最大新药生产基地",
-      "link": "https://www.jiemian.com/article/15392560.html",
-      "summary": "11月30日，药明康德宣布其位于美国特拉华州米德尔顿的新制药生产基地正式投入运营。该基地已投资5亿美元，占地面积达174万平方英尺，全面投入运营后预计将提供约500个全职岗位。该基地是药明康德在美国规模最大的运营基地。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:38:14+00:00"
-    },
-    {
-      "title": "传奇生物：在研靶向BCMA体内CAR-T疗法LB2505研究者发起的临床研究完成首例患者给药",
-      "link": "https://www.jiemian.com/article/15392553.html",
-      "summary": "11月30日，传奇生物宣布，一项评估LB2505用于复发或难治性多发性骨髓瘤患者的首次人体（first-in-human）、研究者发起的临床研究已在中国完成首例患者给药。LB2505是一款在研的靶向BCMA体内（in vivo）嵌合抗原受体T（CAR-T）细胞疗法。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:35:52+00:00"
-    },
-    {
-      "title": "总投资60亿元，长春集团高端电子材料项目签约落户常熟",
-      "link": "https://www.jiemian.com/article/15392545.html",
-      "summary": "11月30日，总投资60亿元的长春集团高端电子材料项目签约落户常熟。根据协议，项目将锚定高附加值电子新材料发展方向，形成高纯电子材料与高端铜箔协同配套的产业格局。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:33:17+00:00"
-    },
-    {
-      "title": "航行警告：南海部分水域有火箭残骸掉落",
-      "link": "https://www.jiemian.com/article/15392539.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:31:23+00:00"
-    },
-    {
       "title": "第三季度扣非由盈转亏后，中南文化转型按下加速键 | 并购一线",
       "link": "https://www.tmtpost.com/8223562.html",
       "summary": "面对目前造血能力欠佳的主业，中南文化迫切需要新资产的注入",
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-11-30T13:31:19+00:00"
-    },
-    {
-      "title": "电影《神探之痕迹》蝉联月度票房冠军",
-      "link": "https://www.jiemian.com/article/15392530.html",
-      "summary": "据灯塔专业版，截至11月30日21时，2026年11月总票房7.15亿元，《神探之痕迹》蝉联月度票房冠军。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:30:00+00:00"
-    },
-    {
-      "title": "Treasury yields mixed on final November trading day as markets await jobs data",
-      "link": "https://www.cnbc.com/2026/11/30/us-treasurys-bonds-yields.html",
-      "summary": "Yields were mixed as investors geared up for a busy week of domestic economic data releases.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T13:29:00+00:00"
-    },
-    {
-      "title": "国际首套600MW级压缩空气储能系统膨胀机顺利下线",
-      "link": "http://www.eeo.com.cn/2026/1130/1108337.shtml",
-      "summary": "本报讯 （记者贺王娟）近日，我国在压缩空气储能系统研发领域取得重大突破。记者从中储国能（北京）技术有限公司了解到，由中国科学院工程热物理研究所联合中储国能（北京）技术有限公司研制的国际首套600MW级压缩空气储能系统膨胀机完成集成测试，顺利下线。 据介绍，中国科学院工程热物理研究所在国际上率先开展了600MW级变速压缩空气储能系统研发工作。压缩空气储能系统主要由压缩机、膨胀机和蓄热换热器等部件组成。...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-11-30T13:26:40+00:00"
-    },
-    {
-      "title": "每辆车给4800元召回补偿？零跑汽车辟谣",
-      "link": "https://www.jiemian.com/article/15392527.html",
-      "summary": "11月30日，零跑汽车发布声明称，有用户收到不法分子冒用零跑名义发送的诈骗短信及伪造的《召回通知》，谎称车主可领取“每辆车4800元的召回补偿”，并以“取消质保”等话术，诱导用户点击所附网址或联系所谓“在线客服”登记信息。上述短信及《召回通知》均非零跑官方发布，所附网址并非零跑官方网站，相关印章系伪造。上述通知所称“每辆车4800元补偿”及“线上理赔”均不属实。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:25:29+00:00"
-    },
-    {
-      "title": "上交所就全筑股份有关股价波动事项下发监管工作函",
-      "link": "https://www.jiemian.com/article/15392516.html",
-      "summary": "11月30日，上交所就全筑股份有关股价波动事项下发监管工作函，涉及对象为上市公司、董事、高级管理人员、控股股东及实际控制人。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:18:48+00:00"
-    },
-    {
-      "title": "克里斯特松再次当选瑞典首相",
-      "link": "https://www.jiemian.com/article/15392512.html",
-      "summary": "当地时间11月30日，瑞典议会对候选首相克里斯特松进行投票，这也是瑞典议会举行的第三轮首相人选表决，克里斯特松再次当选首相。（央视新闻）",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:18:26+00:00"
-    },
-    {
-      "title": "全筑股份：10个交易日内累计8个涨停，12月1日起停牌核查",
-      "link": "https://www.jiemian.com/article/15392511.html",
-      "summary": "全筑股份11月30日公告，公司股价自2026年11月17日以来，10个交易日内累计8个涨停，累计涨幅约97.73%，触及3次涨幅异动。公司股价累计涨幅偏离基本面，可能存在明显的市场情绪过热和非理性炒作，交易风险大，随时存在快速下跌的风险，敬请广大投资者注意二级市场交易风险，审慎决策，理性投资，避免产生较大投资损失。为维护投资者利益，公司股票将于2026年12月1日开市起停牌，自披露核查公告后复牌。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:17:42+00:00"
     },
     {
       "title": "中国（新疆）—中亚中心药房助国内医药企业“走出去”",
@@ -307,60 +371,12 @@
       "published": "2026-11-30T13:15:58+00:00"
     },
     {
-      "title": "意定监护实践报告：484个意定监护登记高度集中在北京、上海",
-      "link": "http://www.eeo.com.cn/2026/1130/1108335.shtml",
-      "summary": "2020年至2026年11月，中华遗嘱库遗嘱登记数量约29万份，而意定监护登记仅为484个，二者比例约为600:1。不过，意定监护登记数量总体呈波动上升趋势。在地域分布上，北京（241个，占50%）与上海（208个，占43%）两地合计占比约93%，呈现出高度集中的特点。",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-11-30T13:14:45+00:00"
-    },
-    {
-      "title": "盯紧“看门人”",
-      "link": "http://www.eeo.com.cn/2026/1130/1108334.shtml",
-      "summary": "财政部将继续开展财会监督质效提升三年行动（2026—2028年），加大对会计师事务所、资产评估机构等中介机构执业质量监督力度，重点查处伪造审计证据、串通舞弊、抄表式审计、出具虚假报告等问题，有效净化执业环境。",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-11-30T13:14:05+00:00"
-    },
-    {
-      "title": "MOVA官方商城“逛TA”App将于12月30日停服",
-      "link": "https://www.jiemian.com/article/15392503.html",
-      "summary": "11月30日，MOVA官方商城“逛TA”App发布停服公告称，因公司业务调整，由极净际远科技（苏州）有限公司运营的逛TA App将于2026年12月30日10时正式停止运营，届时全部服务停止提供。停服后的未结事项由极净际远科技（苏州）有限公司继续依法处理。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:13:39+00:00"
-    },
-    {
-      "title": "迪卡侬回应男女同款不同价：力争让女款尽快拥有同样的价格政策",
-      "link": "https://www.jiemian.com/article/15392461.html",
-      "summary": "迪卡侬电商旗舰店一款NH100登山鞋，因女款售价比男款高50元，引发消费者质疑。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:12:07+00:00"
-    },
-    {
       "title": "瑞梅铁路广东段平远站站区综合信号楼顺利封顶",
       "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740261.shtml",
       "summary": "中新网广州11月30日电 (郭军 赵一丹)11月30日，由国铁广州局深圳工程建设指挥部负责建设、中铁三局电务公司承建的新建瑞金至梅州铁路(以下简称“瑞梅铁路”)广东段平远站站区综合信号楼顺利封顶，标志着瑞梅铁路四电工程正式由土建施工转入设备安装与调试阶段，为后续联调联试、全线按期开通奠定坚实基础。",
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-11-30T13:10:32+00:00"
-    },
-    {
-      "title": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
-      "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
-      "summary": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T13:10:12+00:00"
-    },
-    {
-      "title": "北京国安足球俱乐部辟谣债务化解、企业收购等信息",
-      "link": "https://www.jiemian.com/article/15392488.html",
-      "summary": "11月30日，北京国安足球俱乐部发布关于不实网络信息的声明：近日，个别自媒体账号发布涉及北京国安足球俱乐部债务化解、企业收购等内容的信息后，已引发广泛关注、讨论和传播。对此，北京国安足球俱乐部郑重声明，上述信息纯属凭空捏造，均不属实，请广大球迷及社会公众切勿轻信、传播。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:10:11+00:00"
     },
     {
       "title": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
@@ -387,14 +403,6 @@
       "published": "2026-11-30T13:07:58+00:00"
     },
     {
-      "title": "17.7万名外卖骑手成食品安全监督员，8.4万个问题线索被核查处置",
-      "link": "https://www.jiemian.com/article/15392479.html",
-      "summary": "据市场监管总局，今年6月以来，全国有17.7万名外卖骑手加入食品安全监督员队伍，用“随手拍”的形式，把取餐间隙发现的“后厨脏乱差”“疑似使用不安全原材料”“厨师操作不规范”等问题线索上报给外卖平台。据统计，共治活动开展以来，各地市场监管部门共核查处置外卖骑手举报问题线索8.4万个。骑手提交问题线索之后，市场监管部门与外卖平台实现政企数据双向互通、精准联动。不仅推动问题快速整改，还能让骑手及时掌握处置进展，及时获得线索奖励，形成多方协同、多方参与的食品安全社会共治良好氛围。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-11-30T13:06:54+00:00"
-    },
-    {
       "title": "Greater Zurich: A frontier lab for physical AI",
       "link": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
       "summary": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing",
@@ -403,60 +411,12 @@
       "published": "2026-11-30T13:00:00+00:00"
     },
     {
-      "title": "沃福百瑞亮相2026年香港国际中医药大会",
-      "link": "http://www.eeo.com.cn/2026/1130/1108331.shtml",
-      "summary": "本报讯 （记者李立平）近日，2026年香港国际中医药大会在香港会议展览中心盛大召开，大会以“药香无界・港通全球”为主题，搭建中医药传承创新、产业协作、国际对话的高层次平台，助力内地药食同源产业打通国际化发展通道，推动中华传统养生文化与全球大健康市场深度交融。 宁夏沃福百瑞枸杞产业股份有限公司（以下简称“沃福百瑞”）作为宁夏枸杞企业代表参展亮相，沃福百瑞董事长潘泰安出席研讨会并作主旨报告。 ...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-11-30T12:46:50+00:00"
-    },
-    {
       "title": "水下机器人、波浪能发电等项目亮相 海洋经济双创决赛展科创力量",
       "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740270.shtml",
       "summary": "中新网湛江11月30日电 (记者 王坚)据第十五届中国创新创业大赛(广东赛区)暨第二届“广湛园杯”创新创业大赛(海洋经济团队赛)决赛组委会30日消息，覆盖水下机器人、波浪能发电、深海感知、海洋生物医药、海洋渔业等方向的20个决赛项目近日在经激烈比拼后，最终由东南大学绿材谷新材料，灵鲛科技，华禾万物3个团队获一等奖。",
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-11-30T12:45:57+00:00"
-    },
-    {
-      "title": "2026年四川省机器人产业发展大会在蓉举行",
-      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740269.shtml",
-      "summary": "中新网成都11月30日电(尧欣雨)30日，2026年四川省机器人产业发展大会在成都市锦江区举行。大会由四川省经济和信息化厅、四川省政府国有资产监督管理委员会、成都市人民政府主办，成都市经济和信息化局、成都市锦江区人民政府承办，以“人机共生·向新向好”为主题，汇聚重点机器人企业、科研院所、金融机构及场景需求方代表等约500人，共探机器人发展新趋势，共谋产业协同新路径。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-11-30T12:45:00+00:00"
-    },
-    {
-      "title": "海南自贸港政策红利持续释放 海关监管服务提质增效",
-      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740268.shtml",
-      "summary": "中新网海口11月30日电(记者 符宇群)海口海关副关长、新闻发言人陈运武30日在“走进海南自由贸易港”中外记者见面会上介绍，封关运作以来，海口海关以打造“琼关助企”品牌为牵引，以优化监管服务为抓手，全面加快培育外贸新动能，全力推动各项核心政策落地生效，贸易自由化便利化水平持续提升。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-11-30T12:42:48+00:00"
-    },
-    {
-      "title": "合蚌高铁将常态化按时速350公里高标运行",
-      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740249.shtml",
-      "summary": "中新社北京11月30日电 (记者 刘文文)记者11月30日从中国国家铁路集团有限公司(简称国铁集团)获悉，近期，合肥至蚌埠高速铁路(简称合蚌高铁)安全标准示范线建设工程动态检测拉通试验圆满成功，高速综合检测列车最高试验时速达385公里，各项设备指标表现良好。下一步，经验收评估后，复兴号动车组列车在合蚌高铁可常态化按时速350公里高标运行，沿线城市间时空距离将有效压缩，旅客出行体验进一步提升。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-11-30T12:42:34+00:00"
-    },
-    {
-      "title": "30国媒体人士走进海南自贸港 关注封关运作进展成效",
-      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740265.shtml",
-      "summary": "中新网海口11月30日电 (记者 张茜翼)“全岛封关运作即将一年，海南自贸港如何依托自贸港独特政策赋能产业发展？”“封关以来海南在外贸、外资领域取得了哪些新进展？税收优惠政策为自贸港建设带来了哪些变化？”……",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-11-30T12:40:18+00:00"
-    },
-    {
-      "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
-      "link": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
-      "summary": "Brent and WTI edged higher Monday but were on track to fall about 20% in November, ending a four-month run of monthly gains.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T12:36:13+00:00"
     },
     {
       "title": "美团与字节豆包必有一战",
@@ -473,22 +433,6 @@
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-11-30T12:27:42+00:00"
-    },
-    {
-      "title": "张俊杰卸任！尹登峰出任霸王茶姬全球CEO，三季度净收入增长25%",
-      "link": "http://www.eeo.com.cn/2026/1130/1108316.shtml",
-      "summary": "本文来源：时代财经 11月30日，霸王茶姬控股有限公司公布2026年第三季度业绩，期内公司实现净收入40.13亿人民币，同比增长25.1%；营业利润6.06亿元，同比增长33.3%；总GMV为88.78亿元，同比增长12.0%。 门店方面，截至9月30日，霸王茶姬全球门店达7702家，同比增长5.0%。其中第三季度，大中华区每家茶馆平均月GMV为383,411元，环比增长13.3%；大中华区同店GMV同比增长2.1%，扭转此前多个季度负增长的趋势，为今年...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-11-30T12:23:43+00:00"
-    },
-    {
-      "title": "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump",
-      "link": "https://www.cnbc.com/2026/11/30/spain-election-feijoo-sanchez.html",
-      "summary": "Spain’s election toppled Sánchez, a leading leftist and vocal Trump critic, drawing cheers from right-wing leaders including Trump.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T12:22:25+00:00"
     },
     {
       "title": "临床CRO：风何时来？",
@@ -539,14 +483,6 @@
       "published": "2026-11-30T12:06:55+00:00"
     },
     {
-      "title": "Tech on a tear but Nvidia CEO testimony looms over the AI trade",
-      "link": "https://www.cnbc.com/2026/11/30/tech-on-a-tear-but-nvidia-ceo-testimony-looms-over-the-ai-trade.html",
-      "summary": "Jensen Huang prepares to face a series of congressional hearings.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T11:54:51+00:00"
-    },
-    {
       "title": "明阳智能终止德华芯片收购，十个月跨界航天并购终折戟",
       "link": "https://www.tmtpost.com/8223106.html",
       "summary": "监管问询悬顶、主业巨亏承压，关联题材炒作终回归基本面。",
@@ -563,36 +499,12 @@
       "published": "2026-11-30T11:32:17+00:00"
     },
     {
-      "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
-      "link": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
-      "summary": "A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T11:06:32+00:00"
-    },
-    {
       "title": "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
       "link": "https://www.cnbc.com/2026/11/30/trump-hemp-ban-lobbying.html",
       "summary": "A $38.7 billion hemp industry faces extinction as marijuana and alcohol giants battle hemp businesses for influence in Trump's Washington.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-11-30T11:00:01+00:00"
-    },
-    {
-      "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
-      "link": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html",
-      "summary": "Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz, as shipping traffic remained below prewar levels.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T10:58:32+00:00"
-    },
-    {
-      "title": "Jensen Huang faces Congress this week. The embattled CEO is in for a rough ride",
-      "link": "https://www.cnbc.com/2026/11/30/jensen-huang-congress-hearings-nvidia-china.html",
-      "summary": "Now that Jensen Huang has been reinstated as Nvidia CEO at President Donald Trump's urging, he likely faces an even more hostile Congress.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T10:30:01+00:00"
     },
     {
       "title": "咖啡店都开始卷时间了",
@@ -619,28 +531,12 @@
       "published": "2026-11-30T10:13:09+00:00"
     },
     {
-      "title": "《流浪地球2》背后的机器人公司IPO ，90 后博士干出全球第一",
-      "link": "https://www.tmtpost.com/8222972.html",
-      "summary": "优艾智合通过港交所聆讯。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-11-30T10:13:04+00:00"
-    },
-    {
       "title": "AI learns from us. How can we learn from AI?",
       "link": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
       "summary": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on December 3 in the US. I",
       "source": "MIT科技评论",
       "category": "产业科技",
       "published": "2026-11-30T10:00:00+00:00"
-    },
-    {
-      "title": "The U.S. shut a chip loophole. Could China’s AI momentum stall?",
-      "link": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
-      "summary": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-30T09:51:29+00:00"
     },
     {
       "title": "2026年11月中国采购经理指数运行情况",
@@ -651,12 +547,12 @@
       "published": "2026-11-30T09:30:01+00:00"
     },
     {
-      "title": "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft",
-      "link": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html",
-      "summary": "Amazon announces alternatives to Microsoft's Word, Excel and PowerPoint as Microsoft's Azure has gained ground on Amazon Web Services.",
+      "title": "Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets",
+      "link": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html",
+      "summary": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-11-30T08:01:01+00:00"
+      "published": "2026-11-30T07:20:26+00:00"
     },
     {
       "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
@@ -670,7 +566,7 @@
       "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
       "link": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html",
       "summary": "The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak.",
-      "source": "CNBC 国际头条",
+      "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-11-29T19:55:37+00:00"
     },
@@ -681,14 +577,6 @@
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-11-29T13:00:01+00:00"
-    },
-    {
-      "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
-      "link": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-      "summary": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-11-29T06:00:02+00:00"
     },
     {
       "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
@@ -763,28 +651,12 @@
       "published": "2026-11-25T22:26:56+00:00"
     },
     {
-      "title": "How data centers are driving a US natural-gas boom",
-      "link": "https://www.technologyreview.com/2026/11/25/1149836/data-centers-gas-power-plants/",
-      "summary": "In May 2025, my colleague David Rotman wrote a feature story describing how AI could keep us dependent on natural gas. Just 18 months later, I’ve lost count of how many times he’s already been proved right. Sure, it’s technically possible to meet the world’s rising electricity demand with other powe",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-11-25T17:00:00+00:00"
-    },
-    {
       "title": "Secondhand shopping is going mainstream this holiday season as consumers seek value",
       "link": "https://www.cnbc.com/2026/11/25/secondhand-holiday-shopping-grows-as-shoppers-seek-value.html",
       "summary": "More consumers are shopping secondhand this holiday season as they emphasize value and uniqueness in their purchases.",
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-11-25T14:17:01+00:00"
-    },
-    {
-      "title": "The Download: AI swamping open records, and firefighting for permafrost",
-      "link": "https://www.technologyreview.com/2026/11/25/1149808/the-download-ai-open-records-permafrost-fires/",
-      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is straining America’s open records systems AI has intensified investors’ interest in public records. Over the last few years, venture-backed startups have rai",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-11-25T13:10:00+00:00"
     },
     {
       "title": "Retail turnarounds are taking hold just in time for the holiday season",
@@ -857,22 +729,6 @@
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-11-20T15:50:27+00:00"
-    },
-    {
-      "title": "Rejecting cheap fabrics, higher prices: Why shoppers are asking for better clothes",
-      "link": "https://www.cnbc.com/2026/11/20/clothing-prices-polyester-cotton-quality.html",
-      "summary": "Retailers are charging higher prices for clothing made with cheaper materials. Shoppers are taking notice and experts say it could shift how they spend.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-11-20T12:00:02+00:00"
-    },
-    {
-      "title": "A24 is having a great year at the box office. That could give HBO Max a streaming edge",
-      "link": "https://www.cnbc.com/2026/11/20/a24-box-office-hbo-max.html",
-      "summary": "A24 films \"Backrooms,\" \"The Drama\" and the Elizabeth Holmes documentary, \"You Can See Everything,\" are fueling a banner year at the box office.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-11-20T12:00:02+00:00"
     },
     {
       "title": "10月份国民经济运行总体平稳、向新向优",
