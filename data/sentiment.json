@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 06:39",
+  "updated": "2026-12-02 15:02",
   "periods": {
     "20d": {
       "inflow": [
@@ -49,61 +49,61 @@
           "main_net": 27.67
         },
         {
-          "name": "汽车零部件",
+          "name": "医疗服务",
           "change": 0.0,
-          "main_net": 26.43
+          "main_net": 27.04
         }
       ],
       "outflow": [
+        {
+          "name": "服装家纺",
+          "change": 0.0,
+          "main_net": -6.52
+        },
+        {
+          "name": "证券",
+          "change": 0.0,
+          "main_net": -5.44
+        },
+        {
+          "name": "房地产",
+          "change": 0.0,
+          "main_net": -5.08
+        },
+        {
+          "name": "石油加工贸易",
+          "change": 0.0,
+          "main_net": -5.04
+        },
+        {
+          "name": "油气开采及服务",
+          "change": 0.0,
+          "main_net": -4.52
+        },
+        {
+          "name": "饮料制造",
+          "change": 0.0,
+          "main_net": -4.34
+        },
         {
           "name": "保险",
           "change": 0.0,
           "main_net": -3.68
         },
         {
-          "name": "轨交设备",
+          "name": "零售",
           "change": 0.0,
-          "main_net": -1.69
+          "main_net": -3.27
         },
         {
-          "name": "工程机械",
+          "name": "钢铁",
           "change": 0.0,
-          "main_net": -1.47
+          "main_net": -3.1
         },
         {
-          "name": "纺织制造",
+          "name": "美容护理",
           "change": 0.0,
-          "main_net": -1.45
-        },
-        {
-          "name": "通信服务",
-          "change": 0.0,
-          "main_net": -1.35
-        },
-        {
-          "name": "公路铁路运输",
-          "change": 0.0,
-          "main_net": -0.72
-        },
-        {
-          "name": "影视院线",
-          "change": 0.0,
-          "main_net": -0.72
-        },
-        {
-          "name": "教育",
-          "change": 0.0,
-          "main_net": -0.6
-        },
-        {
-          "name": "银行",
-          "change": 0.0,
-          "main_net": -0.51
-        },
-        {
-          "name": "养殖业",
-          "change": 0.0,
-          "main_net": -0.36
+          "main_net": -2.39
         }
       ]
     },
