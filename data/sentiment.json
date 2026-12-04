@@ -1,323 +1,119 @@
 {
-  "updated": "2026-12-03 15:06",
+  "updated": "2026-12-04 01:28",
   "periods": {
     "20d": {
-      "inflow": [
-        {
-          "name": "IT服务",
-          "change": 0.0,
-          "main_net": 23.3
-        },
-        {
-          "name": "文化传媒",
-          "change": 0.0,
-          "main_net": 21.69
-        },
-        {
-          "name": "电池",
-          "change": 0.0,
-          "main_net": 20.27
-        },
-        {
-          "name": "光伏设备",
-          "change": 0.0,
-          "main_net": 16.34
-        },
-        {
-          "name": "消费电子",
-          "change": 0.0,
-          "main_net": 13.75
-        },
-        {
-          "name": "化学制药",
-          "change": 0.0,
-          "main_net": 13.39
-        },
-        {
-          "name": "房地产",
-          "change": 0.0,
-          "main_net": 12.38
-        },
-        {
-          "name": "医疗器械",
-          "change": 0.0,
-          "main_net": 10.56
-        },
-        {
-          "name": "影视院线",
-          "change": 0.0,
-          "main_net": 10.29
-        },
-        {
-          "name": "化学制品",
-          "change": 0.0,
-          "main_net": 9.49
-        }
-      ],
-      "outflow": [
-        {
-          "name": "通信设备",
-          "change": 0.0,
-          "main_net": -72.28
-        },
-        {
-          "name": "元件",
-          "change": 0.0,
-          "main_net": -49.95
-        },
-        {
-          "name": "银行",
-          "change": 0.0,
-          "main_net": -22.64
-        },
-        {
-          "name": "煤炭开采加工",
-          "change": 0.0,
-          "main_net": -20.28
-        },
-        {
-          "name": "证券",
-          "change": 0.0,
-          "main_net": -18.13
-        },
-        {
-          "name": "半导体",
-          "change": 0.0,
-          "main_net": -16.07
-        },
-        {
-          "name": "工业金属",
-          "change": 0.0,
-          "main_net": -14.81
-        },
-        {
-          "name": "通用设备",
-          "change": 0.0,
-          "main_net": -13.23
-        },
-        {
-          "name": "建筑装饰",
-          "change": 0.0,
-          "main_net": -9.09
-        },
-        {
-          "name": "港口航运",
-          "change": 0.0,
-          "main_net": -6.88
-        }
-      ]
+      "inflow": [],
+      "outflow": []
     },
     "10d": {
       "inflow": [
         {
-          "name": "半导体",
+          "name": "银行",
           "change": 0.0,
-          "main_net": 67.6
+          "main_net": 43.12
         },
         {
-          "name": "通信设备",
+          "name": "保险",
           "change": 0.0,
-          "main_net": 19.73
-        },
-        {
-          "name": "白色家电",
-          "change": 0.0,
-          "main_net": 12.54
-        },
-        {
-          "name": "小家电",
-          "change": 0.0,
-          "main_net": 8.1
+          "main_net": 12.52
         },
         {
           "name": "元件",
           "change": 0.0,
-          "main_net": 7.93
+          "main_net": 10.34
         },
         {
           "name": "证券",
           "change": 0.0,
-          "main_net": 7.71
-        },
-        {
-          "name": "白酒",
-          "change": 0.0,
-          "main_net": 5.14
-        },
-        {
-          "name": "机场航运",
-          "change": 0.0,
-          "main_net": 3.1
-        },
-        {
-          "name": "农产品加工",
-          "change": 0.0,
-          "main_net": 2.59
-        },
-        {
-          "name": "电子化学品",
-          "change": 0.0,
-          "main_net": 1.32
-        }
-      ],
-      "outflow": [
-        {
-          "name": "IT服务",
-          "change": 0.0,
-          "main_net": -35.93
-        },
-        {
-          "name": "文化传媒",
-          "change": 0.0,
-          "main_net": -27.2
-        },
-        {
-          "name": "汽车零部件",
-          "change": 0.0,
-          "main_net": -15.96
-        },
-        {
-          "name": "银行",
-          "change": 0.0,
-          "main_net": -15.88
-        },
-        {
-          "name": "通用设备",
-          "change": 0.0,
-          "main_net": -15.86
-        },
-        {
-          "name": "通信服务",
-          "change": 0.0,
-          "main_net": -15.49
-        },
-        {
-          "name": "软件开发",
-          "change": 0.0,
-          "main_net": -13.24
-        },
-        {
-          "name": "计算机设备",
-          "change": 0.0,
-          "main_net": -12.17
+          "main_net": 9.84
         },
         {
           "name": "电力",
           "change": 0.0,
-          "main_net": -11.38
+          "main_net": 6.9
         },
         {
-          "name": "工程机械",
+          "name": "影视院线",
           "change": 0.0,
-          "main_net": -9.61
-        }
-      ]
-    },
-    "5d": {
-      "inflow": [
-        {
-          "name": "银行",
-          "change": 0.0,
-          "main_net": 30.07
-        },
-        {
-          "name": "通信设备",
-          "change": 0.0,
-          "main_net": 26.6
-        },
-        {
-          "name": "元件",
-          "change": 0.0,
-          "main_net": 19.28
-        },
-        {
-          "name": "贵金属",
-          "change": 0.0,
-          "main_net": 12.32
-        },
-        {
-          "name": "煤炭开采加工",
-          "change": 0.0,
-          "main_net": 12.29
-        },
-        {
-          "name": "工程机械",
-          "change": 0.0,
-          "main_net": 10.45
-        },
-        {
-          "name": "通信服务",
-          "change": 0.0,
-          "main_net": 7.03
-        },
-        {
-          "name": "工业金属",
-          "change": 0.0,
-          "main_net": 5.07
+          "main_net": 6.3
         },
         {
           "name": "石油加工贸易",
           "change": 0.0,
-          "main_net": 4.73
+          "main_net": 6.25
         },
         {
-          "name": "油气开采及服务",
+          "name": "白酒",
           "change": 0.0,
-          "main_net": 3.7
+          "main_net": 5.58
+        },
+        {
+          "name": "白色家电",
+          "change": 0.0,
+          "main_net": 5.09
+        },
+        {
+          "name": "电池",
+          "change": 0.0,
+          "main_net": 3.57
         }
       ],
       "outflow": [
         {
           "name": "半导体",
           "change": 0.0,
-          "main_net": -31.78
+          "main_net": -80.15
         },
         {
           "name": "汽车零部件",
           "change": 0.0,
-          "main_net": -17.83
+          "main_net": -18.71
         },
         {
-          "name": "软件开发",
+          "name": "IT服务",
           "change": 0.0,
-          "main_net": -12.31
+          "main_net": -18.44
         },
         {
           "name": "军工装备",
           "change": 0.0,
-          "main_net": -11.76
+          "main_net": -15.29
         },
         {
-          "name": "零售",
+          "name": "化学制品",
           "change": 0.0,
-          "main_net": -10.67
-        },
-        {
-          "name": "文化传媒",
-          "change": 0.0,
-          "main_net": -10.58
-        },
-        {
-          "name": "证券",
-          "change": 0.0,
-          "main_net": -10.47
+          "main_net": -13.87
         },
         {
           "name": "化学制药",
           "change": 0.0,
-          "main_net": -9.39
+          "main_net": -12.35
         },
         {
-          "name": "光伏设备",
+          "name": "计算机设备",
           "change": 0.0,
-          "main_net": -8.96
+          "main_net": -12.04
         },
         {
-          "name": "自动化设备",
+          "name": "文化传媒",
           "change": 0.0,
-          "main_net": -8.81
+          "main_net": -11.04
+        },
+        {
+          "name": "电网设备",
+          "change": 0.0,
+          "main_net": -10.66
+        },
+        {
+          "name": "消费电子",
+          "change": 0.0,
+          "main_net": -10.22
         }
       ]
+    },
+    "5d": {
+      "inflow": [],
+      "outflow": []
     }
   }
 }
