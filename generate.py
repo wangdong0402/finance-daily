@@ -414,6 +414,14 @@ def build_sentiment_html(data, history=None, fundflow=None):
     else:
         hot_html = '<div class="sent-empty">还没有触发过普涨。<br>上涨家数 ≥ 3000 时，这里会记一条日期和家数。</div>'
 
+    # ---------------- 资金面数据截止日
+    main_labels = ((fundflow.get("main") or {}).get("labels") or [])
+    margin_labels = ((fundflow.get("margin") or {}).get("labels") or [])
+    main_asof = main_labels[-1][5:] if main_labels else ""
+    margin_asof = margin_labels[-1][5:] if margin_labels else ""
+    main_note = f"近 60 日 · 截至 {main_asof}" if main_asof else "近 60 日 · 暂无数据"
+    margin_note = f"近 60 日 · 截至 {margin_asof}" if margin_asof else "近 60 日 · 暂无数据"
+
     # ---------------- 行业资金流（原有）
     flow_html = build_sector_flow_html(data)
 
@@ -452,13 +460,13 @@ def build_sentiment_html(data, history=None, fundflow=None):
       </div>
 
       <div class="card">
-        <div class="sent-h2">主力资金净流入 <span class="sent-h2r">近 60 日 · 亿元</span></div>
+        <div class="sent-h2">主力资金净流入 <span class="sent-h2r">{main_note}</span></div>
         <div class="sent-chart"><canvas id="sent-main"></canvas></div>
         <div class="sent-tip">红柱净流入、绿柱净流出。替代已停更的北向资金净买入（该数据 2024-08-16 后不再披露）。</div>
       </div>
 
       <div class="card">
-        <div class="sent-h2">两融融资余额 <span class="sent-h2r">近 60 日 · 亿元</span></div>
+        <div class="sent-h2">两融融资余额 <span class="sent-h2r">{margin_note}</span></div>
         <div class="sent-chart sm"><canvas id="sent-margin"></canvas></div>
         <div class="sent-tip">杠杆资金敢不敢加仓，看这条线的斜率。</div>
       </div>
@@ -1090,7 +1098,6 @@ h2 a:hover {{ text-decoration: underline; }}
 .macro-card h3 {{ font-size: 14px; margin: 0 0 16px 0; color: #3a3a3c; }}
 
 /* 返回顶部悬浮按钮 */
-.back-to-top {{ position: fixed; bottom: 30px; right: 20px; width: 44px; height: 44px; background: #1d1d1f; color: #fff; border-radius: 50%; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; z-index: 999; border: none; font-size: 20px; }}
 
 @media (prefers-color-scheme: dark) {{
   body {{ background: #000; color: #f5f5f7; }}
@@ -1108,7 +1115,6 @@ h2 a:hover {{ text-decoration: underline; }}
   .sentiment-dashboard div[style*="background: #fff;"] {{ background: #1c1c1e !important; }}
   .sentiment-dashboard div[style*="border-left: 4px solid #1d1d1f;"] {{ border-left-color: #f5f5f7 !important; }}
   .sentiment-dashboard div[style*="color: #1d1d1f;"] {{ color: #f5f5f7 !important; }}
-  .back-to-top {{ background: #f5f5f7; color: #000; }}
 }}
 /* 图表放大弹窗样式 */
 .chart-modal-content {{ position: fixed; top: 10vh; left: 2vw; width: 96vw; height: 80vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
@@ -1127,7 +1133,7 @@ h2 a:hover {{ text-decoration: underline; }}
 
 .date-group {{ display: flex; align-items: center; gap: 10px; margin: 14px 2px 10px; font-size: 12px; font-weight: 600; color: #6e6e73; }}
 .date-group::after {{ content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.08); }}
-#to-top {{ position: fixed; right: 16px; bottom: 28px; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(29,29,31,.82); color: #fff; font-size: 18px; line-height: 42px; text-align: center; cursor: pointer; display: none; z-index: 200;  }}
+#to-top {{ position: fixed; right: 16px; bottom: 28px; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(29,29,31,.82); color: #fff; font-size: 18px; line-height: 42px; text-align: center; cursor: pointer; display: none; z-index: 200; box-shadow: 0 2px 8px rgba(0,0,0,.12); }}
 .search-wrap {{ position: relative; }}
 .search-clear {{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border: none; border-radius: 50%; background: #e5e7eb; color: #6e6e73; font-size: 13px; line-height: 22px; cursor: pointer; padding: 0; }}
 .search-count {{ font-size: 12px; color: #6e6e73; margin-top: 8px; min-height: 16px; }}
@@ -1181,7 +1187,6 @@ h2 a:hover {{ text-decoration: underline; }}
   </div>
 </div>
 
-<button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
 
 <script>
 const macroData = {macro_json_str};
@@ -1205,7 +1210,7 @@ function switchTab(tab) {{
 function initBackToTop() {{
   var btn = document.getElementById('to-top');
   if (!btn) return;
-  btn.onclick = function () {{ window.scrollTo(0, 0); }};
+  btn.onclick = function () {{ window.scrollTo({{ top: 0, behavior: 'smooth' }}); }};
   window.addEventListener('scroll', function () {{
     btn.style.display = window.scrollY > 400 ? 'block' : 'none';
   }}, {{ passive: true }});
@@ -1306,20 +1311,6 @@ function switchSubTab(catId) {{
   document.getElementById('subtab-' + catId).style.display = 'block';
   document.getElementById('subbtn-' + catId).classList.add('active');
   lazyRenderCharts();
-}}
-
-// 返回顶部逻辑
-window.onscroll = function() {{
-  const btn = document.getElementById('backToTop');
-  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {{
-    btn.style.display = 'flex';
-  }} else {{
-    btn.style.display = 'none';
-  }}
-}};
-
-function scrollToTop() {{
-  window.scrollTo({{ top: 0, behavior: 'smooth' }});
 }}
 
 function lazyRenderCharts() {{

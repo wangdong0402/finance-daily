@@ -284,55 +284,87 @@ def build_history(today_dt, today_record=None):
 
 # ---------------------------------------------------------------- 资金面
 
-def fetch_fundflow():
-    """主力资金净流入 + 两融融资余额，各取最近 FUNDFLOW_DAYS 个交易日
+def _is_rate_limited(msg):
+    """东财限流的几种典型报错"""
+    keys = ("限流", "断开", "RemoteDisconnected", "Max retries", "Connection aborted")
+    return any(k in msg for k in keys)
 
-    东财限流时主力资金流会失败，这时沿用上次文件里的序列，
-    绝不把已有数据覆盖成空。
+
+def _retry(fn, tries=2, wait=45, label=""):
+    """失败后等一会再试一次，东财限流多为短时的"""
+    last = None
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            last = e
+            msg = str(e)
+            if _is_rate_limited(msg):
+                print(f"[重试] {label} 被限流，第 {k + 1}/{tries} 次")
+            else:
+                print(f"[重试] {label} 异常（第 {k + 1}/{tries} 次）：{msg[:120]}")
+            if k < tries - 1:
+                time.sleep(wait)
+    raise last
+
+
+def fetch_fundflow():
+    """两融融资余额 + 主力资金净流入，各取最近 FUNDFLOW_DAYS 个交易日
+
+    两融走东财数据中心，比较稳，先跑；
+    主力资金流走 push2 行情服务器，容易被限流，放后面并重试一次。
+    任何一路失败都沿用上次文件里的序列，绝不把已有数据覆盖成空。
     """
     result = {"updated": now_bj().strftime("%Y-%m-%d %H:%M"),
               "main": {"labels": [], "values": []},
               "margin": {"labels": [], "values": []}}
     old = load_json(FUNDFLOW_FILE, {})
 
-    # 主力资金净流入（东财，日频，单位：亿元）
+    # --- 两融融资余额（亿元）
+    def _margin():
+        df = ak.stock_margin_account_info()
+        df = df[df["融资余额"].notna()].tail(FUNDFLOW_DAYS)
+        labels = [str(r["日期"])[:10] for _, r in df.iterrows()]
+        values = [round(float(r["融资余额"]), 0) for _, r in df.iterrows()]
+        return labels, values
+
     try:
+        labels, values = _retry(_margin, tries=2, wait=30, label="两融余额")
+        result["margin"] = {"labels": labels, "values": values}
+        if len(values) >= 2:
+            result["margin"]["diff"] = round(values[-1] - values[-2], 0)
+            result["margin"]["last"] = values[-1]
+        print(f"[成功] 融资余额 {len(labels)} 天，最新 {labels[-1]} {values[-1]} 亿")
+    except Exception as e:
+        print(f"[警告] 两融余额异常: {str(e)[:120]}")
+
+    # --- 主力资金净流入（亿元）
+    def _main():
         try:
             df = ak.stock_fund_flow_market_em()      # akshare >= 1.20.45
         except AttributeError:
             df = ak.stock_market_fund_flow()         # 旧版接口名
         df = df.tail(FUNDFLOW_DAYS)
-        labels, values = [], []
-        for _, row in df.iterrows():
-            labels.append(str(row["日期"])[:10])
-            values.append(round(float(row["主力净流入-净额"]) / 1e8, 1))
+        labels = [str(r["日期"])[:10] for _, r in df.iterrows()]
+        values = [round(float(r["主力净流入-净额"]) / 1e8, 1) for _, r in df.iterrows()]
+        return labels, values
+
+    try:
+        labels, values = _retry(_main, tries=2, wait=45, label="主力资金流")
         result["main"] = {"labels": labels, "values": values}
         print(f"[成功] 主力资金流 {len(labels)} 天，最新 {labels[-1]} {values[-1]} 亿")
     except Exception as e:
-        print(f"[警告] 主力资金流异常: {e}")
-
-    # 两融融资余额（沪深两市合计，已含在 stock_margin_account_info，单位：亿元）
-    try:
-        df = ak.stock_margin_account_info()
-        df = df[df["融资余额"].notna()].tail(FUNDFLOW_DAYS)
-        labels, values = [], []
-        for _, row in df.iterrows():
-            labels.append(str(row["日期"])[:10])
-            values.append(round(float(row["融资余额"]), 0))
-        result["margin"] = {"labels": labels, "values": values}
-        if len(values) >= 2:
-            diff = values[-1] - values[-2]
-            result["margin"]["diff"] = round(diff, 0)
-            result["margin"]["last"] = values[-1]
-        print(f"[成功] 融资余额 {len(labels)} 天，最新 {labels[-1]} {values[-1]} 亿")
-    except Exception as e:
-        print(f"[警告] 两融余额异常: {e}")
+        msg = str(e)
+        if _is_rate_limited(msg):
+            print("[警告] 主力资金流被东财限流，本次未取到（不影响页面，沿用上次曲线）")
+        else:
+            print(f"[警告] 主力资金流异常: {msg[:120]}")
 
     # 失败的那块沿用上次，别把好数据冲掉
     for key, label in (("main", "主力资金流"), ("margin", "两融余额")):
         if not result[key]["values"] and old.get(key, {}).get("values"):
             result[key] = old[key]
-            print(f"[保留] {label} 本次未取到，沿用上次数据（{old['updated']}）")
+            print(f"[保留] {label} 沿用上次数据（{old.get('updated', '')}）")
 
     if not result["main"]["values"] and not result["margin"]["values"]:
         print("[跳过] 资金面两路数据都为空，不覆盖已有文件")
