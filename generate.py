@@ -9,6 +9,8 @@ NEWS_FILE = "data/news.json"
 REPORTS_FILE = "data/reports.json"
 SENTIMENT_FILE = "data/sentiment.json"
 MACRO_FILE = "data/macro.json"
+SENTIMENT_HISTORY_FILE = "data/sentiment_history.json"
+FUNDFLOW_FILE = "data/fundflow.json"
 OUTPUT_FILE = "dist/index.html"
 
 
@@ -254,11 +256,21 @@ def build_sector_rows(sectors):
     return rows or '<div style="color: #98989d; font-size: 12px; padding: 12px 0;">暂无数据</div>'
 
 
-def build_sentiment_html(data):
-    if not data or not data.get("periods"):
-        return '<div class="empty">还没有市场情绪数据。</div>'
-    updated = html.escape(data.get("updated", ""))
-    periods = data["periods"]
+def _n(v, unit=""):
+    """数字格式化：None 显示破折号，整数加千分位"""
+    if v is None:
+        return "—"
+    try:
+        if isinstance(v, float) and v == int(v):
+            v = int(v)
+        return f"{v:,}{unit}"
+    except Exception:
+        return str(v)
+
+
+def build_sector_flow_html(data):
+    """原有：5/10/20 日行业资金流（结构未改动，只换了外层容器）"""
+    periods = (data or {}).get("periods") or {}
     period_labels = {"20d": "20个交易日", "10d": "10个交易日", "5d": "5个交易日"}
     blocks = ""
     for key in ["20d", "10d", "5d"]:
@@ -267,8 +279,8 @@ def build_sentiment_html(data):
         outflow = p.get("outflow", [])
         title = period_labels.get(key, key)
         blocks += f'''
-        <div style="margin-bottom: 32px;">
-          <div style="font-size: 16px; font-weight: bold; color: #1d1d1f; margin-bottom: 12px; padding-left: 8px; border-left: 4px solid #1d1d1f;">
+        <div style="margin-bottom: 28px;">
+          <div style="font-size: 15px; font-weight: bold; color: #1d1d1f; margin-bottom: 12px; padding-left: 8px; border-left: 4px solid #1d1d1f;">
             📅 {title} · 行业累计资金流向
           </div>
           <div style="display: flex; gap: 12px;">
@@ -282,10 +294,182 @@ def build_sentiment_html(data):
             </div>
           </div>
         </div>'''
+    return blocks
+
+
+def build_sentiment_html(data, history=None, fundflow=None):
+    """市场情绪主视图：今日快照 + 宽度 + 趋势图 + 资金面 + 普涨记录 + 行业资金流"""
+    data = data or {}
+    history = history or {}
+    fundflow = fundflow or {}
+    today = data.get("today") or {}
+    days = history.get("days") or []
+
+    session = data.get("session") or today.get("session") or ""
+    session_text = {
+        "pre": "盘前（含上一交易日收盘数据）",
+        "intraday": "盘中实时，收盘后归档",
+        "noon": "午间休市",
+        "close": "收盘数据",
+        "closed": "非交易时段",
+    }.get(session, "")
+
+    updated = html.escape(data.get("updated", ""))
+
+    # ---------------- 今日四格
+    up = today.get("up")
+    down = today.get("down")
+    flat = today.get("flat")
+    suspend = today.get("suspend")
+    zt = today.get("zt")
+    dtc = today.get("dt")
+    zb = today.get("zb")
+    zb_rate_v = today.get("zb_rate")
+    streak = today.get("streak")
+
+    total = None
+    if None not in (up, down, flat, suspend):
+        total = up + down + flat + suspend
+    up_pct = round(up / total * 100, 1) if total and up is not None else None
+    dn_pct = round(down / total * 100, 1) if total and down is not None else None
+
+    # 与上一交易日对比
+    prev = None
+    for d in reversed(days):
+        if d.get("date") != today.get("date"):
+            prev = d
+            break
+
+    def _delta(cur, old):
+        if cur is None or old is None:
+            return ""
+        diff = cur - old
+        if diff == 0:
+            return "持平"
+        sign = "+" if diff > 0 else ""
+        return f"较上日 {sign}{diff}"
+
+    kpi_html = f'''
+      <div class="sent-kpis">
+        <div class="sent-kpi"><div class="sent-kpi-v up">{_n(up)}</div><div class="sent-kpi-l">上涨</div><div class="sent-kpi-s">{_n(up_pct, "%")}</div></div>
+        <div class="sent-kpi"><div class="sent-kpi-v down">{_n(down)}</div><div class="sent-kpi-l">下跌</div><div class="sent-kpi-s">{_n(dn_pct, "%")}</div></div>
+        <div class="sent-kpi"><div class="sent-kpi-v up">{_n(zt)}</div><div class="sent-kpi-l">涨停</div><div class="sent-kpi-s">{_delta(zt, prev.get("zt") if prev else None)}</div></div>
+        <div class="sent-kpi"><div class="sent-kpi-v down">{_n(dtc)}</div><div class="sent-kpi-l">跌停</div><div class="sent-kpi-s">{_delta(dtc, prev.get("dt") if prev else None)}</div></div>
+      </div>
+      <div class="sent-subs">
+        <div class="sent-sub"><div class="v">{_n(zb_rate_v, "%")}</div><div class="k">炸板率</div></div>
+        <div class="sent-sub"><div class="v">{_n(streak)}</div><div class="k">最高连板</div></div>
+        <div class="sent-sub"><div class="v">{_n(flat)}</div><div class="k">平盘</div></div>
+        <div class="sent-sub"><div class="v">{_n(suspend)}</div><div class="k">停牌</div></div>
+      </div>'''
+
+    # ---------------- 普涨横幅
+    HOT_LINE = 3000
+    if up is not None:
+        if up >= HOT_LINE:
+            hot_days = history.get("hot_days") or []
+            banner_cls, banner_title = "hot", f"今日普涨 · 上涨 {_n(up)} 家"
+            extra = f"占全市场 {_n(up_pct, '%')}"
+            if hot_days:
+                extra += f" · 近 30 日第 {len(hot_days)} 次"
+            banner_sub = extra
+            fill = min(up / HOT_LINE * 100, 100)
+        else:
+            banner_cls = ""
+            banner_title = f"距普涨线还差 {_n(HOT_LINE - up)} 家"
+            banner_sub = f"上涨 {_n(up)} 家 / 触发线 {HOT_LINE} 家（占 {_n(up_pct, '%')}）"
+            fill = up / HOT_LINE * 100
+        banner_html = f'''
+      <div class="sent-banner {banner_cls}">
+        <div class="t">{banner_title}</div>
+        <div class="s">{banner_sub}</div>
+        <div class="bar"><i style="width:{fill:.1f}%"></i></div>
+      </div>'''
+    else:
+        banner_html = ""
+
+    # ---------------- 市场宽度
+    if up_pct is not None and total:
+        line_pos = HOT_LINE / total * 100
+        width_html = f'''
+      <div class="card">
+        <div class="sent-h2">市场宽度</div>
+        <div class="sent-width">
+          <i class="up" style="width:{up_pct}%"></i><i class="dn" style="width:{dn_pct}%"></i><i class="fl" style="width:{round(100 - up_pct - dn_pct, 1)}%"></i>
+          <span class="mk" style="left:{line_pos:.1f}%"></span>
+        </div>
+        <div class="sent-legend"><span>上涨 <b>{_n(up_pct, "%")}</b></span><span>3000 家线 {line_pos:.1f}%</span><span>下跌 <b>{_n(dn_pct, "%")}</b></span></div>
+        <div class="sent-tip">竖线是「3000 家上涨」对应的位置，红条越过竖线才算普涨。</div>
+      </div>'''
+    else:
+        width_html = ""
+
+    # ---------------- 普涨记录
+    hot_days = history.get("hot_days") or []
+    if hot_days:
+        rows = "".join(
+            f'<tr><td>{html.escape(h["date"])}</td><td class="r">{_n(h.get("up"))} 家</td></tr>'
+            for h in hot_days)
+        hot_html = f'''<table class="sent-table"><thead><tr><th>日期</th><th style="text-align:right">上涨家数</th></tr></thead><tbody>{rows}</tbody></table>'''
+    else:
+        hot_html = '<div class="sent-empty">还没有触发过普涨。<br>上涨家数 ≥ 3000 时，这里会记一条日期和家数。</div>'
+
+    # ---------------- 行业资金流（原有）
+    flow_html = build_sector_flow_html(data)
+
+    days_count = len(days)
+    range_text = f"近 {days_count} 个交易日" if days_count else "暂无历史"
+
     return f'''
     <div class="sentiment-dashboard">
-      <div class="sentiment-time">数据更新于：{updated}（同花顺行业资金流，盘后数据）</div>
-      {blocks}
+      <div class="sentiment-time">数据更新于：{updated}{"（" + session_text + "）" if session_text else ""}</div>
+
+      {banner_html}
+
+      <div class="card">
+        <div class="sent-h2">今日涨跌 <span class="sent-h2r">{("全市场 " + _n(total) + " 家") if total else ""}</span></div>
+        {kpi_html}
+      </div>
+
+      {width_html}
+
+      <div class="card">
+        <div class="sent-h2">涨停 / 跌停 <span class="sent-h2r">{range_text}</span></div>
+        <div class="sent-chart"><canvas id="sent-zt"></canvas></div>
+        <div class="sent-tip">红柱向上是涨停家数，绿柱向下是跌停家数。两池口径一致（东财，不含北交所）。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">炸板率 <span class="sent-h2r">炸板 ÷（涨停 + 炸板）</span></div>
+        <div class="sent-chart sm"><canvas id="sent-zb"></canvas></div>
+        <div class="sent-tip">20% 以下封板扎实，50% 以上说明追高容易被埋。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">上涨家数 <span class="sent-h2r">3000 家为普涨线</span></div>
+        <div class="sent-chart sm"><canvas id="sent-up"></canvas></div>
+        <div class="sent-tip">虚线是 3000 家线。这一项只有当日数据可用，从上线起每天记一个点。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">主力资金净流入 <span class="sent-h2r">近 60 日 · 亿元</span></div>
+        <div class="sent-chart"><canvas id="sent-main"></canvas></div>
+        <div class="sent-tip">红柱净流入、绿柱净流出。替代已停更的北向资金净买入（该数据 2024-08-16 后不再披露）。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">两融融资余额 <span class="sent-h2r">近 60 日 · 亿元</span></div>
+        <div class="sent-chart sm"><canvas id="sent-margin"></canvas></div>
+        <div class="sent-tip">杠杆资金敢不敢加仓，看这条线的斜率。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">普涨记录 <span class="sent-h2r">近 30 日 {len(hot_days)} 次</span></div>
+        {hot_html}
+      </div>
+
+      <div class="sent-section-title">行业资金流向</div>
+      {flow_html}
     </div>
     '''
 
@@ -294,9 +478,7 @@ def build_macro_html(macro_data):
     categories = {
         "货币": "💵 货币与信用", 
         "物价": "📈 物价与通胀", 
-        "居民": "🏠 居民与消费",
         "工业": "🏭 工业与景气", 
-        "财政": "🏛️ 财政收支",
         "外贸": "🏗️ 投资与外贸",
         "大类资产": "💰 大类资产"
     }
@@ -583,10 +765,258 @@ def build_report_page(reports):
     return REPORT_PAGE_TEMPLATE.replace("__DATA__", data_json)
 
 
+SENT_CSS = r"""
+/* ==== 市场情绪：今日快照 / 宽度 / 趋势 ==== */
+.sent-h2 { font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 0 0 12px; display: flex; align-items: center; gap: 7px; }
+.sent-h2::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: #1d1d1f; }
+.sent-h2r { margin-left: auto; font-size: 11px; font-weight: 400; color: #98989d; }
+.sent-section-title { font-size: 15px; font-weight: 700; color: #1d1d1f; margin: 22px 2px 12px; padding-left: 8px; border-left: 4px solid #1d1d1f; }
+
+.sent-banner { border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #eef4fb; border: 1px solid #d8e6f7; }
+.sent-banner.hot { background: #fdeeee; border-color: #f6cfd0; }
+.sent-banner .t { font-size: 13.5px; font-weight: 600; color: #14446f; }
+.sent-banner.hot .t { color: #a01f23; }
+.sent-banner .s { font-size: 11.5px; color: #6e6e73; margin-top: 3px; }
+.sent-banner .bar { height: 6px; border-radius: 3px; background: #dfe8f3; margin-top: 9px; overflow: hidden; }
+.sent-banner .bar > i { display: block; height: 100%; background: #5b9bd5; border-radius: 3px; }
+.sent-banner.hot .bar { background: #f7dcdd; }
+.sent-banner.hot .bar > i { background: #ef4444; }
+
+.sent-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sent-kpi { background: #fbfbfd; border: 1px solid #f0f0f3; border-radius: 12px; padding: 10px 4px; text-align: center; }
+.sent-kpi-v { font-size: 21px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sent-kpi-v.up { color: #ef4444; }
+.sent-kpi-v.down { color: #10b981; }
+.sent-kpi-l { font-size: 10.5px; color: #98989d; margin-top: 1px; }
+.sent-kpi-s { font-size: 9.5px; color: #98989d; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sent-subs { display: flex; gap: 8px; margin-top: 10px; }
+.sent-sub { flex: 1; background: #fbfbfd; border: 1px solid #f0f0f3; border-radius: 10px; padding: 8px 4px; text-align: center; }
+.sent-sub .v { font-size: 15px; font-weight: 600; color: #1d1d1f; font-variant-numeric: tabular-nums; }
+.sent-sub .k { font-size: 10px; color: #98989d; margin-top: 1px; }
+
+.sent-width { height: 24px; border-radius: 8px; overflow: hidden; display: flex; position: relative; }
+.sent-width i { display: block; height: 100%; }
+.sent-width .up { background: #ef4444; }
+.sent-width .dn { background: #10b981; }
+.sent-width .fl { background: #d9d9de; }
+.sent-width .mk { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1d1d1f; opacity: .5; border-radius: 1px; }
+.sent-legend { display: flex; justify-content: space-between; font-size: 10.5px; color: #98989d; margin-top: 8px; }
+.sent-legend b { color: #6e6e73; font-weight: 600; }
+
+.sent-chart { position: relative; height: 200px; }
+.sent-chart.sm { height: 150px; }
+.sent-tip { font-size: 10.5px; color: #98989d; margin-top: 8px; line-height: 1.65; }
+.sent-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sent-table th { font-size: 10.5px; color: #98989d; font-weight: 500; text-align: left; padding: 6px 4px; border-bottom: 1px solid #e8e8ed; }
+.sent-table td { padding: 7px 4px; border-bottom: 1px solid #f4f4f6; font-variant-numeric: tabular-nums; }
+.sent-table td.r { text-align: right; color: #6e6e73; }
+.sent-empty { font-size: 12px; color: #98989d; background: #fbfbfd; border: 1px dashed #e5e5ea; border-radius: 10px; padding: 14px; text-align: center; line-height: 1.7; }
+
+@media (prefers-color-scheme: dark) {
+  .sent-h2, .sent-section-title, .sent-sub .v { color: #f5f5f7; }
+  .sent-h2::before, .sent-section-title { border-left-color: #f5f5f7; }
+  .sent-h2::before { background: #f5f5f7; }
+  .sent-kpi, .sent-sub, .sent-empty { background: #2c2c2e; border-color: #3a3a3c; }
+  .sent-kpi-l, .sent-kpi-s, .sent-sub .k, .sent-tip, .sent-legend, .sent-h2r { color: #98989d; }
+  .sent-banner { background: #16283a; border-color: #24405a; }
+  .sent-banner .t { color: #9dc8f0; }
+  .sent-banner.hot { background: #3a1b1c; border-color: #5c2a2c; }
+  .sent-banner.hot .t { color: #f0a7a9; }
+  .sent-banner .bar { background: #24405a; }
+  .sent-banner.hot .bar { background: #5c2a2c; }
+  .sent-width .fl { background: #48484a; }
+  .sent-width .mk { background: #f5f5f7; }
+  .sent-table th { border-bottom-color: #3a3a3c; }
+  .sent-table td { border-bottom-color: #2c2c2e; }
+  .sent-table td.r { color: #98989d; }
+}
+"""
+
+SENT_JS = r"""
+<script>
+/* ==== 市场情绪图表：切到该 tab 时才渲染，避免隐藏容器 0 宽 ==== */
+var sentChartRefs = {};
+
+function sentColors() {
+  var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return { text: isDark ? '#98989d' : '#6e6e73', grid: isDark ? '#3a3a3c' : '#e8e8ed' };
+}
+
+function renderSentimentCharts() {
+  if (typeof Chart === 'undefined') return;
+  var c = sentColors();
+  var days = (sentHistory && sentHistory.days) || [];
+  if (!days.length) return;
+  var labels = days.map(function (d) { return String(d.date || '').slice(5); });
+
+  // 1) 涨停 / 跌停 镜像柱
+  var el1 = document.getElementById('sent-zt');
+  if (el1 && !sentChartRefs.zt) {
+    var maxDt = 100;
+    days.forEach(function (d) { if ((d.dt || 0) > maxDt) maxDt = d.dt; });
+    sentChartRefs.zt = new Chart(el1.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: '涨停', data: days.map(function (d) { return d.zt; }), backgroundColor: '#ef4444', borderRadius: 3, stack: 's', barPercentage: .62, categoryPercentage: .78 },
+          { label: '跌停', data: days.map(function (d) { return -(d.dt || 0); }), backgroundColor: '#10b981', borderRadius: 3, stack: 's', barPercentage: .62, categoryPercentage: .78 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10, color: c.text, font: { size: 10 } } },
+          tooltip: { callbacks: { label: function (ctx) { return ctx.dataset.label + '：' + Math.abs(ctx.parsed.y) + ' 家'; } } }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 7, font: { size: 10 } } },
+          y: { stacked: true, min: -Math.ceil(maxDt / 50) * 50, grid: { color: c.grid }, border: { display: false },
+               ticks: { color: c.text, font: { size: 10 }, callback: function (v) { return v === 0 ? '0' : (v > 0 ? v : '-' + Math.abs(v)); } } }
+        }
+      }
+    });
+  }
+
+  // 2) 炸板率
+  var el2 = document.getElementById('sent-zb');
+  if (el2 && !sentChartRefs.zb) {
+    sentChartRefs.zb = new Chart(el2.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{ data: days.map(function (d) { return d.zb_rate; }), borderColor: '#c98a2b', backgroundColor: 'rgba(201,138,43,.12)', borderWidth: 2, tension: .3, pointRadius: 2.5, pointBackgroundColor: '#c98a2b', fill: true, spanGaps: true }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return '炸板率 ' + ctx.parsed.y + '%'; } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { min: 0, max: 80, grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, stepSize: 20, font: { size: 10 }, callback: function (v) { return v + '%'; } } }
+        }
+      }
+    });
+  }
+
+  // 3) 上涨家数 + 3000 家线
+  var el3 = document.getElementById('sent-up');
+  if (el3 && !sentChartRefs.up) {
+    var upDays = days.filter(function (d) { return d.up !== null && d.up !== undefined; })
+                     .map(function (d) { return { date: d.date, up: d.up }; });
+    if (sentToday && sentToday.up !== null && sentToday.up !== undefined) {
+      var hasToday = days.some(function (d) { return d.date === sentToday.date; });
+      if (!hasToday) upDays.push({ date: sentToday.date, up: sentToday.up });
+    }
+    var upLabels = upDays.map(function (d) { return String(d.date || '').slice(5); });
+    var upData = upDays.map(function (d) { return d.up; });
+    sentChartRefs.up = new Chart(el3.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: upLabels.length ? upLabels : labels,
+        datasets: [{ data: upData, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,.10)', borderWidth: 2, tension: .3, pointRadius: 3, pointBackgroundColor: '#ef4444', fill: true, spanGaps: false }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return '上涨 ' + ctx.parsed.y + ' 家'; } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { min: 0, max: 5500, grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, stepSize: 1000, font: { size: 10 } } }
+        }
+      },
+      plugins: [{
+        id: 'lineHot',
+        afterDatasetsDraw: function (chart) {
+          var y = chart.scales.y.getPixelForValue(3000);
+          var area = chart.chartArea;
+          if (y < area.top || y > area.bottom) return;
+          var ctx = chart.ctx;
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = c.text;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(area.left, y);
+          ctx.lineTo(area.right, y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }]
+    });
+  }
+
+  // 4) 主力资金净流入
+  var el4 = document.getElementById('sent-main');
+  var mainData = (fundFlow && fundFlow.main) || {};
+  if (el4 && !sentChartRefs.main && mainData.values && mainData.values.length) {
+    sentChartRefs.main = new Chart(el4.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: mainData.labels.map(function (s) { return String(s).slice(5); }),
+        datasets: [{ data: mainData.values, backgroundColor: mainData.values.map(function (v) { return v >= 0 ? '#ef4444' : '#10b981'; }), borderRadius: 2, barPercentage: .8, categoryPercentage: .9 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return '主力净流入 ' + ctx.parsed.y + ' 亿'; } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, font: { size: 10 }, callback: function (v) { return v + ' 亿'; } } }
+        }
+      }
+    });
+  }
+
+  // 5) 两融融资余额
+  var el5 = document.getElementById('sent-margin');
+  var mData = (fundFlow && fundFlow.margin) || {};
+  if (el5 && !sentChartRefs.margin && mData.values && mData.values.length) {
+    sentChartRefs.margin = new Chart(el5.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: mData.labels.map(function (s) { return String(s).slice(5); }),
+        datasets: [{ data: mData.values, borderColor: '#0071e3', backgroundColor: 'rgba(0,113,227,.10)', borderWidth: 2, tension: .3, pointRadius: 0, fill: true }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return '融资余额 ' + ctx.parsed.y + ' 亿'; } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, font: { size: 10 }, callback: function (v) { return (v / 10000).toFixed(1) + ' 万亿'; } } }
+        }
+      }
+    });
+  }
+}
+
+/* 首次打开就是情绪 tab 时补一次渲染 */
+document.addEventListener('DOMContentLoaded', function () {
+  setTimeout(function () {
+    var p = document.getElementById('tab-sentiment');
+    if (p && p.style.display !== 'none') renderSentimentCharts();
+  }, 300);
+});
+</script>
+"""
+
+
 def main():
     news_data = load_json(NEWS_FILE, {"updated": "", "count": 0, "items": []})
     reports_data = load_json(REPORTS_FILE, [])
     sentiment_data = load_json(SENTIMENT_FILE, {})
+    sentiment_history = load_json(SENTIMENT_HISTORY_FILE, {"days": [], "hot_days": []})
+    fundflow_data = load_json(FUNDFLOW_FILE, {})
     macro_data = load_json(MACRO_FILE, {"charts": {}})
 
     news_items = news_data.get("items", [])
@@ -596,7 +1026,7 @@ def main():
     news_cards_html = build_news_cards(news_items)
     reports_cards_html = build_report_cards(reports_data)
     report_filter_html = build_report_filter(reports_data)
-    sentiment_cards_html = build_sentiment_html(sentiment_data)
+    sentiment_cards_html = build_sentiment_html(sentiment_data, sentiment_history, fundflow_data)
     macro_cards_html = build_macro_html(macro_data)
 
     macro_json_str = json.dumps(macro_data.get("charts", {}), ensure_ascii=False)
@@ -681,24 +1111,10 @@ h2 a:hover {{ text-decoration: underline; }}
   .back-to-top {{ background: #f5f5f7; color: #000; }}
 }}
 /* 图表放大弹窗样式 */
-.modal-overlay {{ position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; display: none; opacity: 0; transition: opacity .25s; }}
-.modal-overlay.show {{ display: block; opacity: 1; }}
-.chart-modal-content {{ position: fixed; top: 8vh; left: 2vw; width: 96vw; height: 84vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
+.chart-modal-content {{ position: fixed; top: 10vh; left: 2vw; width: 96vw; height: 80vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
 .chart-modal-content.show {{ display: flex; transform: scale(1); opacity: 1; }}
-.modal-header {{ display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; }}
-.modal-header h2 {{ margin: 0; font-size: 15px; font-weight: 600; color: #1d1d1f; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.modal-header button {{ flex: 0 0 auto; border: none; background: #f2f2f7; color: #6e6e73; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; line-height: 32px; text-align: center; cursor: pointer; padding: 0; }}
-.modal-header button:active {{ background: #e5e5ea; }}
-.chart-modal-hint {{ font-size: 11px; color: #98989d; text-align: center; padding: 0 12px 4px; }}
-.chart-modal-body {{ padding: 0 8px 8px; flex: 1; position: relative; min-height: 0; display: flex; flex-direction: column; }}
-.chart-modal-scroll {{ flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; cursor: grab; }}
-.chart-modal-scroll::-webkit-scrollbar {{ height: 4px; }}
-.chart-modal-scroll::-webkit-scrollbar-thumb {{ background: rgba(0,0,0,0.18); border-radius: 2px; }}
-.chart-modal-inner {{ position: relative; height: 100%; width: 100%; }}
-/* 全屏（安卓/桌面）与 iPhone 伪全屏 */
-.chart-modal-content:fullscreen, .chart-modal-content:-webkit-full-screen, .chart-modal-content.pseudo-fs {{ top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; transform: none; }}
-.chart-modal-content:fullscreen .chart-modal-hint, .chart-modal-content:-webkit-full-screen .chart-modal-hint, .chart-modal-content.pseudo-fs .chart-modal-hint {{ display: none; }}
-@media (prefers-color-scheme: dark) {{ .chart-modal-content {{ background: #1c1c1e; }} .modal-header h2 {{ color: #f5f5f7; }} .modal-header button {{ background: #2c2c2e; color: #98989d; }} .modal-overlay {{ background: rgba(0,0,0,0.7); }} }}
+.chart-modal-body {{ padding: 10px; flex: 1; position: relative; min-height: 0; }}
+@media (prefers-color-scheme: dark) {{ .chart-modal-content {{ background: #1c1c1e; }} }}
 
 /* ==== UI 轻量优化 ==== */
 .summary {{ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
@@ -711,6 +1127,7 @@ h2 a:hover {{ text-decoration: underline; }}
 
 .date-group {{ display: flex; align-items: center; gap: 10px; margin: 14px 2px 10px; font-size: 12px; font-weight: 600; color: #6e6e73; }}
 .date-group::after {{ content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.08); }}
+#to-top {{ position: fixed; right: 16px; bottom: 28px; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(29,29,31,.82); color: #fff; font-size: 18px; line-height: 42px; text-align: center; cursor: pointer; display: none; z-index: 200;  }}
 .search-wrap {{ position: relative; }}
 .search-clear {{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border: none; border-radius: 50%; background: #e5e7eb; color: #6e6e73; font-size: 13px; line-height: 22px; cursor: pointer; padding: 0; }}
 .search-count {{ font-size: 12px; color: #6e6e73; margin-top: 8px; min-height: 16px; }}
@@ -729,6 +1146,7 @@ h2 a:hover {{ text-decoration: underline; }}
     <button class="tab-btn" onclick="switchTab('macro')" id="btn-macro">宏观数据</button>
   </div>
 </header>
+<button id="to-top" title="回到顶部">↑</button>
 <main>
   <div id="tab-news">{news_cards_html}</div>
   
@@ -756,16 +1174,10 @@ h2 a:hover {{ text-decoration: underline; }}
 <div class="chart-modal-content" id="chart-modal-content">
   <div class="modal-header">
     <h2 id="chart-modal-title">图表放大</h2>
-    <button id="chart-fs-btn" onclick="toggleChartFullscreen()" title="全屏 / 横屏">⛶</button>
-    <button onclick="closeChartModal()">✕</button>
+    <button class="close-btn" onclick="closeChartModal()">✕</button>
   </div>
-  <div class="chart-modal-hint" id="chart-modal-hint">🔄 点 ⛶ 全屏横屏看；也可左右拖动平移</div>
   <div class="chart-modal-body">
-    <div class="chart-modal-scroll" id="chart-modal-scroll">
-      <div class="chart-modal-inner" id="chart-modal-inner">
-        <canvas id="chart-modal-canvas"></canvas>
-      </div>
-    </div>
+    <canvas id="chart-modal-canvas"></canvas>
   </div>
 </div>
 
@@ -773,6 +1185,9 @@ h2 a:hover {{ text-decoration: underline; }}
 
 <script>
 const macroData = {macro_json_str};
+const sentHistory = __SENT_HISTORY__;
+const fundFlow = __FUNDFLOW__;
+const sentToday = __SENT_TODAY__;
 const chartInstances = {{}};
 
 function switchTab(tab) {{
@@ -784,6 +1199,16 @@ function switchTab(tab) {{
   document.getElementById('btn-' + tab).classList.add('active');
   window.scrollTo(0, 0);
   if(tab === 'macro') lazyRenderCharts();
+  if(tab === 'sentiment' && typeof renderSentimentCharts === 'function') renderSentimentCharts();
+}}
+
+function initBackToTop() {{
+  var btn = document.getElementById('to-top');
+  if (!btn) return;
+  btn.onclick = function () {{ window.scrollTo(0, 0); }};
+  window.addEventListener('scroll', function () {{
+    btn.style.display = window.scrollY > 400 ? 'block' : 'none';
+  }}, {{ passive: true }});
 }}
 
 
@@ -793,6 +1218,7 @@ function switchTab(tab) {{
   try {{ t = new URLSearchParams(location.search).get('tab') || ''; }} catch(e) {{ t = ''; }}
   if (!t && location.hash) {{ t = location.hash.replace(/^#/, ''); }}
   if (['news','reports','sentiment','macro'].indexOf(t) >= 0) {{ switchTab(t); }}
+  initBackToTop();
 }})();
 
 function toggleSummary(btn) {{
@@ -912,8 +1338,7 @@ function lazyRenderCharts() {{
     if (!cfg) return;
 
     let datasets = [];
-    let chartType = (cfg.type === 'multi_line' || cfg.type === 'dual_axis') ? 'line' : cfg.type;
-    if (cfg.type === 'dual_axis' && cfg.series.some(s => s.type === 'bar')) chartType = 'bar';
+    let chartType = cfg.type === 'multi_line' ? 'line' : cfg.type;
 
     if (cfg.type === 'mixed') {{
       chartType = 'bar';
@@ -921,10 +1346,6 @@ function lazyRenderCharts() {{
       datasets.push({{ type: 'line', label: '融资余额', data: cfg.line_data, borderColor: cfg.line_color, borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, yAxisID: 'y1' }});
     }} else if (cfg.type === 'multi_line') {{
       datasets = cfg.series.map(s => ({{ label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false }}));
-    }} else if (cfg.type === 'dual_axis') {{
-      datasets = cfg.series.map(s => (s.type === 'bar'
-        ? {{ type: 'bar', label: s.name, data: s.data, backgroundColor: s.color + '80', borderRadius: 4, yAxisID: s.axis === 'right' ? 'y1' : 'y' }}
-        : {{ type: 'line', label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, spanGaps: true, yAxisID: s.axis === 'right' ? 'y1' : 'y' }}));
     }} else if (cfg.type === 'bar') {{
       const bgColors = cfg.data.map(v => v >= 0 ? cfg.color : '#10b981');
       datasets = [{{ data: cfg.data, backgroundColor: bgColors, borderRadius: 4 }}];
@@ -938,7 +1359,7 @@ function lazyRenderCharts() {{
       options: {{
         responsive: true, maintainAspectRatio: false,
         plugins: {{ 
-          legend: {{ display: cfg.type === 'multi_line' || cfg.type === 'mixed' || cfg.type === 'dual_axis', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 10 }} }} }},
+          legend: {{ display: cfg.type === 'multi_line' || cfg.type === 'mixed', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 10 }} }} }},
           tooltip: {{ mode: 'index', intersect: false }}
         }},
         scales: {{
@@ -964,17 +1385,14 @@ function lazyRenderCharts() {{
               }}
             }} 
           }},
-          y: {{ grid: {{ color: gridColor, drawBorder: false }}, ticks: {{ color: textColor, font: {{ size: 10 }} }}, title: {{ display: !!cfg.left_title, text: cfg.left_title || '', color: textColor, font: {{ size: 10 }} }} }},
-          y1: cfg.type === 'dual_axis'
-            ? {{ position: 'right', display: true, grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ size: 10 }} }}, title: {{ display: !!cfg.right_title, text: cfg.right_title || '', color: textColor, font: {{ size: 10 }} }} }}
-            : {{ display: false, grid: {{ display: false }} }}
+          y: {{ grid: {{ color: gridColor, drawBorder: false }}, ticks: {{ color: textColor, font: {{ size: 10 }} }} }}
         }}
       }}
     }};
 
     if (cfg.baseline) {{
       config.options.plugins.annotation = {{
-        annotations: {{ line1: {{ type: 'line', yMin: cfg.baseline, yMax: cfg.baseline, borderColor: '#ef4444', borderWidth: 1, borderDash: [5, 5], label: {{ display: true, content: cfg.baseline_label || '枯荣线', position: 'end' }} }} }}
+        annotations: {{ line1: {{ type: 'line', yMin: cfg.baseline, yMax: cfg.baseline, borderColor: '#ef4444', borderWidth: 1, borderDash: [5, 5], label: {{ display: true, content: '枯荣线', position: 'end' }} }} }}
       }};
     }}
 
@@ -986,92 +1404,6 @@ document.addEventListener('DOMContentLoaded', () => {{
   setTimeout(lazyRenderCharts, 500);
 }});
 let modalChartInstance = null;
-let modalCfgRef = null;
-let modalFullscreen = false;
-let modalResizeTimer = null;
-
-function canElementFullscreen(el) {{
-  return !!(el.requestFullscreen || el.webkitRequestFullscreen);
-}}
-
-function isSmallScreen() {{
-  return window.innerWidth < 820;
-}}
-
-// 按「数据点数量 × 每点最小宽度」决定画布宽度，超出可视宽度就横向滚动
-function applyModalLayout() {{
-  const cfg = modalCfgRef;
-  const scroll = document.getElementById('chart-modal-scroll');
-  const inner = document.getElementById('chart-modal-inner');
-  if (!cfg || !scroll || !inner) return;
-  const avail = scroll.clientWidth || (window.innerWidth - 24);
-  const n = (cfg.labels || []).length || 12;
-  const per = isSmallScreen() ? 22 : 13;
-  inner.style.width = Math.max(avail, n * per) + 'px';
-  if (modalChartInstance) modalChartInstance.resize();
-}}
-
-async function enterChartFullscreen() {{
-  const el = document.getElementById('chart-modal-content');
-  if (canElementFullscreen(el)) {{
-    try {{ el.requestFullscreen ? await el.requestFullscreen() : el.webkitRequestFullscreen(); }} catch (e) {{}}
-  }} else {{
-    // iPhone Safari / 微信：不支持元素全屏，退化为铺满视口
-    el.classList.add('pseudo-fs');
-  }}
-  modalFullscreen = true;
-  try {{ if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }} catch (e) {{}}
-  clearTimeout(modalResizeTimer);
-  modalResizeTimer = setTimeout(applyModalLayout, 350);
-}}
-
-async function exitChartFullscreen() {{
-  try {{ if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }} catch (e) {{}}
-  try {{
-    if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
-    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
-  }} catch (e) {{}}
-  document.getElementById('chart-modal-content').classList.remove('pseudo-fs');
-  modalFullscreen = false;
-  clearTimeout(modalResizeTimer);
-  modalResizeTimer = setTimeout(applyModalLayout, 250);
-}}
-
-function toggleChartFullscreen() {{
-  if (modalFullscreen) exitChartFullscreen();
-  else enterChartFullscreen();
-}}
-
-document.addEventListener('fullscreenchange', () => {{
-  if (!(document.fullscreenElement || document.webkitFullscreenElement) && modalChartInstance) {{
-    modalFullscreen = false;
-    clearTimeout(modalResizeTimer);
-    modalResizeTimer = setTimeout(applyModalLayout, 250);
-  }}
-}});
-
-window.addEventListener('resize', () => {{
-  if (!modalChartInstance) return;
-  clearTimeout(modalResizeTimer);
-  modalResizeTimer = setTimeout(applyModalLayout, 150);
-}});
-
-// 桌面端：按住拖动平移
-(function () {{
-  const scroll = document.getElementById('chart-modal-scroll');
-  if (!scroll) return;
-  let down = false, startX = 0, startLeft = 0;
-  scroll.addEventListener('mousedown', e => {{
-    if (scroll.scrollWidth <= scroll.clientWidth) return;
-    down = true; startX = e.pageX; startLeft = scroll.scrollLeft; scroll.style.cursor = 'grabbing';
-  }});
-  scroll.addEventListener('mousemove', e => {{
-    if (down) scroll.scrollLeft = startLeft - (e.pageX - startX);
-  }});
-  ['mouseup', 'mouseleave'].forEach(ev => scroll.addEventListener(ev, () => {{
-    down = false; scroll.style.cursor = 'grab';
-  }}));
-}})();
 
 function openChartModal(chartId, title) {{
   document.getElementById('chart-modal-overlay').classList.add('show');
@@ -1081,7 +1413,6 @@ function openChartModal(chartId, title) {{
 
   const originalCfg = macroData[chartId.replace('chart-', '')];
   if (!originalCfg) return;
-  modalCfgRef = originalCfg;
 
   if (modalChartInstance) {{
     modalChartInstance.destroy();
@@ -1093,8 +1424,7 @@ function openChartModal(chartId, title) {{
   const gridColor = isDark ? '#3a3a3c' : '#e5e7eb';
 
   let datasets = [];
-  let chartType = (originalCfg.type === 'multi_line' || originalCfg.type === 'dual_axis') ? 'line' : originalCfg.type;
-  if (originalCfg.type === 'dual_axis' && originalCfg.series.some(s => s.type === 'bar')) chartType = 'bar';
+  let chartType = originalCfg.type === 'multi_line' ? 'line' : originalCfg.type;
 
   if (originalCfg.type === 'mixed') {{
     chartType = 'bar';
@@ -1102,10 +1432,6 @@ function openChartModal(chartId, title) {{
     datasets.push({{ type: 'line', label: '融资余额', data: originalCfg.line_data, borderColor: originalCfg.line_color, borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, yAxisID: 'y1' }});
   }} else if (originalCfg.type === 'multi_line') {{
     datasets = originalCfg.series.map(s => ({{ label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false }}));
-  }} else if (originalCfg.type === 'dual_axis') {{
-    datasets = originalCfg.series.map(s => (s.type === 'bar'
-      ? {{ type: 'bar', label: s.name, data: s.data, backgroundColor: s.color + '80', borderRadius: 4, yAxisID: s.axis === 'right' ? 'y1' : 'y' }}
-      : {{ type: 'line', label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 3, pointHoverRadius: 5, fill: false, spanGaps: true, yAxisID: s.axis === 'right' ? 'y1' : 'y' }}));
   }} else if (originalCfg.type === 'bar') {{
     const bgColors = originalCfg.data.map(v => v >= 0 ? originalCfg.color : '#10b981');
     datasets = [{{ data: originalCfg.data, backgroundColor: bgColors, borderRadius: 4 }}];
@@ -1119,7 +1445,7 @@ function openChartModal(chartId, title) {{
     options: {{
       responsive: true, maintainAspectRatio: false,
       plugins: {{ 
-        legend: {{ display: originalCfg.type === 'multi_line' || originalCfg.type === 'mixed' || originalCfg.type === 'dual_axis', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 12 }} }} }},
+        legend: {{ display: originalCfg.type === 'multi_line' || originalCfg.type === 'mixed', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 12 }} }} }},
         tooltip: {{ mode: 'index', intersect: false }}
       }},
       scales: {{
@@ -1144,10 +1470,8 @@ function openChartModal(chartId, title) {{
             }}
           }} 
         }},
-        y: {{ grid: {{ color: gridColor, drawBorder: false }}, ticks: {{ color: textColor, font: {{ size: 11 }} }}, title: {{ display: !!originalCfg.left_title, text: originalCfg.left_title || '', color: textColor, font: {{ size: 11 }} }} }},
-        y1: originalCfg.type === 'dual_axis'
-          ? {{ position: 'right', display: true, grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ size: 11 }} }}, title: {{ display: !!originalCfg.right_title, text: originalCfg.right_title || '', color: textColor, font: {{ size: 11 }} }} }}
-          : {{ display: false, grid: {{ display: false }} }}
+        y: {{ grid: {{ color: gridColor, drawBorder: false }}, ticks: {{ color: textColor, font: {{ size: 11 }} }} }},
+        y1: {{ display: false, grid: {{ display: false }} }}
       }}
     }}
   }};
@@ -1155,27 +1479,15 @@ function openChartModal(chartId, title) {{
   if (originalCfg.baseline) {{
     config.options.plugins.annotation = {{
       annotations: {{
-        line1: {{ type: 'line', yMin: originalCfg.baseline, yMax: originalCfg.baseline, borderColor: '#ef4444', borderWidth: 1, borderDash: [5, 5], label: {{ display: true, content: originalCfg.baseline_label || '枯荣线', position: 'end' }} }}
+        line1: {{ type: 'line', yMin: originalCfg.baseline, yMax: originalCfg.baseline, borderColor: '#ef4444', borderWidth: 1, borderDash: [5, 5], label: {{ display: true, content: '枯荣线', position: 'end' }} }}
       }}
     }};
   }}
 
   modalChartInstance = new Chart(canvas.getContext('2d'), config);
-
-  const hint = document.getElementById('chart-modal-hint');
-  if (hint) {{
-    hint.innerText = canElementFullscreen(document.getElementById('chart-modal-content'))
-      ? '🔄 点 ⛶ 全屏横屏看；也可左右拖动平移'
-      : '🔄 全屏后请手动把手机横过来；可左右拖动平移';
-  }}
-
-  // 手机上点开即自动全屏并尝试锁横屏（iPhone 走伪全屏，靠手动旋转）
-  if (isSmallScreen()) enterChartFullscreen();
-  else applyModalLayout();
 }}
 
 function closeChartModal() {{
-  if (modalFullscreen) exitChartFullscreen();
   document.getElementById('chart-modal-overlay').classList.remove('show');
   document.getElementById('chart-modal-content').classList.remove('show');
   document.body.style.overflow = '';
@@ -1183,13 +1495,30 @@ function closeChartModal() {{
     modalChartInstance.destroy();
     modalChartInstance = null;
   }}
-  modalCfgRef = null;
 }}
 </script>
 </body>
 </html>'''
 
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+
+    # 情绪趋势 / 资金面的数据注入前端
+    sent_hist_json = json.dumps({
+        "days": sentiment_history.get("days", []),
+        "hot_days": sentiment_history.get("hot_days", []),
+    }, ensure_ascii=False).replace("</", "<\\/")
+    fund_json = json.dumps(fundflow_data or {}, ensure_ascii=False).replace("</", "<\\/")
+    today_json = json.dumps({
+        "date": (sentiment_data.get("today") or {}).get("date", ""),
+        "up": (sentiment_data.get("today") or {}).get("up"),
+    }, ensure_ascii=False)
+    html_doc = (html_doc
+                .replace("</style>", SENT_CSS + "\n</style>")
+                .replace("</body>", SENT_JS + "\n</body>")
+                .replace("__SENT_HISTORY__", sent_hist_json)
+                .replace("__FUNDFLOW__", fund_json)
+                .replace("__SENT_TODAY__", today_json))
+
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html_doc)
 

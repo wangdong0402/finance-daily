@@ -1,0 +1,147 @@
+{
+  "updated": "2026-12-07 11:00",
+  "earliest": "2026-11-17",
+  "days": [
+    {
+      "date": "2026-11-17",
+      "zt": 37,
+      "dt": 67,
+      "zb": 20,
+      "zb_rate": 35.1,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-18",
+      "zt": 41,
+      "dt": 40,
+      "zb": 24,
+      "zb_rate": 36.9,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-19",
+      "zt": 23,
+      "dt": 68,
+      "zb": 24,
+      "zb_rate": 51.1,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-20",
+      "zt": 28,
+      "dt": 58,
+      "zb": 7,
+      "zb_rate": 20.0,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-23",
+      "zt": 146,
+      "dt": 3,
+      "zb": 24,
+      "zb_rate": 14.1,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-24",
+      "zt": 55,
+      "dt": 2,
+      "zb": 68,
+      "zb_rate": 55.3,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-25",
+      "zt": 51,
+      "dt": 43,
+      "zb": 30,
+      "zb_rate": 37.0,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-26",
+      "zt": 65,
+      "dt": 5,
+      "zb": 29,
+      "zb_rate": 30.9,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-27",
+      "zt": 417,
+      "dt": 0,
+      "zb": 42,
+      "zb_rate": 9.2,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-11-30",
+      "zt": 226,
+      "dt": 0,
+      "zb": 34,
+      "zb_rate": 13.1,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-12-01",
+      "zt": 65,
+      "dt": 16,
+      "zb": 38,
+      "zb_rate": 36.9,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-12-02",
+      "zt": 85,
+      "dt": 0,
+      "zb": 29,
+      "zb_rate": 25.4,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-12-03",
+      "zt": 88,
+      "dt": 15,
+      "zb": 27,
+      "zb_rate": 23.5,
+      "streak": null,
+      "up": null,
+      "down": null
+    },
+    {
+      "date": "2026-12-04",
+      "zt": 37,
+      "dt": 57,
+      "zb": 27,
+      "zb_rate": 42.2,
+      "streak": null,
+      "up": null,
+      "down": null
+    }
+  ],
+  "hot_days": []
+}
