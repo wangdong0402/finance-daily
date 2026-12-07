@@ -298,171 +298,66 @@ def build_sector_flow_html(data):
 
 
 def build_sentiment_html(data, history=None, fundflow=None):
-    """市场情绪主视图：今日快照 + 宽度 + 趋势图 + 资金面 + 普涨记录 + 行业资金流"""
+    """市场情绪：全部按收盘口径，以历史趋势为主
+
+    只画历史曲线，不用盘中快照。一天跑三次，只有晚上收盘那次会改变页面。
+    """
     data = data or {}
     history = history or {}
     fundflow = fundflow or {}
-    today = data.get("today") or {}
-    days = history.get("days") or []
+    all_days = history.get("days") or []
+    days = all_days[-60:]                      # 统一 60 个交易日窗口
 
-    session = data.get("session") or today.get("session") or ""
-    session_text = {
-        "pre": "盘前（含上一交易日收盘数据）",
-        "intraday": "盘中实时，收盘后归档",
-        "noon": "午间休市",
-        "close": "收盘数据",
-        "closed": "非交易时段",
-    }.get(session, "")
+    last_day = days[-1] if days else None
+    last_date = last_day["date"] if last_day else ""
+    up_days = [d for d in days if d.get("up") is not None]
+    last_up = up_days[-1] if up_days else None
 
-    updated = html.escape(data.get("updated", ""))
-
-    # ---------------- 今日四格
-    up = today.get("up")
-    down = today.get("down")
-    flat = today.get("flat")
-    suspend = today.get("suspend")
-    zt = today.get("zt")
-    dtc = today.get("dt")
-    zb = today.get("zb")
-    zb_rate_v = today.get("zb_rate")
-    streak = today.get("streak")
-
-    total = None
-    if None not in (up, down, flat, suspend):
-        total = up + down + flat + suspend
-    up_pct = round(up / total * 100, 1) if total and up is not None else None
-    dn_pct = round(down / total * 100, 1) if total and down is not None else None
-
-    # 与上一交易日对比
-    prev = None
-    for d in reversed(days):
-        if d.get("date") != today.get("date"):
-            prev = d
-            break
-
-    def _delta(cur, old):
-        if cur is None or old is None:
-            return ""
-        diff = cur - old
-        if diff == 0:
-            return "持平"
-        sign = "+" if diff > 0 else ""
-        return f"较上日 {sign}{diff}"
-
-    kpi_html = f'''
-      <div class="sent-kpis">
-        <div class="sent-kpi"><div class="sent-kpi-v up">{_n(up)}</div><div class="sent-kpi-l">上涨</div><div class="sent-kpi-s">{_n(up_pct, "%")}</div></div>
-        <div class="sent-kpi"><div class="sent-kpi-v down">{_n(down)}</div><div class="sent-kpi-l">下跌</div><div class="sent-kpi-s">{_n(dn_pct, "%")}</div></div>
-        <div class="sent-kpi"><div class="sent-kpi-v up">{_n(zt)}</div><div class="sent-kpi-l">涨停</div><div class="sent-kpi-s">{_delta(zt, prev.get("zt") if prev else None)}</div></div>
-        <div class="sent-kpi"><div class="sent-kpi-v down">{_n(dtc)}</div><div class="sent-kpi-l">跌停</div><div class="sent-kpi-s">{_delta(dtc, prev.get("dt") if prev else None)}</div></div>
-      </div>
-      <div class="sent-subs">
-        <div class="sent-sub"><div class="v">{_n(zb_rate_v, "%")}</div><div class="k">炸板率</div></div>
-        <div class="sent-sub"><div class="v">{_n(streak)}</div><div class="k">最高连板</div></div>
-        <div class="sent-sub"><div class="v">{_n(flat)}</div><div class="k">平盘</div></div>
-        <div class="sent-sub"><div class="v">{_n(suspend)}</div><div class="k">停牌</div></div>
-      </div>'''
-
-    # ---------------- 普涨横幅
-    HOT_LINE = 3000
-    if up is not None:
-        if up >= HOT_LINE:
-            hot_days = history.get("hot_days") or []
-            banner_cls, banner_title = "hot", f"今日普涨 · 上涨 {_n(up)} 家"
-            extra = f"占全市场 {_n(up_pct, '%')}"
-            if hot_days:
-                extra += f" · 近 30 日第 {len(hot_days)} 次"
-            banner_sub = extra
-            fill = min(up / HOT_LINE * 100, 100)
-        else:
-            banner_cls = ""
-            banner_title = f"距普涨线还差 {_n(HOT_LINE - up)} 家"
-            banner_sub = f"上涨 {_n(up)} 家 / 触发线 {HOT_LINE} 家（占 {_n(up_pct, '%')}）"
-            fill = up / HOT_LINE * 100
-        banner_html = f'''
-      <div class="sent-banner {banner_cls}">
-        <div class="t">{banner_title}</div>
-        <div class="s">{banner_sub}</div>
-        <div class="bar"><i style="width:{fill:.1f}%"></i></div>
-      </div>'''
+    zt_note = (f"最新 {last_date[5:]}：涨停 {_n(last_day.get('zt'))} / 跌停 {_n(last_day.get('dt'))}"
+               if last_day else "暂无数据")
+    zb_note = (f"最新 {_n(last_day.get('zb_rate'), '%')}"
+               if last_day and last_day.get("zb_rate") is not None else "暂无数据")
+    up_note = (f"最新 {last_up['date'][5:]}：上涨 {_n(last_up.get('up'))} 家"
+               if last_up else "数据积累中")
+    n_up = len(up_days)
+    if n_up >= 3:
+        up_empty = ""
+    elif n_up:
+        up_empty = (f"已归档 {n_up} 个交易日，攒到 3 个点后这里自动变成曲线。<br>"
+                    f"涨跌家数没有可回溯的公开历史接口，只能从收盘那天起逐日记录。")
     else:
-        banner_html = ""
+        up_empty = ("涨跌家数没有可回溯的公开历史接口，只能从今天收盘起逐日归档，<br>"
+                    "约两到三周后这里会变成一条完整曲线。")
 
-    # ---------------- 市场宽度
-    if up_pct is not None and total:
-        line_pos = HOT_LINE / total * 100
-        width_html = f'''
-      <div class="card">
-        <div class="sent-h2">市场宽度</div>
-        <div class="sent-width">
-          <i class="up" style="width:{up_pct}%"></i><i class="dn" style="width:{dn_pct}%"></i><i class="fl" style="width:{round(100 - up_pct - dn_pct, 1)}%"></i>
-          <span class="mk" style="left:{line_pos:.1f}%"></span>
-        </div>
-        <div class="sent-legend"><span>上涨 <b>{_n(up_pct, "%")}</b></span><span>3000 家线 {line_pos:.1f}%</span><span>下跌 <b>{_n(dn_pct, "%")}</b></span></div>
-        <div class="sent-tip">竖线是「3000 家上涨」对应的位置，红条越过竖线才算普涨。</div>
-      </div>'''
-    else:
-        width_html = ""
-
-    # ---------------- 普涨记录
-    hot_days = history.get("hot_days") or []
-    if hot_days:
-        rows = "".join(
-            f'<tr><td>{html.escape(h["date"])}</td><td class="r">{_n(h.get("up"))} 家</td></tr>'
-            for h in hot_days)
-        hot_html = f'''<table class="sent-table"><thead><tr><th>日期</th><th style="text-align:right">上涨家数</th></tr></thead><tbody>{rows}</tbody></table>'''
-    else:
-        hot_html = '<div class="sent-empty">还没有触发过普涨。<br>上涨家数 ≥ 3000 时，这里会记一条日期和家数。</div>'
-
-    # ---------------- 资金面数据截止日
     main_labels = ((fundflow.get("main") or {}).get("labels") or [])
     margin_labels = ((fundflow.get("margin") or {}).get("labels") or [])
-    main_asof = main_labels[-1][5:] if main_labels else ""
-    margin_asof = margin_labels[-1][5:] if margin_labels else ""
-    main_note = f"近 60 日 · 截至 {main_asof}" if main_asof else "近 60 日 · 暂无数据"
-    margin_note = f"近 60 日 · 截至 {margin_asof}" if margin_asof else "近 60 日 · 暂无数据"
+    main_note = f"近 60 日 · 截至 {main_labels[-1][5:]}" if main_labels else "近 60 日 · 暂无数据"
+    margin_note = f"近 60 日 · 截至 {margin_labels[-1][5:]}" if margin_labels else "近 60 日 · 暂无数据"
 
-    # ---------------- 行业资金流（原有）
     flow_html = build_sector_flow_html(data)
-
-    days_count = len(days)
-    range_text = f"近 {days_count} 个交易日" if days_count else "暂无历史"
+    header = (f"数据截至 {last_date} 收盘 · 共 {len(days)} 个交易日"
+              if last_date else "还没有历史数据，收盘后自动生成")
 
     return f'''
     <div class="sentiment-dashboard">
-      <div class="sentiment-time">数据更新于：{updated}{"（" + session_text + "）" if session_text else ""}</div>
-
-      {banner_html}
+      <div class="sentiment-time">{header}</div>
 
       <div class="card">
-        <div class="sent-h2">今日涨跌 <span class="sent-h2r">{("全市场 " + _n(total) + " 家") if total else ""}</span></div>
-        {kpi_html}
-      </div>
-
-      {width_html}
-
-      <div class="card">
-        <div class="sent-h2">涨停 / 跌停 <span class="sent-h2r">{range_text}</span></div>
+        <div class="sent-h2">涨停 / 跌停 <span class="sent-h2r">{zt_note}</span></div>
         <div class="sent-chart"><canvas id="sent-zt"></canvas></div>
         <div class="sent-tip">红柱向上是涨停家数，绿柱向下是跌停家数。两池口径一致（东财，不含北交所）。</div>
       </div>
 
       <div class="card">
-        <div class="sent-h2">炸板率 <span class="sent-h2r">炸板 ÷（涨停 + 炸板）</span></div>
+        <div class="sent-h2">炸板率 <span class="sent-h2r">{zb_note}</span></div>
         <div class="sent-chart sm"><canvas id="sent-zb"></canvas></div>
-        <div class="sent-tip">20% 以下封板扎实，50% 以上说明追高容易被埋。</div>
-      </div>
-
-      <div class="card">
-        <div class="sent-h2">上涨家数 <span class="sent-h2r">3000 家为普涨线</span></div>
-        <div class="sent-chart sm"><canvas id="sent-up"></canvas></div>
-        <div class="sent-tip">虚线是 3000 家线。这一项只有当日数据可用，从上线起每天记一个点。</div>
+        <div class="sent-tip">炸板 ÷（涨停 + 炸板）。20% 以下封板扎实，50% 以上追高容易被埋。</div>
       </div>
 
       <div class="card">
         <div class="sent-h2">主力资金净流入 <span class="sent-h2r">{main_note}</span></div>
         <div class="sent-chart"><canvas id="sent-main"></canvas></div>
-        <div class="sent-tip">红柱净流入、绿柱净流出。替代已停更的北向资金净买入（该数据 2024-08-16 后不再披露）。</div>
+        <div class="sent-tip">红柱净流入、绿柱净流出，单位亿元。</div>
       </div>
 
       <div class="card">
@@ -472,14 +367,17 @@ def build_sentiment_html(data, history=None, fundflow=None):
       </div>
 
       <div class="card">
-        <div class="sent-h2">普涨记录 <span class="sent-h2r">近 30 日 {len(hot_days)} 次</span></div>
-        {hot_html}
+        <div class="sent-h2">市场宽度 <span class="sent-h2r">{up_note}</span></div>
+        <div class="sent-empty" id="sent-up-empty">{up_empty}</div>
+        <div class="sent-chart" id="sent-up-wrap"><canvas id="sent-up"></canvas></div>
+        <div class="sent-tip" id="sent-up-tip">红线是每个交易日的上涨家数，虚线是 3000 家普涨线，越过虚线即为普涨。</div>
       </div>
 
       <div class="sent-section-title">行业资金流向</div>
       {flow_html}
     </div>
     '''
+
 
 def build_macro_html(macro_data):
     charts = macro_data.get("charts", {})
@@ -774,70 +672,23 @@ def build_report_page(reports):
 
 
 SENT_CSS = r"""
-/* ==== 市场情绪：今日快照 / 宽度 / 趋势 ==== */
+/* ==== 市场情绪：趋势视图 ==== */
 .sent-h2 { font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 0 0 12px; display: flex; align-items: center; gap: 7px; }
 .sent-h2::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: #1d1d1f; }
 .sent-h2r { margin-left: auto; font-size: 11px; font-weight: 400; color: #98989d; }
 .sent-section-title { font-size: 15px; font-weight: 700; color: #1d1d1f; margin: 22px 2px 12px; padding-left: 8px; border-left: 4px solid #1d1d1f; }
-
-.sent-banner { border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #eef4fb; border: 1px solid #d8e6f7; }
-.sent-banner.hot { background: #fdeeee; border-color: #f6cfd0; }
-.sent-banner .t { font-size: 13.5px; font-weight: 600; color: #14446f; }
-.sent-banner.hot .t { color: #a01f23; }
-.sent-banner .s { font-size: 11.5px; color: #6e6e73; margin-top: 3px; }
-.sent-banner .bar { height: 6px; border-radius: 3px; background: #dfe8f3; margin-top: 9px; overflow: hidden; }
-.sent-banner .bar > i { display: block; height: 100%; background: #5b9bd5; border-radius: 3px; }
-.sent-banner.hot .bar { background: #f7dcdd; }
-.sent-banner.hot .bar > i { background: #ef4444; }
-
-.sent-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.sent-kpi { background: #fbfbfd; border: 1px solid #f0f0f3; border-radius: 12px; padding: 10px 4px; text-align: center; }
-.sent-kpi-v { font-size: 21px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.sent-kpi-v.up { color: #ef4444; }
-.sent-kpi-v.down { color: #10b981; }
-.sent-kpi-l { font-size: 10.5px; color: #98989d; margin-top: 1px; }
-.sent-kpi-s { font-size: 9.5px; color: #98989d; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.sent-subs { display: flex; gap: 8px; margin-top: 10px; }
-.sent-sub { flex: 1; background: #fbfbfd; border: 1px solid #f0f0f3; border-radius: 10px; padding: 8px 4px; text-align: center; }
-.sent-sub .v { font-size: 15px; font-weight: 600; color: #1d1d1f; font-variant-numeric: tabular-nums; }
-.sent-sub .k { font-size: 10px; color: #98989d; margin-top: 1px; }
-
-.sent-width { height: 24px; border-radius: 8px; overflow: hidden; display: flex; position: relative; }
-.sent-width i { display: block; height: 100%; }
-.sent-width .up { background: #ef4444; }
-.sent-width .dn { background: #10b981; }
-.sent-width .fl { background: #d9d9de; }
-.sent-width .mk { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1d1d1f; opacity: .5; border-radius: 1px; }
-.sent-legend { display: flex; justify-content: space-between; font-size: 10.5px; color: #98989d; margin-top: 8px; }
-.sent-legend b { color: #6e6e73; font-weight: 600; }
-
 .sent-chart { position: relative; height: 200px; }
 .sent-chart.sm { height: 150px; }
 .sent-tip { font-size: 10.5px; color: #98989d; margin-top: 8px; line-height: 1.65; }
-.sent-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.sent-table th { font-size: 10.5px; color: #98989d; font-weight: 500; text-align: left; padding: 6px 4px; border-bottom: 1px solid #e8e8ed; }
-.sent-table td { padding: 7px 4px; border-bottom: 1px solid #f4f4f6; font-variant-numeric: tabular-nums; }
-.sent-table td.r { text-align: right; color: #6e6e73; }
-.sent-empty { font-size: 12px; color: #98989d; background: #fbfbfd; border: 1px dashed #e5e5ea; border-radius: 10px; padding: 14px; text-align: center; line-height: 1.7; }
+.sent-empty { font-size: 12px; color: #98989d; line-height: 1.8; text-align: center; padding: 26px 12px; background: #fafafa; border-radius: 10px; margin-bottom: 10px; }
+.sent-empty[hidden] { display: none; }
 
 @media (prefers-color-scheme: dark) {
-  .sent-h2, .sent-section-title, .sent-sub .v { color: #f5f5f7; }
-  .sent-h2::before, .sent-section-title { border-left-color: #f5f5f7; }
+  .sent-h2, .sent-section-title { color: #f5f5f7; }
   .sent-h2::before { background: #f5f5f7; }
-  .sent-kpi, .sent-sub, .sent-empty { background: #2c2c2e; border-color: #3a3a3c; }
-  .sent-kpi-l, .sent-kpi-s, .sent-sub .k, .sent-tip, .sent-legend, .sent-h2r { color: #98989d; }
-  .sent-banner { background: #16283a; border-color: #24405a; }
-  .sent-banner .t { color: #9dc8f0; }
-  .sent-banner.hot { background: #3a1b1c; border-color: #5c2a2c; }
-  .sent-banner.hot .t { color: #f0a7a9; }
-  .sent-banner .bar { background: #24405a; }
-  .sent-banner.hot .bar { background: #5c2a2c; }
-  .sent-width .fl { background: #48484a; }
-  .sent-width .mk { background: #f5f5f7; }
-  .sent-table th { border-bottom-color: #3a3a3c; }
-  .sent-table td { border-bottom-color: #2c2c2e; }
-  .sent-table td.r { color: #98989d; }
+  .sent-section-title { border-left-color: #f5f5f7; }
+  .sent-h2r, .sent-tip { color: #98989d; }
+  .sent-empty { background: #1c1c1e; color: #98989d; }
 }
 """
 
@@ -854,7 +705,7 @@ function sentColors() {
 function renderSentimentCharts() {
   if (typeof Chart === 'undefined') return;
   var c = sentColors();
-  var days = (sentHistory && sentHistory.days) || [];
+  var days = ((sentHistory && sentHistory.days) || []).slice(-60);
   if (!days.length) return;
   var labels = days.map(function (d) { return String(d.date || '').slice(5); });
 
@@ -912,13 +763,16 @@ function renderSentimentCharts() {
 
   // 3) 上涨家数 + 3000 家线
   var el3 = document.getElementById('sent-up');
-  if (el3 && !sentChartRefs.up) {
-    var upDays = days.filter(function (d) { return d.up !== null && d.up !== undefined; })
-                     .map(function (d) { return { date: d.date, up: d.up }; });
-    if (sentToday && sentToday.up !== null && sentToday.up !== undefined) {
-      var hasToday = days.some(function (d) { return d.date === sentToday.date; });
-      if (!hasToday) upDays.push({ date: sentToday.date, up: sentToday.up });
-    }
+  var upDays = days.filter(function (d) { return d.up !== null && d.up !== undefined; })
+                   .map(function (d) { return { date: d.date, up: d.up }; });
+  var upEmpty = document.getElementById('sent-up-empty');
+  var upWrap = document.getElementById('sent-up-wrap');
+  var upTip = document.getElementById('sent-up-tip');
+  var upReady = upDays.length >= 3;
+  if (upEmpty) upEmpty.hidden = upReady;
+  if (upWrap) upWrap.style.display = upReady ? '' : 'none';
+  if (upTip) upTip.style.display = upReady ? '' : 'none';
+  if (el3 && !sentChartRefs.up && upDays.length >= 3) {
     var upLabels = upDays.map(function (d) { return String(d.date || '').slice(5); });
     var upData = upDays.map(function (d) { return d.up; });
     sentChartRefs.up = new Chart(el3.getContext('2d'), {
@@ -1192,7 +1046,6 @@ h2 a:hover {{ text-decoration: underline; }}
 const macroData = {macro_json_str};
 const sentHistory = __SENT_HISTORY__;
 const fundFlow = __FUNDFLOW__;
-const sentToday = __SENT_TODAY__;
 const chartInstances = {{}};
 
 function switchTab(tab) {{
@@ -1499,16 +1352,11 @@ function closeChartModal() {{
         "hot_days": sentiment_history.get("hot_days", []),
     }, ensure_ascii=False).replace("</", "<\\/")
     fund_json = json.dumps(fundflow_data or {}, ensure_ascii=False).replace("</", "<\\/")
-    today_json = json.dumps({
-        "date": (sentiment_data.get("today") or {}).get("date", ""),
-        "up": (sentiment_data.get("today") or {}).get("up"),
-    }, ensure_ascii=False)
     html_doc = (html_doc
                 .replace("</style>", SENT_CSS + "\n</style>")
                 .replace("</body>", SENT_JS + "\n</body>")
                 .replace("__SENT_HISTORY__", sent_hist_json)
-                .replace("__FUNDFLOW__", fund_json)
-                .replace("__SENT_TODAY__", today_json))
+                .replace("__FUNDFLOW__", fund_json))
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html_doc)

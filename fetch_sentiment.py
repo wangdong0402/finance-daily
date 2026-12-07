@@ -80,29 +80,47 @@ def save_json(path, obj):
 
 # ---------------------------------------------------------------- 原有：行业资金流
 
+def _pct(v):
+    """同花顺的涨跌幅是 '8.16%' 这种字符串，剥掉百分号"""
+    if v is None:
+        return 0.0
+    try:
+        return round(float(str(v).replace("%", "").strip()), 2)
+    except Exception:
+        return 0.0
+
+
 def fetch_ths_sector_flow(symbol):
-    """获取同花顺行业资金流排行（逻辑与原先一致，未改动）"""
+    """获取同花顺行业资金流排行
+
+    注意：5/10/20 日排行接口的涨跌幅列叫「阶段涨跌幅」（值是 '8.16%' 字符串），
+    只有「即时」那个接口才叫「行业-涨跌幅」。以前固定读后者，导致页面上
+    每个行业的涨跌幅恒为 +0.00%。这里两种列名都兼容。
+    """
     try:
         df = ak.stock_fund_flow_industry_ths(symbol=symbol)
         if "净额" in df.columns:
             df = df.sort_values(by="净额", ascending=False)
 
-        inflow = []
-        for _, row in df.head(10).iterrows():
-            inflow.append({
-                "name": str(row.get("行业", "")),
-                "change": round(float(row.get("行业-涨跌幅", 0) or 0), 2),
-                "main_net": round(float(row.get("净额", 0) or 0), 2)
-            })
+        if "阶段涨跌幅" in df.columns:
+            chg_col = "阶段涨跌幅"
+        elif "行业-涨跌幅" in df.columns:
+            chg_col = "行业-涨跌幅"
+        else:
+            chg_col = None
+            print(f"[警告] {symbol} 没有涨跌幅列：{list(df.columns)}")
 
-        outflow = []
-        for _, row in df.tail(10).iloc[::-1].iterrows():
-            outflow.append({
-                "name": str(row.get("行业", "")),
-                "change": round(float(row.get("行业-涨跌幅", 0) or 0), 2),
-                "main_net": round(float(row.get("净额", 0) or 0), 2)
-            })
-        print(f"[成功] {symbol}: 流入 {len(inflow)} 条，流出 {len(outflow)} 条")
+        def _row(r):
+            return {
+                "name": str(r.get("行业", "")),
+                "change": _pct(r.get(chg_col)) if chg_col else 0.0,
+                "main_net": round(float(r.get("净额", 0) or 0), 2),
+            }
+
+        inflow = [_row(r) for _, r in df.head(10).iterrows()]
+        outflow = [_row(r) for _, r in df.tail(10).iloc[::-1].iterrows()]
+        print(f"[成功] {symbol}: 流入 {len(inflow)} 条，流出 {len(outflow)} 条，"
+              f"涨跌幅列={chg_col}")
         return inflow, outflow
     except Exception as e:
         print(f"[警告] {symbol} 接口异常: {e}")
