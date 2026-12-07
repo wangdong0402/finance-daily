@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 11:00",
+  "updated": "2026-12-07 11:09",
   "session": "intraday",
   "periods": {
     "20d": {
@@ -227,11 +227,6 @@
           "main_net": 22.96
         },
         {
-          "name": "文化传媒",
-          "change": 0.0,
-          "main_net": 15.7
-        },
-        {
           "name": "保险",
           "change": 0.0,
           "main_net": 14.17
@@ -247,46 +242,36 @@
           "main_net": 9.49
         },
         {
-          "name": "影视院线",
-          "change": 0.0,
-          "main_net": 9.09
-        },
-        {
-          "name": "化学制药",
-          "change": 0.0,
-          "main_net": 9.06
-        },
-        {
-          "name": "汽车零部件",
-          "change": 0.0,
-          "main_net": 8.72
-        },
-        {
           "name": "塑料制品",
           "change": 0.0,
           "main_net": 5.49
+        },
+        {
+          "name": "军工电子",
+          "change": 0.0,
+          "main_net": 5.01
+        },
+        {
+          "name": "建筑材料",
+          "change": 0.0,
+          "main_net": 4.9
+        },
+        {
+          "name": "医疗器械",
+          "change": 0.0,
+          "main_net": 4.68
+        },
+        {
+          "name": "工程机械",
+          "change": 0.0,
+          "main_net": 4.67
         }
       ],
       "outflow": [
         {
-          "name": "银行",
-          "change": 0.0,
-          "main_net": -56.88
-        },
-        {
-          "name": "元件",
-          "change": 0.0,
-          "main_net": -29.24
-        },
-        {
           "name": "通信设备",
           "change": 0.0,
           "main_net": -26.36
-        },
-        {
-          "name": "电力",
-          "change": 0.0,
-          "main_net": -16.32
         },
         {
           "name": "白酒",
@@ -294,29 +279,44 @@
           "main_net": -13.28
         },
         {
-          "name": "通信服务",
-          "change": 0.0,
-          "main_net": -10.57
-        },
-        {
-          "name": "煤炭开采加工",
-          "change": 0.0,
-          "main_net": -10.25
-        },
-        {
-          "name": "电池",
-          "change": 0.0,
-          "main_net": -9.64
-        },
-        {
-          "name": "证券",
-          "change": 0.0,
-          "main_net": -8.99
-        },
-        {
           "name": "贵金属",
           "change": 0.0,
           "main_net": -8.27
+        },
+        {
+          "name": "光学光电子",
+          "change": 0.0,
+          "main_net": -4.6
+        },
+        {
+          "name": "计算机设备",
+          "change": 0.0,
+          "main_net": -4.47
+        },
+        {
+          "name": "房地产",
+          "change": 0.0,
+          "main_net": -3.15
+        },
+        {
+          "name": "造纸",
+          "change": 0.0,
+          "main_net": -2.22
+        },
+        {
+          "name": "港口航运",
+          "change": 0.0,
+          "main_net": -1.78
+        },
+        {
+          "name": "轨交设备",
+          "change": 0.0,
+          "main_net": -1.76
+        },
+        {
+          "name": "物流",
+          "change": 0.0,
+          "main_net": -1.62
         }
       ]
     }
@@ -324,20 +324,20 @@
   "today": {
     "date": "2026-12-07",
     "session": "intraday",
-    "up": 2200.0,
-    "down": 2816.0,
-    "flat": 205.0,
+    "up": 2468.0,
+    "down": 2552.0,
+    "flat": 201.0,
     "suspend": 3.0,
-    "zt_all": 49.0,
-    "dt_all": 21.0,
-    "zt_real": 44.0,
-    "dt_real": 15.0,
-    "activity": "42.11%",
+    "zt_all": 52.0,
+    "dt_all": 22.0,
+    "zt_real": 47.0,
+    "dt_real": 17.0,
+    "activity": "47.24%",
     "source_note": "涨跌家数取自乐咕（含北交所）；涨停/跌停/炸板取自东财池子（不含北交所）",
-    "zt": 50,
-    "dt": 18,
-    "zb": 11,
-    "zb_rate": 18.0,
+    "zt": 51,
+    "dt": 19,
+    "zb": 10,
+    "zb_rate": 16.4,
     "streak": 4
   }
 }
