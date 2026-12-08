@@ -1,14 +1,286 @@
 {
-  "updated": "2026-12-07T14:03:30.488740+00:00",
-  "count": 118,
+  "updated": "2026-12-08T00:04:28.524923+00:00",
+  "count": 120,
   "items": [
+    {
+      "title": "Major 401(k) provider faces multiday outage: How to protect your retirement savings from cyber threats",
+      "link": "https://www.cnbc.com/2026/12/07/principal-outage-401k-cybersecurity.html",
+      "summary": "In the wake of \"suspicious activity,\" Principal Financial Group took systems offline. Experts explain how to protect a nest egg from cybersecurity threats.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-08T00:00:24+00:00"
+    },
+    {
+      "title": "俄称打击乌多处设施，乌称击退多次进攻",
+      "link": "https://www.jiemian.com/article/15419135.html",
+      "summary": "俄罗斯国防部12月7日发布战报称，俄军各集群部队对158个区域内乌军使用的交通基础设施目标、生产车间、无人机和无人艇储存点，以及乌军部队和外国雇佣兵临时部署点实施打击。俄军无人机还打击了服务于乌军的数据处理中心、能源基础设施。防空系统拦截并击落乌军制导航空炸弹、美制“海马斯”火箭弹和多架固定翼无人机。乌克兰武装部队总参谋部7日发布战报称，截至当地时间20时，乌空军、导弹部队和炮兵打击了俄3门火炮系统以及5个无人机指挥中心。乌军在多个方向击退俄军进攻，并对俄方装甲战车、火炮系统、多管火箭炮系统、防空系统、无人机以及特种装备等进行了打击。（央视新闻）",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:49:47+00:00"
+    },
+    {
+      "title": "也门首都萨那等多地遭袭，至少9人死亡",
+      "link": "https://www.jiemian.com/article/15419129.html",
+      "summary": "当地时间12月7日，也门胡塞武装称，沙特主导的多国联军当天空袭也门首都萨那及塔伊兹省等多个省份，造成至少9人死亡、多人受伤。其中，萨那一处市场遭袭，两名餐馆工人死亡、4人受伤。沙特主导的多国联军对有关说法暂未作出回应。沙特主导的联军7日通过社交媒体发布消息称，其防空部队拦截并摧毁了一架也门胡塞武装向沙特西部地区发射的无人机。（央视新闻）",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:49:15+00:00"
+    },
+    {
+      "title": "TPG据悉接近以65亿美元收购ParetoHealth",
+      "link": "https://www.jiemian.com/article/15419125.html",
+      "summary": "当地时间12月7日，据报道，知情人士透露，TPG正就收购医疗健康福利公司ParetoHealth进行深入谈判，交易金额为65亿美元。知情人士称，这家私募股权公司最快可能在未来几天宣布从华平投资（Warburg Pincus）和Great Hill Partners手中收购ParetoHealth的交易；其中华平投资打算保留少数股权。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:48:05+00:00"
+    },
+    {
+      "title": "AI算力需求持续释放，服务器产业链景气上行",
+      "link": "https://www.jiemian.com/article/15419123.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:47:17+00:00"
+    },
+    {
+      "title": "人民日报金社平：百年变局中，“稳”是一种“硬通货”",
+      "link": "https://www.jiemian.com/article/15419122.html",
+      "summary": "12月8日，人民日报发表金社平文章《百年变局中，“稳”是一种“硬通货”——中国稳定发展为全球注入确定性》。文章指出，以自身之稳应世界之变，以发展之进谋长远之势。中国正以实打实的发展成效，向世界传递确定性、注入正能量。中国超大规模市场的供给与需求双端能力，是当前维持物价稳定、夯实增长韧性的关键支撑。中国超大规模市场，也为全球企业开辟更多元的发展机遇。百年变局加速演进，前路难免还有风高浪急、有艰巨挑战，但“我国经济发展基础稳、韧性强、后劲足”“长期向好的支撑条件和基本趋势没有变”。中国经济，将依然是全球经济增长最强大、最稳定、最可靠的动力源。一个稳定发展、开放包容的中国，将始终与世界相向而行，在互",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:38:45+00:00"
+    },
+    {
+      "title": "Tesla under pressure to find new growth driver as SpaceX merger talks hit wall",
+      "link": "https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html",
+      "summary": "With a SpaceX merger off the table at least for now, Tesla investors need other reasons to buy Elon Musk's automaker.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T23:36:15+00:00"
+    },
+    {
+      "title": "国产PCB设备订单放量，部分排单至2027年底",
+      "link": "https://www.jiemian.com/article/15419103.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:34:49+00:00"
+    },
+    {
+      "title": "多条航线出现“抢运”，集运旺季提前启动",
+      "link": "https://www.jiemian.com/article/15419109.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:34:37+00:00"
+    },
+    {
+      "title": "国产头部eVTOL齐聚珠海航展，赛道进入适航取证与商业化落地决胜阶段",
+      "link": "https://www.jiemian.com/article/15419110.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:34:28+00:00"
+    },
+    {
+      "title": "美股23小时交易落地首日，券商纷纷上线新交易服务",
+      "link": "https://www.jiemian.com/article/15419113.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:34:14+00:00"
+    },
+    {
+      "title": "界面早报 | 张国清兼任上海市委书记；特斯拉与SpaceX终止合并谈判",
+      "link": "https://www.jiemian.com/article/15418909.html",
+      "summary": "中国科学院发布关于网传“中国天眼”付费参观的情况通报；中际旭创：完成约50亿元回购股份注销；美股收盘：三大指数集体收跌、费城半导体指数跌近4%，特斯拉大跌超10%、英伟达近4个交易日累跌16%。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:33:30+00:00"
+    },
+    {
+      "title": "特斯拉负责电池生产的副总裁据悉已离职",
+      "link": "https://www.jiemian.com/article/15419116.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:30:41+00:00"
+    },
+    {
+      "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
+      "link": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+      "summary": "The Trump administration's handling of export controls is a growing concern for Congress as it widens its investigations into Nvidia and Jensen Huang.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T23:29:43+00:00"
+    },
+    {
+      "title": "【钛晨报】政治局会议定调2027年经济工作，楼市、股市释放新信号；特斯拉与SpaceX终止合并谈判；社保基金投资范围大幅放宽，权益投资上限可达40%",
+      "link": "https://www.tmtpost.com/8231961.html",
+      "summary": "英伟达GPU被曝存在漏洞；LG新能源全球工厂已陆续恢复生产；《机动车出厂合格证》强制性国家标准发布；《富爸爸穷爸爸》作者宣布清仓加密货币；科沃斯、石头科技等大举囤存储芯片；国晟科技：光伏业务板块主要子公司尚未恢复生产，公司股票12月9日起被实施其他风险警示；中国央行连续第25个月增持黄金。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-07T23:20:00+00:00"
+    },
+    {
+      "title": "高利率重塑定价坐标，2027年全球资产配置转向“确定性”",
+      "link": "https://www.jiemian.com/article/15419101.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:18:53+00:00"
+    },
+    {
+      "title": "“点数成金”提速，超130家A股公司参与数据资产入表",
+      "link": "https://www.jiemian.com/article/15419080.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:18:37+00:00"
+    },
+    {
+      "title": "从“签单”走向“交作业”，算力订单进入兑现期",
+      "link": "https://www.jiemian.com/article/15419072.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:18:20+00:00"
+    },
+    {
+      "title": "雪季“开板”，金融追着场景来",
+      "link": "https://www.jiemian.com/article/15419087.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-07T23:18:05+00:00"
+    },
+    {
+      "title": "CNBC's The China Connection newsletter: The rising dilemma for global companies",
+      "link": "https://www.cnbc.com/2026/12/07/china-business-dilemma-global-companies.html",
+      "summary": "For some foreign businesses, navigating geopolitical and economic uncertainty means using lessons from China to shape their global strategy.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T23:00:02+00:00"
+    },
+    {
+      "title": "中国银行双币种债券在卢森堡证交所挂牌上市",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744594.shtml",
+      "summary": "中新社卢森堡12月7日电 (记者 德永健)12月7日，中国银行卢森堡分行发行的3亿欧元绿色债券和20亿元离岸人民币债券(俗称“点心债”)在卢森堡证交所挂牌上市。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-07T21:55:40+00:00"
+    },
     {
       "title": "SpaceX and Tesla terminate merger talks after valuation clash",
       "link": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
       "summary": "SpaceX and Tesla ended potential merger talks after their special committees failed to agree on terms, including valuation.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-07T14:01:40+00:00"
+      "published": "2026-12-07T21:44:32+00:00"
+    },
+    {
+      "title": "New conditions, less frequent doses: Eli Lilly CEO tells CNBC how the drugmaker plans to build on rapid growth",
+      "link": "https://www.cnbc.com/2026/12/07/eli-lilly-monthly-obesity-drug-brenipatide.html",
+      "summary": "Lilly CEO David Ricks spoke to CNBC about the company's obesity drug pipeline and new developments beyond the booming space.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T21:25:21+00:00"
+    },
+    {
+      "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+      "link": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+      "summary": "Raising rates might be the easiest decision the Fed will have to make for a while.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T20:42:19+00:00"
+    },
+    {
+      "title": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
+      "link": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
+      "summary": "AMD faces questions over revenue from China, as Nvidia CEO Jensen Huang's testimony shines light on the complicated chip supply chain.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T19:34:51+00:00"
+    },
+    {
+      "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
+      "link": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Cryptography—which hides sensitive data like bank information and state secrets behind exceedingly difficult math—is something you rarely hear about when it’s wor",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-12-07T18:28:21+00:00"
+    },
+    {
+      "title": "昨日黄金类基金净值纷纷走高",
+      "link": "http://www.eeo.com.cn/2026/1208/1116724.shtml",
+      "summary": "12月7日，多只黄金主题ETF（交易型开放式指数基金）净值走高，截至收盘，13只产品当日净值增长率均超3%；其中有12只产品成交额超过1亿元，黄金ETF华安成交额为44.37亿元，位居首位。此外，易方达黄金主题C美元和诺安全球黄金A等产品，月内净值增长率也都在2%以上，显示出持有贵金属类资产的基金在该阶段获得了较好的收益。 金价走势方面，12月7日，纽约商品交易所（COMEX）黄金期货2月份合约在3800美元/盎司一线震荡，整...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-07T17:26:21+00:00"
+    },
+    {
+      "title": "New York Times to acquire film review platform Letterboxd",
+      "link": "https://www.cnbc.com/2026/12/07/new-york-times-letterboxd-acquisition.html",
+      "summary": "The New York Times Co. announced it will acquire the film-focused social platform Letterboxd for $330 million in a deal set to close in early 2027.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-07T17:15:51+00:00"
+    },
+    {
+      "title": "Mercedes staff agree to work more without extra pay to keep German factories open",
+      "link": "https://www.cnbc.com/2026/12/07/mercedes-mbg-deal-autos-germany-volkswagen.html",
+      "summary": "Mercedes-Benz workers agreed to work an extra 2.5 hours a week without pay under a tentative deal to keep the automaker’s German factories open.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T15:55:38+00:00"
+    },
+    {
+      "title": "Michael Jordan donates $20 million to NBA Players Legacy Fund",
+      "link": "https://www.cnbc.com/2026/12/07/michael-jordan-donates-20-million-to-nba-players-legacy-fund-.html",
+      "summary": "",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T15:52:45+00:00"
+    },
+    {
+      "title": "Stock trading is moving toward 24/7. Here are the risks for retail investors",
+      "link": "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html",
+      "summary": "Retail traders who want the option to trade around the clock are a step closer to seeing that become a reality.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-07T14:51:53+00:00"
+    },
+    {
+      "title": "美晨科技：关于暂不召开股东会审议本次交易事项的公告",
+      "link": "http://www.eeo.com.cn/2026/1207/1116684.shtml",
+      "summary": "证券日报网讯12月7日，美晨科技发布公告称，公司于2026年12月4日召开第六届董事会第二十四次会议，审议通过了《关于及其摘要的议案》等相关议案。根据相关规则要求以及总体交易工作安排，公司董事会决定暂不召开股东会，待相关工作完成后，公司董事会将择机另行发布召开股东会的通知，提请股东会审议本次交易相关议案。 （编辑 赵思卓）",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-07T14:26:32+00:00"
+    },
+    {
+      "title": "美股延长交易时间，亚洲市场如何应对？",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744569.shtml",
+      "summary": "全球股民怕是要睡不好觉了？",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-07T14:19:23+00:00"
+    },
+    {
+      "title": "特斯拉与SpaceX终止合并谈判，特斯拉特别委员会解散",
+      "link": "http://www.eeo.com.cn/2026/1207/1116683.shtml",
+      "summary": "本文来源：时代财经 12月7日，特斯拉公告中表示，与SpaceX未能就估值等交易条款达成一致，已终止有关潜在业务合并的讨论，特斯拉特别委员会随之解散，其聘请的顾问也已终止相关聘用。 消息传出后，特斯拉美股盘前一度跌超 10%。 时间追溯到10月16日，特斯拉发布二代Roadster跑车，车身搭载属于SpaceX的火箭冷气推进技术。这辆“火箭汽车”点燃了市场对特斯拉和SpaceX合并的想象。 随后SpaceX 三季度财...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-07T14:13:12+00:00"
+    },
+    {
+      "title": "广东省首笔茶产业数据知识产权质押融资落地河源",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744544.shtml",
+      "summary": "中新网河源12月7日电 (记者 郭军)记者7日从广东股权交易中心获悉，近日，在广东省市场监督管理局(知识产权局)、中国人民银行广东省分行及广东省知识产权保护中心指导下，广东股权交易中心联合中国工商银行河源分行，成功推动广东黄花现代农业发展有限公司以持有的数据知识产权出质，获得520万元质押融资支持。此举标志着广东省首笔茶产业数据知识产权质押融资业务成功落地。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-07T13:58:23+00:00"
     },
     {
       "title": "沈鼓集团：关于使用部分闲置募集资金进行现金管理的公告",
@@ -25,46 +297,6 @@
       "source": "经济观察网",
       "category": "产业科技",
       "published": "2026-12-07T13:52:32+00:00"
-    },
-    {
-      "title": "Mercedes staff agree to work more without extra pay to keep German factories open",
-      "link": "https://www.cnbc.com/2026/12/07/mercedes-mbg-deal-autos-germany-volkswagen.html",
-      "summary": "Mercedes-Benz workers agreed to work an extra 2.5 hours a week without pay under a tentative deal to keep the automaker’s German factories open.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T13:49:33+00:00"
-    },
-    {
-      "title": "CoreWeave称已落实2027年底前积压订单所需融资",
-      "link": "https://www.jiemian.com/article/15418798.html",
-      "summary": "12月7日，CoreWeave表示，已通过多项融资安排满足现有积压订单至2027年底所需的母公司层面资金需求。CoreWeave重申2026年业绩指引：营收130亿至133亿美元，调整后营业收入12.75亿至13.75亿美元，资本支出370亿至390亿美元，年末年度经常性收入（ARR）预计为200亿至210亿美元。公司称，2027年若进一步进行母公司层面融资，将主要用于支持增长的机会。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:46:25+00:00"
-    },
-    {
-      "title": "Jane Street拟购入CoreWeave发行的30亿美元股权及认股权证",
-      "link": "https://www.jiemian.com/article/15418797.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:44:49+00:00"
-    },
-    {
-      "title": "英国将向乌克兰提供新一批“风暴之影”巡航导弹",
-      "link": "https://www.jiemian.com/article/15418787.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:32:44+00:00"
-    },
-    {
-      "title": "Musk says SpaceX shares could reach Trump Accounts within a week",
-      "link": "https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html",
-      "summary": "SpaceX could begin distributing shares to Trump Accounts within a week, CEO Elon Musk said Sunday.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T13:32:35+00:00"
     },
     {
       "title": "全国电商质标委年会在杭州召开 加码布局AI电商标准化",
@@ -99,14 +331,6 @@
       "published": "2026-12-07T13:24:12+00:00"
     },
     {
-      "title": "永贵智能：中标中车青岛四方机车车辆股份有限公司高压分线箱项目",
-      "link": "http://www.eeo.com.cn/2026/1207/1116669.shtml",
-      "summary": "证券日报网讯12月7日，永贵智能发布公告称，公司近日收到中车青岛四方机车车辆股份有限公司的一份中标通知书，中标金额合计11062361.00元（含税）。中标项目为芝加哥-高压分线箱-02-07-004，中标产品为高压分线箱。若公司能够签订正式合同并顺利实施，将对公司未来年度的经营业绩产生积极影响，有助于进一步提升公司在轨道交通领域的竞争优势。 （编辑 赵思卓）",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-07T13:23:12+00:00"
-    },
-    {
       "title": "中国进一步完善车辆出厂“身份证”技术信息",
       "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744514.shtml",
       "summary": "中新社北京12月7日电 (记者 刘亮)中国国家市场监管总局(国家标准委)7日公布，其近日批准发布《机动车出厂合格证》强制性国家标准，将自2027年7月1日起正式实施。该标准规定了机动车出厂合格证的配发、样式及项目要求等技术内容。",
@@ -123,36 +347,12 @@
       "published": "2026-12-07T13:16:01+00:00"
     },
     {
-      "title": "CoreWeave拟以每股60美元组合价格发行股票及认股权证，计划募资约30亿美元",
-      "link": "https://www.jiemian.com/article/15418769.html",
-      "summary": "12月7日，人工智能云服务商CoreWeave向美国证券交易委员会提交初步招股说明书补充文件，计划发行700万股A类普通股、5000万份可分离认股权证，以及4300万份预融资认股权证，相关证券及认股权证行权后可发行的股票合计涉及9300万股。每股普通股或每份预融资认股权证均须与一份认股权证捆绑购买，组合发行价为60美元。每份可分离认股权证可按每股95美元的价格认购一股A类普通股，有效期至2031年12月19日；每份预融资认股权证的行权价为每股0.000005美元。此次发行预计募集约30亿美元，扣除承销折扣后、未计发行费用的净收入约为29.7亿美元。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:15:46+00:00"
-    },
-    {
-      "title": "九洲药业艾多沙班片在上海被暂停采购资格",
-      "link": "https://www.jiemian.com/article/15418738.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:14:11+00:00"
-    },
-    {
       "title": "（经济观察）政治局会议定调 2027年中国楼市政策主线明确",
       "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744523.shtml",
       "summary": "中新社北京12月7日电 (记者 庞无忌)中共中央政治局12月7日召开会议，分析研究2027年经济工作。会议提出，推动房地产发展新模式基础制度平稳落地，努力稳住房地产市场。",
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-12-07T13:13:59+00:00"
-    },
-    {
-      "title": "2026年全国星级旅游饭店服务技能竞赛总决赛在南宁落幕",
-      "link": "http://www.eeo.com.cn/2026/1207/1116667.shtml",
-      "summary": "12月4日，为期3天的2026年全国星级旅游饭店服务技能竞赛总决赛在广西南宁落下帷幕。 颁奖典礼现场 主办方 供图 此次总决赛由文化和旅游部、中华全国总工会、共青团中央、全国妇联共同主办，广西壮族自治区文化和旅游厅承办。赛事以“匠心笃行 星程致远”为主题，大力弘扬劳模精神、劳动精神、工匠精神，坚持以赛促学、以赛促训、以赛促建，多方位展现星级服务的温度与风采，持续提升星级旅游饭店从业人员专业能力与...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-07T13:13:15+00:00"
     },
     {
       "title": "我国标准物质总量突破2万项 计量基础支撑能力持续跃升",
@@ -179,76 +379,12 @@
       "published": "2026-12-07T13:10:00+00:00"
     },
     {
-      "title": "陕西旅游：拟2000万元-4000万元回购公司股份",
-      "link": "https://www.jiemian.com/article/15418762.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:09:05+00:00"
-    },
-    {
-      "title": "马斯克称高端GPU租赁需求强劲，SpaceX急寻可立即投入使用的GB300算力",
-      "link": "https://www.jiemian.com/article/15418755.html",
-      "summary": "当地时间12月5日，半导体行业分析机构SemiAnalysis发文称，英伟达B300和GB300 GPU租赁合同价格11月环比下降约10%，不少合同首次出现月度价格回落。对此，马斯克回应称，配备高质量网络连接的大规模GPU集群租赁价格正在显著上涨，而规模较小（约5000块以下）、对网络速度要求不高的GPU集群价格则有所下降。马斯克表示，SpaceX正急需租赁AI及超级智能（SI）计算资源，以便将尚未出租的Colossus 2算力全部用于模型训练。他呼吁拥有可用算力的供应商联系SpaceX，并于12月6日进一步强调，SpaceX只考虑目前已经上线运行的GB300 GPU，同时要求供应商具备良好的",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:08:20+00:00"
-    },
-    {
-      "title": "挚文集团第三季度营收同比下降9%",
-      "link": "https://www.jiemian.com/article/15418750.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:06:57+00:00"
-    },
-    {
       "title": "预测年报：未来20年中国航空运输市场将接收9891架客货机",
       "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744490.shtml",
       "summary": "中新网珠海12月7日电 (记者 孙自法)第十六届中国国际航空航天博览会(中国航展)12月7日在珠海开幕，中国国产大型客机C919和支线客机C909制造商——中国商用飞机有限责任公司(中国商飞)当天在航展上发布其市场预测年报认为，未来20年，中国航空运输市场将接收9891架客货机，包括9706架喷气客机和185架喷气货机。",
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-12-07T13:03:32+00:00"
-    },
-    {
-      "title": "国内商品期货夜盘开盘涨跌不一",
-      "link": "https://www.jiemian.com/article/15418736.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:02:19+00:00"
-    },
-    {
-      "title": "现货白银跌破45美元/盎司",
-      "link": "https://www.jiemian.com/article/15418728.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:02:06+00:00"
-    },
-    {
-      "title": "捷荣技术：客户代工厂（ODM）厂家向华为提供公司的产品精密结构件，该部分业务前三季营收占比不超4%",
-      "link": "https://www.jiemian.com/article/15418727.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:01:36+00:00"
-    },
-    {
-      "title": "汇丰策略师预计美联储立场或趋温和，全球股市年末仍有上涨空间",
-      "link": "https://www.jiemian.com/article/15418717.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T13:01:16+00:00"
-    },
-    {
-      "title": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
-      "link": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
-      "summary": "Jeff Bezos, who founded Blue Origin in 2000, has historically funded the company via sales of his Amazon stock.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T12:52:19+00:00"
     },
     {
       "title": "冷热饮水机新国标发布 性能、安全等体验升级",
@@ -267,60 +403,12 @@
       "published": "2026-12-07T12:46:06+00:00"
     },
     {
-      "title": "国晟科技：光伏业务板块主要子公司尚未恢复生产，股票12月9日起被实施其他风险警示",
-      "link": "https://www.jiemian.com/article/15418709.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T12:44:52+00:00"
-    },
-    {
       "title": "主业增长疲软，春晖智控押注春晖仪表“并表救业绩”|并购一线",
       "link": "https://www.tmtpost.com/8231888.html",
       "summary": "前两次并购表现不佳，此次春晖智控押注春晖仪表",
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-12-07T12:40:44+00:00"
-    },
-    {
-      "title": "我国标准物质总量突破2万项",
-      "link": "https://www.jiemian.com/article/15418699.html",
-      "summary": "市场监管总局消息，2026年前10个月，我国共批准发布国家标准物质1028项，累计批准发布国家标准物质突破2万项，国际计量互认能力稳居国际第一梯队，为科技创新、生态环保、食品安全、医疗卫生等重点领域高质量发展筑牢精准可靠的计量根基。下一步，市场监管总局将进一步优化标准物质批准流程，引导急需领域标准物质研制，持续提升高端和稀缺标准物质自主供给能力，深化标准物质国际互认，强化全链条质量监管，推动标准物质体系在规模扩容基础上实现质量跃升，更好发挥计量基础支撑作用。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T12:32:06+00:00"
-    },
-    {
-      "title": "SpaceX：将继续专注于执行独立发展战略及推进自身使命",
-      "link": "https://www.jiemian.com/article/15418694.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-07T12:31:36+00:00"
-    },
-    {
-      "title": "Stock trading is moving toward 24/7. Here are the risks for retail investors",
-      "link": "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html",
-      "summary": "Retail traders who want the option to trade around the clock are a step closer to seeing that become a reality.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T12:28:57+00:00"
-    },
-    {
-      "title": "渭水源头黄芪“出山”记",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744451.shtml",
-      "summary": "中新网兰州12月7日电 (戴文昌 马富平 李富强)初冬的陇中大地寒意渐浓，乡间沃野却是一派繁忙。眼下，地处渭水源头的甘肃省定西市渭源县莲峰镇，4.2万亩黄芪采挖即将收官，刚出土的鲜黄芪，正从田间地头进入加工车间，循着订单走出大山，铺就一条乡村产业兴旺之路。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-07T12:09:32+00:00"
-    },
-    {
-      "title": "Tech trade volatility: Nvidia falls, bitcoin bounces after nearing three-year low",
-      "link": "https://www.cnbc.com/2026/12/07/tech-trade-volatility-nvidia-falls-bitcoin-bounces-after-nearing-three-year-low.html",
-      "summary": "U.S. stocks start near round-the-clock trading amid pockets of volatility.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T11:38:17+00:00"
     },
     {
       "title": "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial",
@@ -339,14 +427,6 @@
       "published": "2026-12-07T11:21:08+00:00"
     },
     {
-      "title": "定调2027年经济，中央政治局会议释放有力信号",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744409.shtml",
-      "summary": "视频：中央定调2027年经济，释放重要信号来源：三里河",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-07T11:14:17+00:00"
-    },
-    {
       "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
       "link": "https://www.cnbc.com/2026/12/07/nasdaq-nyse-arca-23-5-trading-impact.html",
       "summary": "The battle for global capital is not confined to traditional market hours anymore, as U.S. stock exchanges extend trading to reach investors across time zones.",
@@ -355,28 +435,12 @@
       "published": "2026-12-07T11:12:41+00:00"
     },
     {
-      "title": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
-      "link": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
-      "summary": "The test raises the stakes for Washington in the emerging area of military competition in space, including intercepting missiles from orbit.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T11:08:31+00:00"
-    },
-    {
       "title": "Mini LED背光技术救不了电视行业",
       "link": "https://www.tmtpost.com/8231643.html",
       "summary": "电视越做越好，观众越走越远",
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-12-07T11:01:12+00:00"
-    },
-    {
-      "title": "Asset managers have bet big on the dollar. The surprise jobs miss could upend the trade",
-      "link": "https://www.cnbc.com/2026/12/07/dollar-rally-fed-jobs-report.html",
-      "summary": "Asset managers entered Fed week heavily long the dollar, but November payrolls fell by 6,000, raising questions about the 2027 rate path.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T11:01:00+00:00"
     },
     {
       "title": "人类终于找到红斑狼疮的“命门”",
@@ -393,14 +457,6 @@
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-12-07T10:53:52+00:00"
-    },
-    {
-      "title": "财政部有关负责人就修订出台《全国社会保障基金境内投资管理办法》答记者问",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744411.shtml",
-      "summary": "近日，财政部、人力资源社会保障部公布《全国社会保障基金境内投资管理办法》(财政部 人力资源社会保障部令第117号，以下简称《办法》)，自2027年1月1日起施行。日前，财政部有关负责人就《办法》相关问题回答了记者提问。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-07T10:51:35+00:00"
     },
     {
       "title": "五年前拼命买，现在排队卖：全球CXO集体做减法",
@@ -459,14 +515,6 @@
       "published": "2026-12-07T10:43:37+00:00"
     },
     {
-      "title": "Binance co-CEO dismisses imminent quantum risk, says bitcoin is ‘near the bottom’",
-      "link": "https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html",
-      "summary": "Binance co-CEO Richard Teng told CNBC Monday that fears around quantum risks were based on \"unfounded rumors,\" and that Bitcoin is nearing its bottom.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T10:25:36+00:00"
-    },
-    {
       "title": "Hormuz disruption has cost Qatar 'billions and billions of dollars,' energy minister tells CNBC",
       "link": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html",
       "summary": "The Energy Minister, who is also CEO of QatarEnergy, said key expansions are being delayed because equipment cannot be shipped through the Strait of Hormuz.",
@@ -499,22 +547,6 @@
       "published": "2026-12-07T08:17:32+00:00"
     },
     {
-      "title": "3C 风波背后，安克还困在组织里",
-      "link": "https://www.tmtpost.com/8231230.html",
-      "summary": "最精密的“总统制”沙盘，没留住打硬仗的将军",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-07T08:17:29+00:00"
-    },
-    {
-      "title": "Bitcoin rebounds past $48,000 as AI labs calm encryption panic, but choppy trading ahead",
-      "link": "https://www.cnbc.com/2026/12/07/bitcoin-rebounds-ai-encryption.html",
-      "summary": "Analysts say the cryptocurrency is primed for a short-term relief rally after plunging to its most oversold levels on record last week.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-07T07:26:07+00:00"
-    },
-    {
       "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
       "link": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
       "summary": "China’s vast carbon emissions and its enormous push into green technology paint a complex picture.",
@@ -523,12 +555,12 @@
       "published": "2026-12-07T06:47:44+00:00"
     },
     {
-      "title": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
-      "link": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
-      "summary": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows.",
+      "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
+      "link": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html",
+      "summary": "Modern China's first generation of entrepreneurs face a business transition test.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-06T14:19:33+00:00"
+      "published": "2026-12-07T00:52:54+00:00"
     },
     {
       "title": "Potential government shutdown could derail holiday travel",
@@ -667,14 +699,6 @@
       "published": "2026-12-02T17:01:00+00:00"
     },
     {
-      "title": "The Download: Nvidia’s chip smuggling admission and the noise hurting animals",
-      "link": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/",
-      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Jensen Huang has admitted Nvidia chips were smuggled into China After repeatedly dismissing claims that Nvidia’s chips were being diverted to China, Jensen Huang ",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-12-02T13:10:00+00:00"
-    },
-    {
       "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
       "link": "https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html",
       "summary": "Even with concerns about the economy, consumers continued to spend at high levels during the promotional period of Black Friday through Cyber Monday this year.",
@@ -745,14 +769,6 @@
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-11-29T19:55:37+00:00"
-    },
-    {
-      "title": "Netflix's gaming strategy is maturing. Will it pay off?",
-      "link": "https://www.cnbc.com/2026/11/29/netflix-gaming-strategy.html",
-      "summary": "Netflix has narrowed its gaming push to four areas as it seeks stronger engagement, retention and a clearer payoff from games.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-11-29T13:00:01+00:00"
     },
     {
       "title": "2026年1—10月份全国规模以上工业企业利润增长16.0%",
