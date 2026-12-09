@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08 22:00",
-  "session": "close",
+  "updated": "2026-12-09 08:16",
+  "session": "closed",
   "periods": {
     "20d": {
       "inflow": [
@@ -322,8 +322,8 @@
     }
   },
   "today": {
-    "date": "2026-12-08",
-    "session": "close",
+    "date": "2026-12-09",
+    "session": "closed",
     "up": 4882.0,
     "down": 306.0,
     "flat": 33.0,
@@ -333,11 +333,6 @@
     "zt_real": 108.0,
     "dt_real": 5.0,
     "activity": "93.44%",
-    "source_note": "涨跌家数取自乐咕（含北交所）；涨停/跌停/炸板取自东财池子（不含北交所）",
-    "zt": 108,
-    "dt": 4,
-    "zb": 25,
-    "zb_rate": 18.8,
-    "streak": 4
+    "source_note": "涨跌家数取自乐咕（含北交所）；涨停/跌停/炸板取自东财池子（不含北交所）"
   }
 }
