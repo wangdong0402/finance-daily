@@ -1,7 +1,55 @@
 {
-  "updated": "2026-12-16T18:25:00.396438+00:00",
-  "count": 127,
+  "updated": "2026-12-16T21:24:39.421898+00:00",
+  "count": 129,
   "items": [
+    {
+      "title": "美股散户仍未“逢低买入”：美银客户单周抛售96亿美元，散户连续九周领衔卖出",
+      "link": "https://wallstreetcn.com/articles/3788283",
+      "summary": "美股大跌并未激发散户的逢低买入热情。美银最新资金流向数据显示，上周标普500指数重挫3.2%之际， 美银客户净卖出96亿美元美股，创10月以来最大单周资金流出规模，散户连续第九周领衔抛售。 据路透社12月16日报道，美银证券股票与量化策略师Jill Carey Hall周三发布报告称， 上周美银客户净卖出91亿美元个股及5亿美元股票ETF。除散户外，机构投资者六周来首次转为净卖出，对冲基金则连续第二周净卖出。 尽管散户历来倾向于在市场回调时买入，但这一交易模式近期并未重现。Hall指出，受税损收割等因素影响，12月通常是散户抛售股票最活跃的月份，而1月历来是散户资金流入最强劲的月份。 从资金流",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T21:03:22+00:00"
+    },
+    {
+      "title": "誓言“根除特朗普政府腐败”！舒默敲定参院核心班底，沃伦执掌银行委员会",
+      "link": "https://wallstreetcn.com/articles/3788284",
+      "summary": "随着美国民主党敲定新一届参议院核心委员会主席名单，华盛顿的政治风向正迅速转化为针对华尔街与科技巨头的监管与调查压力。 12月16日，据参议院民主党党团最新发布的官方消息，连任 参议院民主党领袖的查克·舒默（Chuck Schumer）正式公布了第120届国会各委员会主席人选。 其中，在12月初听证会上严厉质询黄仁勋的 沃伦（Elizabeth Warren）将正式出任银行、住房和城市事务委员会主席 ，Ron Wyden将出任财政委员会主席，Sheldon Whitehouse将担任司法委员会主席。 舒默明确表示， 在各委员会主席的带领下，民主党的立法与监督议程将聚焦降低生活成本、结束特朗普政府",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T21:02:57+00:00"
+    },
+    {
+      "title": "最早2月下旬公开申报文件，OpenAI部分高管讨论春季IPO，计划仍未敲定",
+      "link": "https://wallstreetcn.com/articles/3788286",
+      "summary": "12月16日，据科技媒体The Information报道， OpenAI部分高管已就最早于明年2月下旬IPO申报文件展开讨论，此举有望推动该公司在春季正式挂牌上市。 报道援引知情人士表示，相关上市计划目前仍存在变数，OpenAI正在研究不同情境下的上市时间表，最终决定可能受宏观经济事件及美股市场走势影响而迅速调整。 预测市场Polymarket的交易员目前押注，OpenAI在明年6月前完成上市的概率约为57%。若顺利成行，这将是继SpaceX和Anthropic之后，不到一年内诞生的第三宗万亿美元级IPO。 竞品表现提振上市预期 OpenAI早在今年6月便已向证券监管机构秘密递交了IPO申请",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T21:02:37+00:00"
+    },
+    {
+      "title": "报道：美国司法部遭AI网络攻击，微软IIS漏洞波及全球56国",
+      "link": "https://wallstreetcn.com/articles/3788282",
+      "summary": "智能体AI正在加速网络攻击，美国司法部成为最新受害者。据《福布斯》报道， 黑客利用AI工具攻击美国司法部紧急警报系统，有证据显示联邦执法人员的数据遭到窃取。 此次攻击是过去一周针对多个美国政府机构的大规模AI网络攻击的一部分。 攻击源于微软互联网信息服务（IIS）Web服务器的一项严重漏洞。据网络安全公司Infrawatch披露，一个黑客组织上周末仅用13个小时，就对多达80台美国州及联邦政府服务器发起攻击。 据 华尔街见闻此前文章 ，其他攻击目标还包括美国国家航空航天局（NASA）、能源部及专利局。 美国司法部发言人表示，该部门仍在评估微软漏洞造成的影响，并正在立即采取补救措施，以避免业务运",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T19:58:06+00:00"
+    },
+    {
+      "title": "5000亿合作首笔？Anthropic据称洽谈170亿美元债务融资购买英伟达芯片",
+      "link": "https://wallstreetcn.com/articles/3788281",
+      "summary": "人工智能（AI）龙头Anthropic正寻求通过大规模债务融资扩充算力储备，此举将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，所得资金将用于购买英伟达芯片。高盛、阿波罗全球管理公司（Apollo Global Management）和黑石正在参与安排这笔融资的谈判。知情人士表示，交易目前仍处于早期阶段，规模和结构均可能发生变化。 报道传出后，Anthropic、高盛、阿波罗和黑石均拒绝置评，英伟达未回应置评请求。 若交易最终落地，这将是英伟达今年早些时候与六家全球大型资产管理机构达",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T19:23:47+00:00"
+    },
+    {
+      "title": "谷歌发布最强网络安全AI模型，48小时发现逾百个零日漏洞，借力Wiz加速商业化",
+      "link": "https://wallstreetcn.com/articles/3788279",
+      "summary": "随着AI辅助网络攻击激增，谷歌正将网络安全打造为AI商业化的新战场。 12月16日， 谷歌宣布推出旗下迄今最先进的网络安全AI模型Gemini Titanium，具备漏洞发现、验证及修复等七项核心能力。据谷歌披露，在为期48小时的早期测试中，五名网络安全研究人员及研究团队借助该模型发现并报告了超过100个零日漏洞。 考虑到模型兼具网络攻击与防御能力， 谷歌将通过新设立的Fairwind Beacon层级，向经过严格审核的合作伙伴开放Titanium，暂无计划将其作为主流Gemini模型向公众推出。 该模型API定价为每百万输入Token 6美元、每百万输出Token 30美元。 据CNBC报道",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-16T18:34:22+00:00"
+    },
     {
       "title": "豆包的生态攻防战",
       "link": "https://wallstreetcn.com/articles/3788280",
@@ -19,20 +67,12 @@
       "published": "2026-12-16T16:03:04+00:00"
     },
     {
-      "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
-      "link": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
-      "summary": "The AGs are seeking mandatory independent safety oversight and protections for whistleblowers, among other safety measures.",
+      "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
+      "link": "https://www.cnbc.com/2026/12/16/nearly-50percent-odds-that-bitcoin-hits-25000-before-100000-per-kalshi-.html",
+      "summary": "After a federal agency's early December warning to upgrade security infrastructure, traders gave 60% odds bitcoin will fall to $25,000 before hitting $100,000.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-16T18:21:38+00:00"
-    },
-    {
-      "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-      "link": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
-      "summary": "Two bank ETFs fell for 12 straight sessions through Tuesday’s close as investors weighed a flattening Treasury yield curve and cybersecurity risks.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T18:09:56+00:00"
+      "published": "2026-12-16T21:18:51+00:00"
     },
     {
       "title": "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
@@ -40,7 +80,79 @@
       "summary": "As President Donald Trump champions crypto, his family's World Liberty Financial faces growing pressure from lower token prices and reduced stablecoin reserves.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-16T18:01:41+00:00"
+      "published": "2026-12-16T20:33:59+00:00"
+    },
+    {
+      "title": "Principal CEO: Signs ‘AI was involved’ in cyberattack",
+      "link": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html",
+      "summary": "Principal Financial Group CEO Deanna Strable, in an exclusive interview with CNBC, said an AI cyberattack led to 401(k) provider's roughly 12-day outage.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T20:33:01+00:00"
+    },
+    {
+      "title": "Pirro slams JPMorgan Chase, Capital One for debanking Trump but says no laws were broken",
+      "link": "https://www.cnbc.com/2026/12/16/jeanine-pirro-jpmorgan-chase-capital-one-debanking-trump.html",
+      "summary": "U.S. Attorney Jeanine Pirro accused JPMorgan Chase and Capital One of debanking Trump and other customers over political and religious beliefs.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-16T20:13:36+00:00"
+    },
+    {
+      "title": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
+      "link": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+      "summary": "Democrats have vowed when they take majorities in the House and Senate in January to prioritize regulating AI.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T19:46:38+00:00"
+    },
+    {
+      "title": "Kathryn Minshew: Jensen Huang isn’t the problem with corporate America, he’s a symptom",
+      "link": "https://www.cnbc.com/make-it/2026/12/16/jensen-huang-ceo-accountability.html",
+      "summary": "The Muse co-founder Kathryn Minshew explores what Jensen Huang’s return to Nvidia says about CEO power and offers a better way forward for corporate leadership.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T19:40:34+00:00"
+    },
+    {
+      "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
+      "link": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
+      "summary": "Two bank ETFs fell for 12 straight sessions through Tuesday’s close as investors weighed a flattening Treasury yield curve and cybersecurity risks.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T19:37:50+00:00"
+    },
+    {
+      "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
+      "link": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+      "summary": "The AGs are seeking mandatory independent safety oversight and protections for whistleblowers, among other safety measures.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T19:15:44+00:00"
+    },
+    {
+      "title": "Universal is bringing a Sphere venue to its Orlando Epic Universe park",
+      "link": "https://www.cnbc.com/2026/12/16/universal-sphere-orlando-epic.html",
+      "summary": "The 18,000-seat venue will sit next to Universal's newest theme park, Epic Universe, in Orlando.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-16T19:02:28+00:00"
+    },
+    {
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "link": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html",
+      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-16T18:35:10+00:00"
+    },
+    {
+      "title": "The 'Santa Claus' rally looks in doubt. Here's how to hedge",
+      "link": "https://www.cnbc.com/2026/12/16/santa-claus-rally-qqq-put-spread-hedge.html",
+      "summary": "Mike Khouw shows how a January put spread on QQQ could cushion a further tech sell-off, with protection capped below the lower strike.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-16T18:19:10+00:00"
     },
     {
       "title": "United Airlines taps former American exec Raja to run lucrative loyalty program",
@@ -51,28 +163,28 @@
       "published": "2026-12-16T17:57:28+00:00"
     },
     {
+      "title": "支付牌照缩至150张 年内13家机构“离场”",
+      "link": "http://www.eeo.com.cn/2026/1217/1128530.shtml",
+      "summary": "12月15日，江苏爱心消费支付服务有限公司（以下简称“爱心消费支付”）发布公告称，公司因支付牌照即将到期，决定进行业务发展战略的调整，即日起停止售卡和线下特约商户消费。所有线下特约商户未结款项将在公告后3个工作日内全部结清。不同于直接申请注销牌照或是等待续展审查结果，这家预付卡类持牌支付机构选择提前收缩业务、平稳处置存量资金。 公开资料显示，爱心消费支付（原常州市爱心消费经纪服务有限公司更名）...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-16T17:52:16+00:00"
+    },
+    {
+      "title": "第二批个人养老金“固收+”基金陆续登场",
+      "link": "http://www.eeo.com.cn/2026/1217/1128529.shtml",
+      "summary": "个人养老金基金市场迎来新一轮产品扩容。自9月底首批26只“固收+”基金增设养老Y份额后，12月份以来，多家公募基金先后披露旗下二级债基增设养老Y份额。 12月16日，嘉实基金发布关于嘉实双利债券型证券投资基金增加Y类基金份额类别并修改基金合同、托管协议的公告；12月15日，景顺长城基金发布公告称，旗下景顺长城稳健增益债券型证券投资基金增设Y类基金份额，并同步修订基金合同、托管协议部分条款。此前，还有万家基金...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-16T17:52:14+00:00"
+    },
+    {
       "title": "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
       "link": "https://www.cnbc.com/2026/12/16/nvidia-chips-stolen-tractor-trailers.html",
       "summary": "Nvidia is already facing questions from Congress about the distribution and sales of its AI chips in the wake of the Jensen Huang scandal.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-16T17:52:01+00:00"
-    },
-    {
-      "title": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
-      "link": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
-      "summary": "Democrats have vowed when they take majorities in the House and Senate in January to prioritize regulating AI.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T17:30:02+00:00"
-    },
-    {
-      "title": "Supreme Court to hear appeal of $83M verdict against Trump in E. Jean Carroll case",
-      "link": "https://www.cnbc.com/2026/12/16/supreme-court-trump-carroll-appeal.html",
-      "summary": "President Trump was found liable for defaming the writer E. Jean Carroll when he denied her allegation that he raped her in a New York City department store.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T17:18:16+00:00"
     },
     {
       "title": "No boom, no bust: GM, Ford lose U.S. share as Cox forecasts slow sales growth in 2027",
@@ -83,36 +195,12 @@
       "published": "2026-12-16T16:59:29+00:00"
     },
     {
-      "title": "Apple announces $8.5 billion deal with Micron for memory",
-      "link": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
-      "summary": "Micron will manufacture specialty memory for Apple's cellular modems at its facility in Virginia.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T16:42:26+00:00"
-    },
-    {
       "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
       "link": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
       "summary": "Google will limit access to Titanium to a small group of partners and will offer its capabilities to customers through the cybersecurity firm it acquired.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-16T16:39:42+00:00"
-    },
-    {
-      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
-      "link": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html",
-      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-16T16:20:01+00:00"
-    },
-    {
-      "title": "Universal is bringing a Sphere venue to its Orlando Epic Universe park",
-      "link": "https://www.cnbc.com/2026/12/16/universal-sphere-orlando-epic.html",
-      "summary": "The 18,000-seat venue will sit next to Universal's newest theme park, Epic Universe, in Orlando.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-16T16:03:55+00:00"
     },
     {
       "title": "现货白银日内跌超3%",
@@ -179,54 +267,6 @@
       "published": "2026-12-16T14:42:24+00:00"
     },
     {
-      "title": "欧元投资级债的安全垫有多薄？利差走阔25个基点，就能吃掉一年超额收益",
-      "link": "https://wallstreetcn.com/articles/3788267",
-      "summary": "欧元投资级债券的安全边际正不断收窄，风险缓冲空间或已所剩无几。 M&G Investments旗下债券研究平台Bond Vigilantes近日发布分析，作者Riccardo Cumerlato指出，截至11月底，欧元投资级债券的利差缓冲空间仅约25个基点，远低于欧元高收益债券的120个基点。 对于投资级债券而言，利差只需走阔25个基点，就可能吞噬未来一年的全部超额收益。9月的市场波动已显露这一风险：当月利差走阔约12个基点，相当于消耗了近一半的年度收益缓冲。 历史经验显示，信用市场的收益积累与风险释放并不对称。过去六轮欧元高收益债券重新定价中，每次回撤损失的超额收益都相当于此前220至136",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T14:10:05+00:00"
-    },
-    {
-      "title": "远景能源第二单风电REITs挂牌，储能电站、智算中心有望纳入扩募范围",
-      "link": "https://wallstreetcn.com/articles/3788269",
-      "summary": "12月16日，由远景能源有限公司（以下简称“远景能源”）发起、中信证券担任计划管理人的新能源机构间REITs在上海证券交易所挂牌上市，发行规模2.28亿元。 这是继2025年发行全国首单风电机构间REITs后，远景能源在上交所搭建的第二个基础设施资产证券化平台。 未来，远景能源希望装入这一平台的资产，还包括近年来投资热度持续攀升的储能电站和智算中心。 远景能源执行董事周宏文表示，除风电资产外，远景能源在储能电站、智算中心（AIDC）等领域也已形成一定项目储备。未来将根据资产成熟度和市场条件，通过持续扩募丰富资产类型、扩大平台规模。 此次挂牌的“中信证券-远景能源新能源持有型不动产资产支持专项计",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T14:09:25+00:00"
-    },
-    {
-      "title": "大摩：美光HBM明年初涨价或近100%，下一财年增长靠涨价而非放量",
-      "link": "https://wallstreetcn.com/articles/3788266",
-      "summary": "摩根士丹利预计，美光科技的HBM芯片价格将在明年初长期合同重谈后接近翻倍，并将这一重定价视为美光下一财年业绩的核心驱动力。 据摩根士丹利分析， 美光此前在内存市场行情大涨前已与客户签订多年期长约，导致2026年其HBM报价相对平稳，而其他内存产品价格则大幅上涨。随着这批合同即将迎来重谈，摩根士丹利预计本轮定价调整将推动美光HBM价格上涨约100% 。 这一预判对美光的营收结构具有直接影响。摩根士丹利认为，美光下一财年的营收增长将主要来自涨价，而非出货量提升——即在不需要大幅扩大出货规模的情况下，仅凭重定价便可实现营收的显著增长。美光将于美东时间12月17日（周四）美股收盘后公布2027财年第一",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T13:14:40+00:00"
-    },
-    {
-      "title": "巴菲特为何重仓苹果，却错过英伟达？前副手康布斯回忆那道“95%门槛”",
-      "link": "https://wallstreetcn.com/articles/3788263",
-      "summary": "沃伦·巴菲特的投资哲学从未以追逐科技浪潮著称，但一道近乎苛刻的概率门槛，或许才是伯克希尔哈撒韦错过英伟达的真正原因。巴菲特的前副手、在伯克希尔工作长达15年的Todd Combs（托德·康布斯）近日首度披露了这套鲜为人知的决策框架，以及一段曾令巴菲特\"深受震动\"的往事。 Combs在近期播出的\"Invest like the Best\"播客访谈中透露， 伯克希尔在筛选投资标的时，要求目标公司在五年后实现盈利增长的概率须达到95%或以上。正是这一门槛，使得英伟达这类技术变革速度极快的公司难以通过审核。 他坦言，\"也许我们本应给予更高的成功概率认定\"，并承认这一框架可能错失了非对称回报机会。 与此",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T12:55:40+00:00"
-    },
-    {
-      "title": "两党罕见联手，四州检察长起诉AI巨头，要求叫停新模型训练开发",
-      "link": "https://wallstreetcn.com/articles/3788262",
-      "summary": "美国四个州的检察长联合对多家顶级人工智能公司提起联邦诉讼，要求法院强制叫停新模型的训练与开发，此举被视为迄今为止对AI行业最具实质性威胁的法律挑战之一。 此次诉讼由两名共和党籍与两名民主党籍检察长共同发起，跨党派联手的罕见姿态凸显了各方对AI安全风险的高度警惕。 诉讼点名OpenAI、Anthropic、谷歌、Meta、SpaceX等美国AI巨头 ，指控上述企业明知其产品存在安全隐患，仍持续推进开发。 诉讼不寻求任何经济赔偿，而是要求法院颁布紧急禁令，在相关企业能够证明其AI开发符合安全标准之前，暂停新模型的训练工作。此案在罗德岛州提起，其影响范围直指整个前沿AI开发领域，而非公众日常使用的聊",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T12:40:18+00:00"
-    },
-    {
-      "title": "美股回调何时会演变成大跌？德银列出三种可能的导火索",
-      "link": "https://wallstreetcn.com/articles/3788258",
-      "summary": "美股已连续七个交易日收跌并陷入技术性回调，但德意志银行分析师认为，当前市场压力无论从规模还是严重程度，均远未达到历史上几次重大抛售的水平。该行同时列出三大触发条件，警示投资者哪些情形可能将这场回调演变为真正的崩盘。 德银宏观策略师Henry Allen在最新主题报告中指出， 标普500指数较10月初高点下跌约11.6%，美国高收益债券利差报372个基点，与2008年金融危机、2020年新冠疫情冲击及2022年大熊市相比，当前的市场压力仍属温和 。他强调，若缺乏特定触发因素，历史上很难形成更大规模的风险资产抛售。 Allen列出的三大触发条件分别为：经济数据出现实质性恶化、美联储政策立场大幅转向",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-16T12:02:01+00:00"
-    },
-    {
       "title": "习近平主席特使、国务委员谌贻琴出席泰国诗丽吉王太后葬礼仪式",
       "link": "https://www.jiemian.com/article/15455894.html",
       "summary": "",
@@ -283,14 +323,6 @@
       "published": "2026-12-16T15:31:59+00:00"
     },
     {
-      "title": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
-      "link": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html",
-      "summary": "Homebuilder sentiment in December dropped to a 15-year low, as builders struggle with higher interest rates, economic uncertainty and higher costs.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T15:27:07+00:00"
-    },
-    {
       "title": "复旦大学回应副教授李某论文数据造假：举报属实，依法依规严肃处理",
       "link": "https://www.jiemian.com/article/15455855.html",
       "summary": "",
@@ -345,14 +377,6 @@
       "source": "界面新闻",
       "category": "中文宏观",
       "published": "2026-12-16T15:09:11+00:00"
-    },
-    {
-      "title": "DoorDash因其拟与Instacart合并再次成为舆论焦点",
-      "link": "https://www.tmtpost.com/8243842.html",
-      "summary": "拟议中的170亿美元收购案刚刚又多了一位反对者。参议员伊丽莎白·沃纳要求给出答复。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-16T14:13:49+00:00"
     },
     {
       "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
@@ -595,14 +619,6 @@
       "published": "2026-12-16T10:24:37+00:00"
     },
     {
-      "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
-      "link": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
-      "summary": "The G20’s Doral Declaration prioritizes growth and energy security, uses Trump’s term for AI and omits climate change and the war in Ukraine.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-16T10:21:11+00:00"
-    },
-    {
       "title": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
       "link": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
       "summary": "Wall Street is limping toward the end of 2026 as inflation, interest rate and AI worries weigh on stocks.",
@@ -665,6 +681,14 @@
       "source": "钛媒体",
       "category": "产业科技",
       "published": "2026-12-16T09:55:11+00:00"
+    },
+    {
+      "title": "阿里AI“新贵”陈宇森，担负什么重任？",
+      "link": "https://www.tmtpost.com/8243085.html",
+      "summary": "更大的权利，意味着更大的压力。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-16T09:54:39+00:00"
     },
     {
       "title": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
@@ -846,14 +870,6 @@
       "title": "'Dunesday' tickets for $300? Movie resale listings surge ahead of 'Avengers' and 'Dune' premieres",
       "link": "https://www.cnbc.com/2026/12/12/avengers-doomsday-dune-resale-tickets.html",
       "summary": "As anticipation builds ahead of the release of \"Avengers: Doomsday\" and \"Dune: Part Three,\" some moviegoers are turning to resale websites to find seats.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-12T12:00:01+00:00"
-    },
-    {
-      "title": "Why the largest used car auction in the U.S. isn't worried about Carvana",
-      "link": "https://www.cnbc.com/2026/12/12/manheim-used-car-auctions-carvana.html",
-      "summary": "Nearly 12 million used cars will flow through auctions in 2026. The industry's biggest player, Manheim, is investing to fend off rivals.",
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-12-12T12:00:01+00:00"
