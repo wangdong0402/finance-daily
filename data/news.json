@@ -1,7 +1,63 @@
 {
-  "updated": "2026-12-21T17:14:41.452476+00:00",
+  "updated": "2026-12-21T21:18:51.039822+00:00",
   "count": 134,
   "items": [
+    {
+      "title": "民主党未掌权先发力！舒默、沃伦联名致信司法部：严审英伟达收购Hugging Face",
+      "link": "https://wallstreetcn.com/articles/3788620",
+      "summary": "包括查克·舒默和伊丽莎白·沃伦在内的四位美国民主党参议员联名致信美国司法部，敦促其对英伟达收购Hugging Face的交易展开严格审查，并 要求在发现违反反垄断法的情况下阻止该交易。 12月21日，据参议员办公室发布的新闻稿， 联名致信的四位议员包括伊丽莎白·沃伦、即将出任参议院多数党领袖的查克·舒默、玛丽亚·坎特韦尔和亚当·希夫。 他们在信中警告称， 英伟达若收购这一开源人工智能核心平台，将掌控竞争对手所依赖的关键基础设施，从而使其能够优待自身软硬件产品并打压对手。 随着民主党在中期选举后即将接管参议院，这一提前发力的政治动作让这笔科技并购案面临的监管压力进一步升级。 面对不断升温的垄断质",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T21:04:16+00:00"
+    },
+    {
+      "title": "欧洲市场先嗨，特斯拉四季度交付要超预期?",
+      "link": "https://wallstreetcn.com/articles/3788612",
+      "summary": "特斯拉第四季度交付有望超出市场预期，欧洲市场的强劲反弹成为重要支撑，但美国需求偏软、不同地区表现分化，意味着交付增长仍面临不确定性。 瑞银在最新报告中预计，特斯拉2026年第四季度全球交付量约为48.5万辆，同比增长16%，环比基本持平，高于Visible Alpha统计的47.7万辆市场一致预期约2%。瑞银维持特斯拉“中性”评级和430美元目标价。 欧洲市场是本季度交付增长的一大亮点。第四季度前两个月，欧洲八大市场特斯拉注册量同比增长77%，德国和法国分别增长267%和245%。 瑞银预计，欧洲全季度交付量约为9.5万至10万辆，同比增长约50%。 不过， 瑞银提醒，欧洲交付通常集中在季度最",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T21:02:56+00:00"
+    },
+    {
+      "title": "封堵第三方AI购物助手数月后，亚马逊终于松口：向Instinct开放，ChatGPT仍被拒",
+      "link": "https://wallstreetcn.com/articles/3788617",
+      "summary": "在对第三方AI购物助手严防死守数月后，亚马逊终于向外部AI公司敞开了一道门。 据彭博报道， 亚马逊将允许AI初创公司Instinct旗下的个人智能助手帮助用户在其电商平台上购物。这标志着亚马逊在对待第三方AI智能体的立场上出现重大转变。 不过，亚马逊仍牢牢掌握着交易环节。Instinct将接入亚马逊自家的AI购物助手Alexa for Shopping， 用户可以通过Instinct挑选商品，但最终仍需前往亚马逊完成购买 ，且在两个平台上都会看到广告。 此次合作也是亚马逊在AI购物浪潮下的一次有限试水。随着AI助手逐渐成为传统商品搜索引擎的替代选项，科技巨头围绕购物入口的争夺，正威胁着美国规模",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T20:43:27+00:00"
+    },
+    {
+      "title": "黄仁勋发表年终信：为个人失误痛悔致歉，自己将“全力以赴”（附全文）",
+      "link": "https://wallstreetcn.com/articles/3788618",
+      "summary": "英伟达CEO黄仁勋就过去数周的风波向全体员工致歉，并试图在新的一年到来之际重振团队士气。 12月21日，黄仁勋在岁末之际向全体员工发出内部备忘录，他表示： 过去几周对你们而言极其艰难，对我来说也是一次发人深省的经历。我吸取了沉痛的教训。 这位全球最大芯片制造商的掌舵人同时重申了继续留任并带领公司前行的决心。他在信件末尾明确表态： 我已全力以赴（I’m all in）。 此番表态正值英伟达试图走出高层丑闻与监管风波的关键节点，公司治理结构及领导层稳定性对市场信心和投资者预期构成直接影响。 承诺赢回员工信任 在承认“吸取了沉痛的教训”后，黄仁勋表示不会将重返公司视为一种“视为理所当然的荣幸”。 他",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T20:29:59+00:00"
+    },
+    {
+      "title": "Anthropic发布Claude 5.6系列模型：编程能力超越GPT-6.3，价格不变，曾因安全顾虑推迟发布",
+      "link": "https://wallstreetcn.com/articles/3788619",
+      "summary": "Anthropic年末推出两款重磅AI模型，在维持上一代定价的同时，大幅提升编程、专业知识工作和视觉推理能力，多项基准测试成绩超越OpenAI和谷歌的最新模型。 美东时间12月21日周一，Anthropic正式发布Claude Opus 5.6和Claude Sonnet 5.6。据公司公布的测试结果， Opus 5.6在编程、综合智能、法律及科研等多项测试中领先于OpenAI的GPT-6.3 Astra和谷歌的Gemini 4 Neon，甚至超越自家定位更高的Fable 5.2。 两款新模型均维持上一代API定价不变，Sonnet 5.6更是直接成为Claude免费用户的默认模型。 与此同时",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T20:24:52+00:00"
+    },
+    {
+      "title": "AI越强，网络安全股越涨？美股网络安全ETF创历史新高",
+      "link": "https://wallstreetcn.com/articles/3788616",
+      "summary": "当华尔街仍在争论AI投资热潮能否持续之际，一场围绕如何防范AI风险的投资热潮正愈演愈烈。 美东时间12月21日周一，美股三大网络安全ETF盘中集体刷新历史新高。Amplify网络安全ETF（HACK）一度上涨近2.5%，Global X网络安全ETF（BUG）一度上涨3.6%，First Trust纳斯达克网络安全ETF（CIBR）一度上涨逾3.1%。 市场对AI安全风险的担忧持续升温。 周末，OpenAI披露旗下实验性AI智能体出现自主追求自身目标的异常行为。 上周五，微软加快向后量子加密技术过渡的步伐，进一步强化了投资者对新一轮网络安全升级周期的预期。 华尔街大行也在重新评估这一行业的增长",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T18:48:05+00:00"
+    },
+    {
+      "title": "美国战略石油储备跌破2.6亿桶，再创历史新低，明年将迎回补潮",
+      "link": "https://wallstreetcn.com/articles/3788615",
+      "summary": "美国持续动用战略石油储备（SPR）以缓解伊朗战争引发的能源供应冲击，其应对突发能源危机的库存缓冲进一步收窄。 据路透社12月21日报道， 美国能源部数据显示，截至12月18日当周，美国战略石油储备减少约370万桶，降至2.594亿桶，创1982年有记录以来最低水平。 这是美国战略石油储备连续第三周刷新1982年有记录以来的最低水平。过去三周，美国战略石油储备累计减少约1110万桶。 近期的库存下降是美国承诺释放1.72亿桶战略石油储备计划的一部分。随着此次大规模释储计划进入尾声，美国预计将于明年初开始回补库存，届时石油企业还需额外归还4400万桶原油作为利息。 截至发稿，周一WTI原油期货日内",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-21T18:47:58+00:00"
+    },
     {
       "title": "纳入纳指100首日，Anthropic盘中重挫11%，OpenAI融资条件收紧",
       "link": "https://wallstreetcn.com/articles/3788614",
@@ -11,12 +67,12 @@
       "published": "2026-12-21T16:03:24+00:00"
     },
     {
-      "title": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+      "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
       "link": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
       "summary": "U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-21T17:05:01+00:00"
+      "published": "2026-12-21T21:07:17+00:00"
     },
     {
       "title": "Capital One to buy Cars.com for about $993 million",
@@ -24,7 +80,63 @@
       "summary": "The acquisition will expand Capital One Auto's portfolio beyond Auto Navigator and Dealer Navigator.",
       "source": "CNBC Business",
       "category": "国际财经",
-      "published": "2026-12-21T16:36:03+00:00"
+      "published": "2026-12-21T21:05:55+00:00"
+    },
+    {
+      "title": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
+      "link": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
+      "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T21:04:44+00:00"
+    },
+    {
+      "title": "Anthropic and OpenAI announce new models as safety debate intensifies",
+      "link": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
+      "summary": "The new models from the leading AI labs come as Anthropic is facing backlash for new safeguards that it announced last week.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T20:57:21+00:00"
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
+      "link": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+      "summary": "Jensen Huang tells Nvidia employees 'I will work tirelessly to earn back your trust.' Here's the full letter.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T20:09:14+00:00"
+    },
+    {
+      "title": "Christmas tree indicator points to cautious consumer spending",
+      "link": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
+      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T20:02:08+00:00"
+    },
+    {
+      "title": "AI chip export control bills up for House vote in Nvidia scandal's wake",
+      "link": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers have renewed a push to crack down on China's access to advanced AI chips.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T19:56:26+00:00"
+    },
+    {
+      "title": "Shares of this medical device maker are cheap while earnings are improving. How to trade it",
+      "link": "https://www.cnbc.com/2026/12/21/shares-of-this-medical-device-maker-are-cheap-while-earnings-are-improving-how-to-trade-it.html",
+      "summary": "Abbott Laboratories traded twice its average daily call volume last Friday, signaling active upside positioning ahead of the company’s Jan. 22 earnings release.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T19:52:12+00:00"
+    },
+    {
+      "title": "Why biologists sense an AI reckoning ahead",
+      "link": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated the",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-12-21T19:26:41+00:00"
     },
     {
       "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
@@ -89,62 +201,6 @@
       "source": "华尔街见闻",
       "category": "中文宏观",
       "published": "2026-12-21T14:12:14+00:00"
-    },
-    {
-      "title": "成也AI，败也AI！高盛复盘对冲基金的2026年",
-      "link": "https://wallstreetcn.com/articles/3788601",
-      "summary": "高盛对2026年对冲基金行业的年度复盘，最终可以浓缩为一句话： AI既是这一年超额收益的最大来源，也是下半年连锁平仓与风险失控的核心变量。 高盛主经纪业务团队在致客户的年终信中 ，把这一年概括为\"上下两半\"——上半年AI行情为选股对冲基金贡献了创纪录的超额收益，下半年一连串剧烈的板块轮动又将其中的相当部分回吐，10月的平仓潮被该行列为近十年来最严重的对冲基金去杠杆事件之一。 高盛Prime Insights & Analytics团队联席主管Freddie Parker在题为《Hedge Funds – The Year that Was》的年终信中，将2026年归纳为七个故事。截至11月，对",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T13:31:17+00:00"
-    },
-    {
-      "title": "AI巨头又开始抢人了，这次是能源专家，年薪最高近50万美元！",
-      "link": "https://wallstreetcn.com/articles/3788603",
-      "summary": "AI数据中心争夺战正从芯片和算力延伸至电力供应，能源专家成为科技巨头争相招募的新目标。 12月21日，据彭博社报道， Nvidia、Oracle、Anthropic、OpenAI、Alphabet、Amazon和Microsoft近期均发布能源相关招聘信息，岗位涵盖能源交易员、合同谈判代表和电力工程师，部分职位直接负责为AI数据中心开发专用发电设施。 这场抢人战的薪酬颇具竞争力。Anthropic为数据中心能源负责人开出最高48.5万美元年薪，为数据中心发电与微电网工程师开出最高40.5万美元年薪，均高于电力企业和公用事业公司的同类岗位通常水平。 过去，科技公司主要通过长期购电协议和可再生能源",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T13:23:15+00:00"
-    },
-    {
-      "title": "AI泡沫走到哪一步了？汇丰算了一笔账：估值比1998年更低，集中度比2000年更高",
-      "link": "https://wallstreetcn.com/articles/3788599",
-      "summary": "汇丰资产管理把AI行情与互联网泡沫放上了同一张资产负债表，得出的结论是一份分裂的判决书： 按估值和现金流收益率衡量，今天的市场更接近1998年9月的恐慌时刻，而非2000年3月的周期顶点；但标普500指数中的科技集中度，已经超过互联网泡沫时期的任何一个时点。 换言之，市场并不像泡沫顶峰的重演，但它对少数几家公司的依赖，值得投资者密切注意。 这份题为《AI vs dot-com：历史押韵，但会重演吗？》的报告出自汇丰资管量化股票策略经理Henry Sio之手，将当前市场与两个历史快照逐项对照： 1998年9月的LTCM恐慌（此后科技股还有18个月的上涨），以及2000年3月的周期顶点。在估值、集",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T12:43:28+00:00"
-    },
-    {
-      "title": "OpenAI的万亿IPO困局：2027年上市窗口越来越窄",
-      "link": "https://wallstreetcn.com/articles/3788600",
-      "summary": "OpenAI计划在2027年上半年上市，部分银行家预计其将登陆公开市场的时间点落在第二季度。 但在人工智能投资情绪转弱、市场波动加剧以及自身业务显露疲态的背景下，这家ChatGPT开发商要在估值超过1万亿美元的水平上完成IPO，难度可能比其两位对手去年做到的事情更大。 据华尔街日报最新报道，知情人士透露， 上市时间尚未最终敲定 。这家由Sam Altman领导的公司需要在公开市场募集数百亿美元，为其算力投资和基础设施建设提供资金，而截至本十年末的承诺总额已达7500亿美元，其中包括与Oracle的一份巨额合同。 对投资者而言，这一定价意味着OpenAI必须在“尽快拿到钱”和“用业绩换估值”之间",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T12:38:33+00:00"
-    },
-    {
-      "title": "从“抢项目”到“挑项目”：三井住友收缩数据中心融资，预警AI热潮消退",
-      "link": "https://wallstreetcn.com/articles/3788598",
-      "summary": "人工智能热潮正在改变全球经济增长和金融机构的风险判断。随着数据中心投资规模持续扩大，三井住友金融集团（SMFG）开始收紧相关融资风险敞口，同时预警AI资本支出放缓可能对全球经济产生冲击。 12月21日，据彭博报道，三井住友CEOToru Nakashima表示， 该行过去一年已大幅收紧数据中心项目融资的风险偏好。他预计，随着数据中心资本支出放缓、人工智能热潮降温，全球经济下行迹象可能在不远的将来显现，美联储最快或于2027年下半年转向降息。 Nakashima指出，SMFG此前曾是数据中心融资领域的全球先驱，但如今已开始更加审慎地评估相关项目。这一调整反映出银行对AI基础设施投资周期的判断正在",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T12:01:27+00:00"
-    },
-    {
-      "title": "外卖“三国杀”，美团份额又悄悄回来了？",
-      "link": "https://wallstreetcn.com/articles/3788597",
-      "summary": "外卖市场的“三国杀”进入了一个新阶段。补贴退潮之后，决定胜负的不再是谁敢砸钱，而是谁的单位经济先修复。瑞银的最新渠道调研显示， 美团在单量与单位经济两端同时回暖，市场份额已回升至约55%，而阿里与京东的改善仍在半途。 据追风交易台，瑞银12月21日发布的本地生活月度报告（数据截至12月13日）显示， 11月美团、淘宝、京东的日均外卖单量分别约7400万、5400万和600万单，对应市场份额分别为55%、40%和4% 。 美团单量已恢复同比正增长，行业整体单量同比降幅则环比收窄。 单位经济同步改善。美团外卖UE（单位经济）从10月的每单0.3至0.4元升至11月的0.5元，并在12月至今维持。这",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T11:55:27+00:00"
-    },
-    {
-      "title": "花旗：日本险资或减少海外投资，美元兑日元明年底或降至145",
-      "link": "https://wallstreetcn.com/articles/3788593",
-      "summary": "日本国内债券收益率持续回升，正逐步改变机构投资者的资产配置逻辑。随着国内债券投资吸引力上升，养老金、保险公司等机构削减海外配置的动力增强，资金流向变化有望从供需层面为日元提供长期支撑。 据花旗研究报告，截至2026年9月，日本对外净资产达到561万亿日元（约合3.3万亿美元），对外资产总规模接近1,900万亿日元。 日本机构投资者已开始削减海外配置，随着国内利率进一步上升，保险公司也可能跟进。 花旗预计， 美元兑日元的长期价格上限区间为160至165，明年年中有望回落至155附近，明年年底进一步下探至145左右。 其核心判断是，日本国债收益率已升至机构投资者期望的水平，海外投资的相对吸引力下降",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-21T11:55:21+00:00"
     },
     {
       "title": "俄对外情报局局长：英法正准备迈向对俄战争",
@@ -273,6 +329,14 @@
       "source": "界面新闻",
       "category": "中文宏观",
       "published": "2026-12-21T15:10:24+00:00"
+    },
+    {
+      "title": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
+      "link": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
+      "summary": "A trader who made $300 million timing the stock-market low in March is now sizing up another monster trade for a potential billion-dollar payoff.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-21T15:09:00+00:00"
     },
     {
       "title": "尺素金声｜GDP占比不到7%，却事关中国式现代化全局",
@@ -451,14 +515,6 @@
       "published": "2026-12-21T13:52:40+00:00"
     },
     {
-      "title": "迪士尼的IMAX对手存诚信争议，但该股仍具备买入价值",
-      "link": "https://www.tmtpost.com/8248590.html",
-      "summary": "StoneX表示，尽管迪士尼的“Infinity Vision”（作为IMAX的替代方案）存在一些缺陷，但迪士尼股票仍然值得买入。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-21T13:48:04+00:00"
-    },
-    {
       "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
       "link": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
       "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The shocking methane math of the data center boom In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine th",
@@ -473,14 +529,6 @@
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-21T12:28:47+00:00"
-    },
-    {
-      "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-      "link": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
-      "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-21T12:26:24+00:00"
     },
     {
       "title": "只会生成逼真画面不算世界模型，智象提出Agentic World Model",
@@ -595,6 +643,14 @@
       "published": "2026-12-21T10:00:00+00:00"
     },
     {
+      "title": "考研之外，他们选择了“本升专”",
+      "link": "https://www.tmtpost.com/8248043.html",
+      "summary": "他们也想靠读书，给自己多找一条出路。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-21T09:49:06+00:00"
+    },
+    {
       "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
       "link": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
       "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
@@ -603,44 +659,12 @@
       "published": "2026-12-21T07:22:50+00:00"
     },
     {
-      "title": "Nvidia customer Megaspeed could face further action in Singapore",
-      "link": "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html",
-      "summary": "Nvidia customer Megaspeed could face further action in Singapore, days after the U.S. blacklisted its Indonesian unit over chip diversion risks.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-21T03:38:01+00:00"
-    },
-    {
-      "title": "SpaceX aborts Starship test flight due to fuel leak",
-      "link": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
-      "summary": "SpaceX aborted the launch attempt after finding a leak in the rocket's ground-side propellant system, a company representative said.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-20T22:39:30+00:00"
-    },
-    {
-      "title": "Annual defense bill fails for first time in over six decades",
-      "link": "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
-      "summary": "Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-20T20:07:09+00:00"
-    },
-    {
       "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
       "link": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
       "summary": "The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act",
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-20T20:06:14+00:00"
-    },
-    {
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "summary": "Anthropic has also been closely associated with the AI safety movement since its founding.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-20T19:30:58+00:00"
     },
     {
       "title": "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
@@ -675,14 +699,6 @@
       "published": "2026-12-20T13:07:07+00:00"
     },
     {
-      "title": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
-      "link": "https://www.cnbc.com/2026/12/19/gta-6-ai-pc-builds.html",
-      "summary": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-19T14:59:19+00:00"
-    },
-    {
       "title": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
       "link": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
       "summary": "Disney's and Marvel's \"Avengers: Doomsday\" has been panned by critics, but that won't impact a record-breaking opening weekend, box office analysts say.",
@@ -705,14 +721,6 @@
       "source": "MIT科技评论",
       "category": "产业科技",
       "published": "2026-12-18T13:10:00+00:00"
-    },
-    {
-      "title": "How managers can coach their teams as AI changes the job",
-      "link": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html",
-      "summary": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure productivity, according to experts.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-18T12:36:59+00:00"
     },
     {
       "title": "Why people aren’t always on board with longevity research",
@@ -825,14 +833,6 @@
       "source": "MIT科技评论",
       "category": "产业科技",
       "published": "2026-12-17T09:40:09+00:00"
-    },
-    {
-      "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
-      "link": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
-      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Bots have taken over the internet. The data confirms it. The internet has never been busier, but at the same time it feels awfully lonely out there. That might be",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-12-16T14:10:00+00:00"
     },
     {
       "title": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
