@@ -228,6 +228,41 @@ def ths_resident_deposit():
     return pd.DataFrame({"月份": df.iloc[:, 0], "住户存款": pd.to_numeric(df[col], errors="coerce")})
 
 
+def ths_rmb_deposit_all():
+    """同花顺-人民币存款余额：DataFrame[月份, 各项存款, 住户存款]，单位亿元。
+    注意：同花顺这两列列名是「新增存款-数量」「新增储蓄存款-数量」，实际值是余额（存量），
+    不是当月增量——列名是它家历史遗留的误导，数值与央行口径的余额一致。"""
+    df = ak.macro_china_rmb_deposit_ths()
+    return pd.DataFrame({
+        "月份": df["月份"],
+        "各项存款": pd.to_numeric(df["新增存款-数量"], errors="coerce"),
+        "住户存款": pd.to_numeric(df["新增储蓄存款-数量"], errors="coerce"),
+    })
+
+
+def ths_rmb_loan_balance():
+    """同花顺-人民币贷款余额：DataFrame[月份, 贷款余额]，单位亿元。
+    取「累计人民币贷款-总额」这一列，即人民币贷款余额（存量）。"""
+    df = ak.macro_china_rmb_loan_ths()
+    return pd.DataFrame({
+        "月份": df["月份"],
+        "贷款余额": pd.to_numeric(df["累计人民币贷款-总额"], errors="coerce"),
+    })
+
+
+def merge_by_month(*maps):
+    """把若干 {月份: 数值} 字典按月份合并，只增不减。
+    后面的 map 覆盖前面的（新数据优先），窗口滑出但历史里存在的月份保留；缺值填 None。
+    返回 (labels, [每个 map 对应的一列])，列的顺序与入参一致。"""
+    if not maps:
+        return [], []
+    non_empty = [m for m in maps if m]
+    if not non_empty:
+        return [], [[] for _ in maps]
+    labels = sorted(set().union(*[set(m.keys()) for m in non_empty]))
+    return labels, [[(m.get(l) if m else None) for l in labels] for m in maps]
+
+
 def _curl_get(url, timeout=25, headers=None):
     """
     用系统 curl 取文本。
@@ -749,43 +784,102 @@ def main():
         print("    [提示] 财政收支未取到，跳过")
     time.sleep(1)
 
-    # 17. 居民存款余额（同花顺，近 30 个月）+ 本外币存款余额（东财）
-    print("[信息] 抓取 住户存款余额 vs 本外币存款余额 ...")
-    sv_labels, sv_vals, all_map = [], [], {}
-    try:
-        df_sv = ths_resident_deposit()
-        sv_col = "住户存款"
-        sv_labels, sv_vals = monthly_by_ym(df_sv, "月份", sv_col, target_len=30)
-        sv_vals = [round(v / 10000, 2) for v in sv_vals]
-        print(f"    [成功] 住户存款 {len(sv_vals)} 个月，最新 {sv_labels[-1] if sv_labels else '无'}：{sv_vals[-1] if sv_vals else '无'} 万亿元")
-    except Exception as e:
-        print(f"  [失败] 住户存款: {e}")
-    try:
-        df_dp = ak.macro_china_deposit()
-        dp_labels, dp_vals = monthly_by_ym(df_dp, "月份", "累计", target_len=72)
-        all_map = dict(zip(dp_labels, [round(v / 10000, 2) for v in dp_vals]))
-        print(f"    [成功] 本外币存款 {len(all_map)} 个月，最新 {dp_labels[-1]}：{dp_vals[-1] / 10000:.2f} 万亿元")
-    except Exception as e:
-        print(f"  [失败] 本外币存款: {e}")
+    # 17. 人民币存款余额（住户 / 各项）+ 人民币贷款余额 + 存贷比
+    #     三者统一走同花顺人民币口径，配对比率才干净；只增不减，逐月累积历史
+    print("[信息] 抓取 人民币存款余额 / 贷款余额 / 存贷比 ...")
+    old_dep = old_charts.get("deposit", {})
+    old_dep_labels = old_dep.get("labels", [])
+    old_dep_series = {s.get("name"): (s.get("data") or []) for s in old_dep.get("series", [])}
+    # 只继承「住户存款余额」的历史；旧的「本外币存款余额」是另一口径，不能混用
+    old_house_map = {l: v for l, v in zip(old_dep_labels, old_dep_series.get("住户存款余额", [])) if v is not None}
+    old_bal_map = {l: v for l, v in zip(old_dep_labels, old_dep_series.get("各项存款余额", [])) if v is not None}
+    old_loan_map = {l: v for l, v in zip(old_dep_labels, old_dep_series.get("人民币贷款余额", [])) if v is not None}
 
-    if sv_labels and sv_vals and all_map:
+    dep_map, house_map, loan_map = {}, {}, {}
+    try:
+        df_d = ths_rmb_deposit_all()
+        d_lab, d_val = monthly_by_ym(df_d, "月份", "各项存款", target_len=30)
+        dep_map = {l: round(v / 10000, 2) for l, v in zip(d_lab, d_val)}
+        h_lab, h_val = monthly_by_ym(df_d, "月份", "住户存款", target_len=30)
+        house_map = {l: round(v / 10000, 2) for l, v in zip(h_lab, h_val)}
+        print(f"    [成功] 各项存款 {len(dep_map)} 个月，最新 {d_lab[-1]}：{dep_map[d_lab[-1]]} 万亿元；住户存款 {len(house_map)} 个月")
+    except Exception as e:
+        print(f"  [失败] 人民币存款余额: {e}")
+    try:
+        df_l = ths_rmb_loan_balance()
+        l_lab, l_val = monthly_by_ym(df_l, "月份", "贷款余额", target_len=30)
+        loan_map = {l: round(v / 10000, 2) for l, v in zip(l_lab, l_val)}
+        print(f"    [成功] 贷款余额 {len(loan_map)} 个月，最新 {l_lab[-1]}：{loan_map[l_lab[-1]]} 万亿元")
+    except Exception as e:
+        print(f"  [失败] 人民币贷款余额: {e}")
+
+    if dep_map and loan_map:
+        labels, cols = merge_by_month(old_bal_map, dep_map, old_house_map, house_map, old_loan_map, loan_map)
+        # cols 顺序：旧各项、新各项、旧住户、新住户、旧贷款、新贷款 —— 后面的覆盖前面的
+        def _pick(*arrs):
+            out = []
+            for i in range(len(labels)):
+                val = None
+                for a in arrs:
+                    if a[i] is not None:
+                        val = a[i]
+                out.append(val)
+            return out
+
+        dep_bal = _pick(cols[0], cols[1])
+        house = _pick(cols[2], cols[3])
+        loan_bal = _pick(cols[4], cols[5])
+        ratio = [round(a / b * 100, 1) if (a is not None and b) else None for a, b in zip(loan_bal, dep_bal)]
+
+        # 历史里可能残留只有住户存款、没有各项存款/贷款余额的最早月份，
+        # 去掉开头缺值的月份，保证三张图起点一致、存贷比首点不为空
+        while labels and (dep_bal[0] is None or loan_bal[0] is None):
+            labels.pop(0)
+            dep_bal.pop(0)
+            house.pop(0)
+            loan_bal.pop(0)
+            ratio.pop(0)
+
         new_charts["deposit"] = {
-            "name": "存款余额：住户 vs 全部 (万亿元)",
+            "name": "存款余额：住户 vs 各项（万亿元，人民币）",
             "category": "货币",
             "type": "multi_line",
-            "labels": sv_labels,
+            "labels": labels,
             "series": [
-                {"name": "住户存款余额", "color": "#ef4444", "data": sv_vals},
-                {"name": "本外币存款余额", "color": "#3b82f6", "data": [all_map.get(l) for l in sv_labels]},
+                {"name": "住户存款余额", "color": "#ef4444", "data": house},
+                {"name": "各项存款余额", "color": "#3b82f6", "data": dep_bal},
             ],
+            "note": f"{labels[-1]}：住户 {house[-1]} / 各项 {dep_bal[-1]}",
         }
-        ratio = round(sv_vals[-1] / all_map.get(sv_labels[-1], 1) * 100, 1) if all_map.get(sv_labels[-1]) else 0
-        print(f"    [完成] 存款余额图，{len(sv_labels)} 个月，住户占比 {ratio}%")
-    elif "deposit" in old_charts:
-        new_charts["deposit"] = old_charts["deposit"]
-        print("    [兜底] 已恢复历史 存款余额 数据")
+        new_charts["loan_balance"] = {
+            "name": "存贷款余额：存款 vs 贷款（万亿元，人民币）",
+            "category": "货币",
+            "type": "multi_line",
+            "labels": labels,
+            "series": [
+                {"name": "人民币存款余额", "color": "#3b82f6", "data": dep_bal},
+                {"name": "人民币贷款余额", "color": "#f59e0b", "data": loan_bal},
+            ],
+            "note": f"{labels[-1]}：{dep_bal[-1]} / {loan_bal[-1]}",
+        }
+        last_ratio = next((v for v in reversed(ratio) if v is not None), None)
+        new_charts["loan_deposit_ratio"] = {
+            "name": "存贷比：贷款 ÷ 存款（%）",
+            "category": "货币",
+            "type": "line",
+            "color": "#8b5cf6",
+            "labels": labels,
+            "data": ratio,
+            "note": f"{labels[-1]}：{last_ratio}%",
+        }
+        first_ratio = next((v for v in ratio if v is not None), None)
+        print(f"    [完成] 存款/贷款/存贷比 各 {len(labels)} 个月（{labels[0]} → {labels[-1]}），"
+              f"存贷比 {first_ratio}% → {last_ratio}%")
     else:
-        print("    [提示] 存款余额未取到，跳过")
+        for k in ("deposit", "loan_balance", "loan_deposit_ratio"):
+            if k in old_charts:
+                new_charts[k] = old_charts[k]
+        print("    [兜底] 存款/贷款数据未取到，沿用历史")
 
     os.makedirs("data", exist_ok=True)
     with open("data/macro.json", "w", encoding="utf-8") as f:

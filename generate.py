@@ -406,7 +406,7 @@ def build_macro_html(macro_data):
         
         cat_charts = [v for k, v in charts.items() if v["category"] == cat_id]
         if cat_id == "货币":
-            desired_order = ["货币供应量", "新增人民币贷款", "社会融资规模", "LPR"]
+            desired_order = ["货币供应量", "新增人民币贷款", "社会融资规模", "存款余额", "存贷款余额", "存贷比", "LPR"]
             def sort_key(c):
                 for i, name in enumerate(desired_order):
                     if name in c["name"]:
@@ -420,8 +420,11 @@ def build_macro_html(macro_data):
         else:
             for cfg in cat_charts:
                 key = [k for k, v in charts.items() if v == cfg][0]
+                note = cfg.get("note") or ""
+                note_html = (f'<span style="font-size:12px; font-weight:600; color:#0ea5e9; margin-right:10px;">{note}</span>'
+                             if note else "")
                 # 这里改成了紧凑的拼接，避免缩进报错
-                charts_html += f'<div class="macro-card" onclick="openChartModal(\'chart-{key}\', \'{cfg["name"]}\')" style="cursor: pointer;"><h3>{cfg["name"]} <span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">点击放大 🔍</span></h3><div style="position: relative; height: 200px; width: 100%;"><canvas id="chart-{key}"></canvas></div></div>'
+                charts_html += f'<div class="macro-card" onclick="openChartModal(\'chart-{key}\', \'{cfg["name"]}\')" style="cursor: pointer;"><h3>{cfg["name"]} {note_html}<span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">点击放大 🔍</span></h3><div style="position: relative; height: 200px; width: 100%;"><canvas id="chart-{key}"></canvas></div></div>'
         
         cat_contents += f'<div id="subtab-{cat_id}" class="sub-tab-content" style="display: {display};">{charts_html}</div>'
 
