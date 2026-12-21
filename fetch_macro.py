@@ -36,7 +36,10 @@ def fetch_social_financing_from_ak(months=60):
     """
     try:
         df = ak.macro_china_social_financing()
-        df = df[["月份", "社会融资规模增量"]].copy()
+        keep = ["月份", "社会融资规模增量"]
+        if "其中-人民币贷款" in df.columns:
+            keep.append("其中-人民币贷款")
+        df = df[keep].copy()
         df["社会融资规模增量"] = pd.to_numeric(df["社会融资规模增量"], errors="coerce")
         df = df.dropna()
         df = df.sort_values("月份", ascending=False).reset_index(drop=True).head(months)
@@ -97,6 +100,9 @@ def _cn_period_to_ym(value):
     """把「2026年10月份」「2026年第1-3季度」这类中文期间统一成 YYYY-MM 标签。"""
     try:
         text = str(value)
+        m = re.match(r'^\s*(\d{4})(\d{2})\s*$', text)
+        if m and 1 <= int(m.group(2)) <= 12:
+            return f"{m.group(1)}-{m.group(2)}"
         m = re.match(r'^\s*(\d{4})[-/\.](\d{1,2})', text)
         if m:
             return f"{m.group(1)}-{int(m.group(2)):02d}"
@@ -337,6 +343,71 @@ def dxy_from_fred():
     return labels, [round(float(v), 2) for v in monthly["dxy"]]
 
 
+# 央行《社会融资规模增量统计表》：当年逐月当月值，含「政府债券」分项（商务部那份没有这一列）
+PBC_SF_INDEX = "https://www.pbc.gov.cn/diaochatongjisi/116219/116319/{year}ntjsj/shrzgm/index.html"
+PBC_SF_COLS = ["社融增量", "人民币贷款", "外币贷款", "委托贷款", "信托贷款",
+               "未贴现", "企业债券", "政府债券", "股票融资", "ABS", "核销"]
+
+
+def fetch_pbc_sf_flow(year=None):
+    """抓央行社融增量表，返回 DataFrame[月份(YYYY-MM) + 11 个分项]，单位亿元。
+
+    只覆盖当年（往年页面站点已下线，404），历史月份靠商务部那份长序列兜底。
+    取不到返回 None，不影响其它图表。"""
+    from datetime import datetime as _dt
+    years = [year] if year else [_dt.now().year]
+    page = None
+    for y in years:
+        try:
+            page = _curl_get(PBC_SF_INDEX.format(year=y), timeout=25)
+        except Exception as e:
+            print(f"    央行 {y} 年索引页取不到: {e}")
+            page = None
+        if page and "社会融资规模增量统计表" in page:
+            break
+        page = None
+    if not page:
+        return None
+
+    # 附件里第一个「标题含增量」的 .htm 就是增量表（第二个是存量表，不能用）
+    table_html, table_url = None, None
+    for m in re.finditer(r'href="(/diaochatongjisi/attachDir/[^"]+\.htm)"', page):
+        if "增量" in page[max(0, m.start() - 400):m.start()]:
+            table_url = "https://www.pbc.gov.cn" + m.group(1)
+            break
+    if not table_url:
+        return None
+    try:
+        table_html = _curl_get(table_url, timeout=25)
+    except Exception as e:
+        print(f"    央行增量表取不到: {e}")
+        return None
+
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S):
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).replace("\xa0", " ").strip()
+                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        cells = [c for c in cells if c]
+        if not cells:
+            continue
+        mm = re.match(r"^(\d{4})\.(\d{1,2})$", cells[0])
+        if not mm:
+            continue
+        vals = cells[1:1 + len(PBC_SF_COLS)]
+        if len(vals) < 2:
+            continue
+        row = {"月份": f"{mm.group(1)}-{int(mm.group(2)):02d}"}
+        for name, v in zip(PBC_SF_COLS, vals):
+            try:
+                row[name] = float(str(v).replace(",", ""))
+            except Exception:
+                row[name] = None
+        rows.append(row)
+    if not rows:
+        return None
+    return pd.DataFrame(rows).sort_values("月份").reset_index(drop=True)
+
+
 def main():
     old_charts = {}
     if os.path.exists("data/macro.json"):
@@ -366,26 +437,124 @@ def main():
             print("    [兜底] 已恢复历史货币供应量数据")
     time.sleep(1)
 
-    # 2. 社融（AKShare新版）
-    print("[信息] 抓取 社会融资规模增量 (AKShare)...")
+    # 2. 社融：柱=总量，线=其中人民币贷款、非信贷融资（社融 − 贷款）
+    #    历史用商务部那份（2015 年起，但只更新到 2026-04、且没有政府债券列），
+    #    当月用央行那份覆盖（含政府债券，可到最新月），重叠月份以央行为准。
+    print("[信息] 抓取 社会融资规模增量（商务部历史 + 央行当月）...")
     try:
-        df_shrzgm = fetch_social_financing_from_ak(months=60)
-        if df_shrzgm is not None:
-            result = extract_series(df_shrzgm, "月份", "社会融资规模增量")
-            if result:
-                new_charts["shrzgm"] = {
-                    "name": "社会融资规模增量 (亿元)", "category": "货币",
-                    "type": "bar", "color": "#3b82f6", **result
+        sf_map = {}
+        df_mof = fetch_social_financing_from_ak(months=60)
+        if df_mof is not None:
+            for _, r in df_mof.iterrows():
+                ym = _cn_period_to_ym(r["月份"])
+                if not ym:
+                    continue
+                sf = pd.to_numeric(r["社会融资规模增量"], errors="coerce")
+                rmb = pd.to_numeric(r["其中-人民币贷款"], errors="coerce")
+                if pd.isna(sf):
+                    continue
+                sf_map[ym] = {"sf": float(sf), "rmb": None if pd.isna(rmb) else float(rmb), "gov": None}
+            print(f"    商务部历史 {len(sf_map)} 个月，最新 {max(sf_map) if sf_map else '无'}")
+
+        df_pbc = fetch_pbc_sf_flow()
+        if df_pbc is not None:
+            for _, r in df_pbc.iterrows():
+                if r.get("社融增量") is None:
+                    continue
+                sf_map[r["月份"]] = {
+                    "sf": float(r["社融增量"]),
+                    "rmb": None if r.get("人民币贷款") is None else float(r["人民币贷款"]),
+                    "gov": None if r.get("政府债券") is None else float(r["政府债券"]),
                 }
-            else:
-                raise ValueError("数据解析为空")
+            print(f"    [成功] 央行当年表 {len(df_pbc)} 个月，最新 {df_pbc['月份'].iloc[-1]}："
+                  f"社融 {df_pbc['社融增量'].iloc[-1]:.0f} 亿，政府债券 {df_pbc['政府债券'].iloc[-1]:.0f} 亿")
+        elif not sf_map:
+            raise ValueError("两个源都没取到")
+
+        labels = sorted(sf_map.keys())[-60:]
+        bar = [sf_map[l]["sf"] for l in labels]
+        rmb = [sf_map[l]["rmb"] for l in labels]
+        noncredit = [round(a - b) if (a is not None and b is not None) else None for a, b in zip(bar, rmb)]
+        gov = [sf_map[l]["gov"] for l in labels]
+        last = labels[-1]
+        new_charts["shrzgm"] = {
+            "name": "社融增量与结构 (亿元)",
+            "category": "货币",
+            "type": "bar_lines",
+            "bar_name": "社会融资规模增量",
+            "bar_color": "#94a3b8",
+            "bar_data": bar,
+            "lines": [
+                {"name": "其中人民币贷款", "color": "#3b82f6", "data": rmb},
+                {"name": "非信贷融资（社融−贷款）", "color": "#f59e0b", "data": noncredit},
+            ],
+            "labels": labels,
+            "data": bar,        # 兼容旧字段，老页面读 data 依然可用
+            "gov_bond": gov,    # 备用：以后要做真堆叠时直接取这一列
+            "note": (f"{last}：社融 {bar[-1]:.0f} / 贷款 {rmb[-1]:.0f}" if rmb[-1] is not None
+                     else f"{last}：社融 {bar[-1]:.0f}"),
+        }
+        if bar[-1] and noncredit[-1] is not None:
+            print(f"    [完成] 社融结构图 {len(labels)} 个月（{labels[0]} → {last}），"
+                  f"{last} 非信贷占社融 {noncredit[-1] / bar[-1] * 100:.0f}%")
         else:
-            raise ValueError("接口返回 None")
+            print(f"    [完成] 社融结构图 {len(labels)} 个月（{labels[0]} → {last}）")
+
+        # 2b. 社融分项明细表：只有央行那份有 11 个分项，按月累积存档（只增不减），
+        #     这样明年央行只剩当年页时，2026 年的分项也不会丢。
+        old_items = {}
+        try:
+            old_items = (old_charts.get("shrzgm_items") or {}).get("items") or {}
+        except Exception:
+            old_items = {}
+        items = {k: dict(v) for k, v in old_items.items() if isinstance(v, dict)}
+        if df_pbc is not None:
+            for _, r in df_pbc.iterrows():
+                rec = {}
+                for c in PBC_SF_COLS:
+                    v = r.get(c)
+                    rec[c] = None if v is None else round(float(v), 1)
+                if rec.get("社融增量") is not None:
+                    items[r["月份"]] = rec
+        if items:
+            rows = []
+            for m in sorted(items.keys()):
+                it = items[m]
+                sf, rmb = it.get("社融增量"), it.get("人民币贷款")
+                if sf is None:
+                    continue
+                gov, cb, und = it.get("政府债券") or 0.0, it.get("企业债券") or 0.0, it.get("未贴现") or 0.0
+                rmb_v = 0.0 if rmb is None else rmb
+                rows.append({
+                    "m": m, "sf": round(sf), "rmb": None if rmb is None else round(rmb),
+                    "gov": round(gov), "cb": round(cb), "und": round(und),
+                    "oth": round(sf - rmb_v - gov - cb - und),
+                    "ratio": round((sf - rmb_v) / sf * 100, 1) if sf else None,
+                })
+            last_m = rows[-1]["m"] if rows else ""
+            new_charts["shrzgm_items"] = {
+                "name": "社融分项明细 (亿元)",
+                "category": "货币",
+                "type": "table",
+                "items": items,
+                "rows": rows,
+                "labels": [r["m"] for r in rows],
+                "note": f"{last_m}：政府债券 {rows[-1]['gov']:,}" if rows else "",
+                "foot": ("「人民币贷款」为社融口径（对实体经济发放），不含对非银金融机构贷款，"
+                         "与下方「新增人民币贷款」卡口径不同；「其他非信贷」为轧差项，"
+                         "含外币贷款、委托、信托、股票融资、ABS、贷款核销及其他；"
+                         "人民币贷款为负的月份，非信贷占比会超过 100%，属正常。"),
+            }
+            print(f"    [完成] 社融分项明细表 {len(rows)} 行（{rows[0]['m']} → {last_m}），已按月累积存档")
+
     except Exception as e:
         print(f"  [失败] 社融异常: {e}")
         if "shrzgm" in old_charts:
             new_charts["shrzgm"] = old_charts["shrzgm"]
             print("    [兜底] 已恢复历史 社融 数据")
+        if "shrzgm_items" in old_charts:
+            new_charts["shrzgm_items"] = old_charts["shrzgm_items"]
+            print("    [兜底] 已恢复历史 社融分项明细表")
     time.sleep(1)
 
     # 3. 遍历其余配置指标（LPR、CPI、PPI等）

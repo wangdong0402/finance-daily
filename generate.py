@@ -379,6 +379,45 @@ def build_sentiment_html(data, history=None, fundflow=None):
     '''
 
 
+def _sfx_fmt(v):
+    """表格数字：千分位，负数标红。"""
+    if v is None:
+        return "—"
+    txt = f"{v:,.0f}"
+    return f'<span class="sfx-neg">{txt}</span>' if v < 0 else txt
+
+
+def build_sf_table_html(cfg):
+    """社融分项明细表：8 列，首列冻结，末行合计。纯静态 HTML，前端不画图。"""
+    rows = cfg.get("rows") or []
+    head = ('<thead><tr><th>月份</th><th>社融增量</th><th>人民币贷款<br><span class="sfx-sub">社融口径</span></th>'
+            '<th>政府债券</th><th>企业债券</th><th>未贴现票据</th><th>其他非信贷</th>'
+            '<th>非信贷占比</th></tr></thead>')
+    total = {"sf": 0.0, "rmb": 0.0, "gov": 0.0, "cb": 0.0, "und": 0.0, "oth": 0.0}
+    body = []
+    for i, r in enumerate(rows):
+        for k in total:
+            if r.get(k) is not None:
+                total[k] += r[k]
+        last = i == len(rows) - 1
+        cls = ' class="latest"' if last else ""
+        badge = '<span class="sfx-badge">最新</span>' if last else ""
+        ratio = r.get("ratio")
+        body.append(
+            f'<tr{cls}><td class="m">{r.get("m", "")}{badge}</td>'
+            f'<td>{_sfx_fmt(r.get("sf"))}</td><td>{_sfx_fmt(r.get("rmb"))}</td>'
+            f'<td>{_sfx_fmt(r.get("gov"))}</td><td>{_sfx_fmt(r.get("cb"))}</td>'
+            f'<td>{_sfx_fmt(r.get("und"))}</td><td>{_sfx_fmt(r.get("oth"))}</td>'
+            f'<td>{"—" if ratio is None else f"{ratio:.1f}%"}</td></tr>'
+        )
+    ratio_total = (f'{(total["sf"] - total["rmb"]) / total["sf"] * 100:.1f}%' if total["sf"] else "—")
+    foot = (f'<tfoot><tr><td>合计</td><td>{_sfx_fmt(total["sf"])}</td><td>{_sfx_fmt(total["rmb"])}</td>'
+            f'<td>{_sfx_fmt(total["gov"])}</td><td>{_sfx_fmt(total["cb"])}</td>'
+            f'<td>{_sfx_fmt(total["und"])}</td><td>{_sfx_fmt(total["oth"])}</td>'
+            f'<td>{ratio_total}</td></tr></tfoot>')
+    return f'<div class="sfx-wrap"><table>{head}<tbody>{"".join(body)}</tbody>{foot}</table></div>'
+
+
 def build_macro_html(macro_data):
     charts = macro_data.get("charts", {})
     categories = {
@@ -406,8 +445,12 @@ def build_macro_html(macro_data):
         
         cat_charts = [v for k, v in charts.items() if v["category"] == cat_id]
         if cat_id == "货币":
-            desired_order = ["货币供应量", "新增人民币贷款", "社会融资规模", "存款余额", "存贷款余额", "存贷比", "LPR"]
+            desired_order = ["货币供应量", "新增人民币贷款", "社融", "社会融资规模", "存款余额", "存贷款余额", "存贷比", "LPR"]
             def sort_key(c):
+                if c["name"].startswith("社融增量与结构"):
+                    return 2
+                if c["name"].startswith("社融分项明细"):
+                    return 3
                 for i, name in enumerate(desired_order):
                     if name in c["name"]:
                         return i
@@ -423,6 +466,15 @@ def build_macro_html(macro_data):
                 note = cfg.get("note") or ""
                 note_html = (f'<span style="font-size:12px; font-weight:600; color:#0ea5e9; margin-right:10px;">{note}</span>'
                              if note else "")
+                if cfg.get("type") == "table":
+                    foot = (cfg.get("foot") or "").replace('"', "&quot;")
+                    safe_name = cfg["name"].replace('"', "&quot;")
+                    charts_html += (f'<div class="macro-card" data-title="{safe_name}" data-foot="{foot}"'
+                                    f' onclick="openTableModal(this)" style="cursor: pointer;">'
+                                    f'<h3>{cfg["name"]} {note_html}<span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">点开看大表 🔍</span></h3>'
+                                    f'{build_sf_table_html(cfg)}'
+                                    f'<div class="sfx-foot">{cfg.get("foot") or ""}</div></div>')
+                    continue
                 # 这里改成了紧凑的拼接，避免缩进报错
                 charts_html += f'<div class="macro-card" onclick="openChartModal(\'chart-{key}\', \'{cfg["name"]}\')" style="cursor: pointer;"><h3>{cfg["name"]} {note_html}<span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">点击放大 🔍</span></h3><div style="position: relative; height: 200px; width: 100%;"><canvas id="chart-{key}"></canvas></div></div>'
         
@@ -955,6 +1007,25 @@ h2 a:hover {{ text-decoration: underline; }}
 .sub-tab-btn.active {{ background: #1d1d1f; color: #fff; }}
 .macro-card {{ background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); margin-bottom: 16px; }}
 .macro-card h3 {{ font-size: 14px; margin: 0 0 16px 0; color: #3a3a3c; }}
+.sfx-wrap {{ max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #ececef; border-radius: 10px; }}
+.sfx-wrap table {{ border-collapse: separate; border-spacing: 0; width: 100%; min-width: 680px; font-size: 12.5px; }}
+.sfx-wrap thead th {{ vertical-align: bottom; line-height: 1.25; position: sticky; top: 0; background: #fafafa; color: #6e6e73; font-weight: 600; font-size: 11.5px; text-align: right; padding: 8px 9px; white-space: nowrap; border-bottom: 1px solid #e8e8ed; }}
+.sfx-wrap thead th:first-child {{ text-align: left; left: 0; z-index: 3; }}
+.sfx-wrap tbody td {{ padding: 7px 9px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid #f2f2f5; white-space: nowrap; }}
+.sfx-wrap tbody td.m {{ text-align: left; font-weight: 500; position: sticky; left: 0; background: #fff; z-index: 1; }}
+.sfx-wrap tbody tr:hover td {{ background: #fbfbfd; }}
+.sfx-wrap tbody tr:hover td.m {{ background: #f6f9ff; }}
+.sfx-wrap tr.latest td {{ background: #f4f8ff; }}
+.sfx-wrap tr.latest td.m {{ background: #eaf2ff; }}
+.sfx-wrap tfoot td {{ padding: 8px 9px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; background: #fafafa; border-top: 1.5px solid #e0e0e6; white-space: nowrap; }}
+.sfx-wrap tfoot td:first-child {{ text-align: left; position: sticky; left: 0; background: #fafafa; }}
+.sfx-sub {{ font-size: 10px; font-weight: 500; color: #a1a1a6; }}
+.sfx-neg {{ color: #e5484d; }}
+.sfx-badge {{ display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 4px; background: #dbeafe; color: #1d4ed8; font-size: 10px; font-weight: 600; }}
+.sfx-foot {{ font-size: 11px; color: #98989d; margin-top: 8px; line-height: 1.5; }}
+#chart-modal-table .sfx-wrap {{ border: none; }}
+.sfx-big table {{ min-width: 900px; font-size: 13px; }}
+.sfx-big tbody td {{ padding: 9px 12px; }}
 
 /* 返回顶部悬浮按钮 */
 
@@ -965,6 +1036,17 @@ h2 a:hover {{ text-decoration: underline; }}
   .card, .empty, .macro-card, .search-input, .filter-btn {{ background: #1c1c1e; box-shadow: none; border-color: #3a3a3c; color: #f5f5f7; }}
   .summary {{ color: #d1d1d6; }}
   .macro-card h3 {{ color: #f5f5f7; }}
+  .sfx-wrap {{ border-color: #3a3a3c; }}
+  .sfx-wrap thead th {{ background: #2c2c2e; color: #98989d; border-bottom-color: #3a3a3c; }}
+  .sfx-wrap thead th:first-child {{ background: #2c2c2e; }}
+  .sfx-wrap tbody td {{ border-bottom-color: #2c2c2e; color: #f5f5f7; }}
+  .sfx-wrap tbody td.m {{ background: #1c1c1e; }}
+  .sfx-wrap tbody tr:hover td {{ background: #242426; }}
+  .sfx-wrap tbody tr:hover td.m {{ background: #26262a; }}
+  .sfx-wrap tr.latest td {{ background: #1f2a3a; }}
+  .sfx-wrap tr.latest td.m {{ background: #223049; }}
+  .sfx-wrap tfoot td {{ background: #2c2c2e; }}
+  .sfx-wrap tfoot td:first-child {{ background: #2c2c2e; }}
   .tab-btn {{ color: #98989d; }}
   .tab-btn.active {{ color: #f5f5f7; border-bottom-color: #f5f5f7; }}
   .filter-btn.active {{ background: #f5f5f7; color: #000; border-color: #f5f5f7; }}
@@ -980,6 +1062,10 @@ h2 a:hover {{ text-decoration: underline; }}
 .modal-overlay.show {{ display: block; opacity: 1; }}
 .chart-modal-content {{ position: fixed; top: 8vh; left: 2vw; width: 96vw; height: 84vh; background: #fff; border-radius: 16px; z-index: 1001; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.95); opacity: 0; transition: all 0.3s; }}
 .chart-modal-content.show {{ display: flex; transform: scale(1); opacity: 1; }}
+.chart-modal-content.table-mode {{ height: auto; max-height: 84vh; }}
+.chart-modal-content.table-mode .chart-modal-body {{ flex: none; }}
+.chart-modal-content.table-mode .chart-modal-scroll {{ flex: none; }}
+.chart-modal-content.table-mode .chart-modal-inner {{ height: auto; }}
 .modal-header {{ display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; }}
 .modal-header h2 {{ margin: 0; font-size: 15px; font-weight: 600; color: #1d1d1f; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .modal-header button {{ flex: 0 0 auto; border: none; background: #f2f2f7; color: #6e6e73; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; line-height: 32px; text-align: center; cursor: pointer; padding: 0; }}
@@ -1061,6 +1147,7 @@ h2 a:hover {{ text-decoration: underline; }}
     <div class="chart-modal-scroll" id="chart-modal-scroll">
       <div class="chart-modal-inner" id="chart-modal-inner">
         <canvas id="chart-modal-canvas"></canvas>
+        <div id="chart-modal-table" style="display:none; height:100%; overflow:auto;"></div>
       </div>
     </div>
   </div>
@@ -1214,6 +1301,10 @@ function lazyRenderCharts() {{
       chartType = 'bar';
       datasets.push({{ type: 'bar', label: '两融余额', data: cfg.bar_data, backgroundColor: cfg.bar_color + '80', borderRadius: 4, yAxisID: 'y' }});
       datasets.push({{ type: 'line', label: '融资余额', data: cfg.line_data, borderColor: cfg.line_color, borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, yAxisID: 'y1' }});
+    }} else if (cfg.type === 'bar_lines') {{
+      chartType = 'bar';
+      datasets = [{{ type: 'bar', label: cfg.bar_name || '总量', data: cfg.bar_data, backgroundColor: (cfg.bar_color || '#94a3b8') + '99', borderRadius: 4 }}];
+      (cfg.lines || []).forEach(l => datasets.push({{ type: 'line', label: l.name, data: l.data, borderColor: l.color, backgroundColor: l.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, spanGaps: true }}));
     }} else if (cfg.type === 'multi_line') {{
       datasets = cfg.series.map(s => ({{ label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false }}));
     }} else if (cfg.type === 'dual_axis') {{
@@ -1233,7 +1324,7 @@ function lazyRenderCharts() {{
       options: {{
         responsive: true, maintainAspectRatio: false,
         plugins: {{ 
-          legend: {{ display: cfg.type === 'multi_line' || cfg.type === 'mixed' || cfg.type === 'dual_axis', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 10 }} }} }},
+          legend: {{ display: cfg.type === 'multi_line' || cfg.type === 'mixed' || cfg.type === 'dual_axis' || cfg.type === 'bar_lines', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 10 }} }} }},
           tooltip: {{ mode: 'index', intersect: false }}
         }},
         scales: {{
@@ -1368,6 +1459,25 @@ window.addEventListener('resize', () => {{
   }}));
 }})();
 
+function openTableModal(cardEl) {{
+  const overlay = document.getElementById('chart-modal-overlay');
+  const content = document.getElementById('chart-modal-content');
+  const canvas = document.getElementById('chart-modal-canvas');
+  const holder = document.getElementById('chart-modal-table');
+  const src = cardEl.querySelector('.sfx-wrap');
+  if (!src || !holder) return;
+  if (modalChartInstance) {{ modalChartInstance.destroy(); modalChartInstance = null; }}
+  document.getElementById('chart-modal-title').innerText = cardEl.getAttribute('data-title') || '社融分项明细';
+  if (canvas) canvas.style.display = 'none';
+  holder.style.display = 'block';
+  holder.innerHTML = '<div class="sfx-wrap sfx-big">' + src.innerHTML + '</div>';
+  document.getElementById('chart-modal-hint').innerText = '👈 左右拖动看完整列；点 ⛶ 可全屏';
+  overlay.classList.add('show');
+  content.classList.add('show');
+  content.classList.add('table-mode');
+  document.body.style.overflow = 'hidden';
+}}
+
 function openChartModal(chartId, title) {{
   document.getElementById('chart-modal-overlay').classList.add('show');
   document.getElementById('chart-modal-content').classList.add('show');
@@ -1383,6 +1493,10 @@ function openChartModal(chartId, title) {{
   }}
 
   const canvas = document.getElementById('chart-modal-canvas');
+  const tblHolder = document.getElementById('chart-modal-table');
+  if (tblHolder) {{ tblHolder.style.display = 'none'; tblHolder.innerHTML = ''; }}
+  document.getElementById('chart-modal-content').classList.remove('table-mode');
+  if (canvas) canvas.style.display = '';
   const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const textColor = isDark ? '#98989d' : '#6e6e73';
   const gridColor = isDark ? '#3a3a3c' : '#e5e7eb';
@@ -1395,6 +1509,10 @@ function openChartModal(chartId, title) {{
     chartType = 'bar';
     datasets.push({{ type: 'bar', label: '两融余额', data: originalCfg.bar_data, backgroundColor: originalCfg.bar_color + '80', borderRadius: 4, yAxisID: 'y' }});
     datasets.push({{ type: 'line', label: '融资余额', data: originalCfg.line_data, borderColor: originalCfg.line_color, borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false, yAxisID: 'y1' }});
+  }} else if (originalCfg.type === 'bar_lines') {{
+    chartType = 'bar';
+    datasets = [{{ type: 'bar', label: originalCfg.bar_name || '总量', data: originalCfg.bar_data, backgroundColor: (originalCfg.bar_color || '#94a3b8') + '99', borderRadius: 4 }}];
+    (originalCfg.lines || []).forEach(l => datasets.push({{ type: 'line', label: l.name, data: l.data, borderColor: l.color, backgroundColor: l.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 3, pointHoverRadius: 5, fill: false, spanGaps: true }}));
   }} else if (originalCfg.type === 'multi_line') {{
     datasets = originalCfg.series.map(s => ({{ label: s.name, data: s.data, borderColor: s.color, backgroundColor: s.color + '20', borderWidth: 2, tension: 0.3, pointRadius: 2, fill: false }}));
   }} else if (originalCfg.type === 'dual_axis') {{
@@ -1414,7 +1532,7 @@ function openChartModal(chartId, title) {{
     options: {{
       responsive: true, maintainAspectRatio: false,
       plugins: {{ 
-        legend: {{ display: originalCfg.type === 'multi_line' || originalCfg.type === 'mixed' || originalCfg.type === 'dual_axis', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 12 }} }} }},
+        legend: {{ display: originalCfg.type === 'multi_line' || originalCfg.type === 'mixed' || originalCfg.type === 'dual_axis' || originalCfg.type === 'bar_lines', position: 'top', labels: {{ boxWidth: 12, font: {{ size: 12 }} }} }},
         tooltip: {{ mode: 'index', intersect: false }}
       }},
       scales: {{
@@ -1473,6 +1591,7 @@ function closeChartModal() {{
   if (modalFullscreen) exitChartFullscreen();
   document.getElementById('chart-modal-overlay').classList.remove('show');
   document.getElementById('chart-modal-content').classList.remove('show');
+  document.getElementById('chart-modal-content').classList.remove('table-mode');
   document.body.style.overflow = '';
   if (modalChartInstance) {{
     modalChartInstance.destroy();
