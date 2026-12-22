@@ -418,6 +418,75 @@ def build_sf_table_html(cfg):
     return f'<div class="sfx-wrap"><table>{head}<tbody>{"".join(body)}</tbody>{foot}</table></div>'
 
 
+def _sfx_signed(v):
+    """同比增减：带正负号，负数标红。"""
+    if v is None:
+        return "—"
+    txt = f"{v:+,.0f}"
+    return f'<span class="sfx-neg">{txt}</span>' if v < 0 else txt
+
+
+def _sfx_pct(v):
+    """百分比：一位小数，负值标红。"""
+    if v is None:
+        return "—"
+    txt = f"{v:.1f}%"
+    return f'<span class="sfx-neg">{txt}</span>' if v < 0 else txt
+
+
+def build_dept_table_html(cfg):
+    """社融增量分部门表：11 列，首列冻结，末行合计。纯静态 HTML，与分项表共用 .sfx-* 样式。
+    列序按「先看核心、再看占比」排：部门增量与同比在前，三个占比统一放右侧，
+    这样窄卡片首屏就能看到社融/政府/企业/居民和两个同比，占比需要横滑才出现。"""
+    rows = cfg.get("rows") or []
+    head = ('<thead><tr>'
+            '<th>月份</th>'
+            '<th>社融增量</th>'
+            '<th>社融<br><span class="sfx-sub">同比增减</span></th>'
+            '<th>政府<br><span class="sfx-sub">政府债券</span></th>'
+            '<th>企业<br><span class="sfx-sub">贷款+债券+表外</span></th>'
+            '<th>居民<br><span class="sfx-sub">住户贷款</span></th>'
+            '<th>居民<br><span class="sfx-sub">同比增减</span></th>'
+            '<th>其他<br><span class="sfx-sub">轧差</span></th>'
+            '<th>政府<br><span class="sfx-sub">占比</span></th>'
+            '<th>企业<br><span class="sfx-sub">占比</span></th>'
+            '<th>居民<br><span class="sfx-sub">占比</span></th>'
+            '</tr></thead>')
+    total = {"sf": 0.0, "gov": 0.0, "ent": 0.0, "hh": 0.0, "oth": 0.0}
+    body = []
+    for i, r in enumerate(rows):
+        for k in total:
+            if r.get(k) is not None:
+                total[k] += r[k]
+        last = i == len(rows) - 1
+        cls = ' class="latest"' if last else ""
+        badge = '<span class="sfx-badge">最新</span>' if last else ""
+        body.append(
+            f'<tr{cls}><td class="m">{r.get("m", "")}{badge}</td>'
+            f'<td>{_sfx_fmt(r.get("sf"))}</td>'
+            f'<td>{_sfx_signed(r.get("d_sf"))}</td>'
+            f'<td>{_sfx_fmt(r.get("gov"))}</td>'
+            f'<td>{_sfx_fmt(r.get("ent"))}</td>'
+            f'<td>{_sfx_fmt(r.get("hh"))}</td>'
+            f'<td>{_sfx_signed(r.get("d_hh"))}</td>'
+            f'<td>{_sfx_fmt(r.get("oth"))}</td>'
+            f'<td>{_sfx_pct(r.get("gov_r"))}</td>'
+            f'<td>{_sfx_pct(r.get("ent_r"))}</td>'
+            f'<td>{_sfx_pct(r.get("hh_r"))}</td></tr>'
+        )
+
+    def _r(k):
+        return total[k] / total["sf"] * 100 if total["sf"] else None
+
+    foot = (f'<tfoot><tr><td>合计</td><td>{_sfx_fmt(total["sf"])}</td>'
+            f'<td>—</td>'
+            f'<td>{_sfx_fmt(total["gov"])}</td><td>{_sfx_fmt(total["ent"])}</td>'
+            f'<td>{_sfx_fmt(total["hh"])}</td><td>—</td><td>{_sfx_fmt(total["oth"])}</td>'
+            f'<td>{_sfx_pct(_r("gov"))}</td><td>{_sfx_pct(_r("ent"))}</td>'
+            f'<td>{_sfx_pct(_r("hh"))}</td></tr></tfoot>')
+    return f'<div class="sfx-wrap sfx-dept"><table>{head}<tbody>{"".join(body)}</tbody>{foot}</table></div>'
+
+
 def build_macro_html(macro_data):
     charts = macro_data.get("charts", {})
     categories = {
@@ -453,6 +522,8 @@ def build_macro_html(macro_data):
                     return 3
                 if c["name"].startswith("社融存量同比"):
                     return 3.5
+                if c["name"].startswith("社融增量分部门"):
+                    return 3.7
                 for i, name in enumerate(desired_order):
                     if name in c["name"]:
                         return i
@@ -474,7 +545,7 @@ def build_macro_html(macro_data):
                     charts_html += (f'<div class="macro-card" data-title="{safe_name}" data-foot="{foot}"'
                                     f' onclick="openTableModal(this)" style="cursor: pointer;">'
                                     f'<h3>{cfg["name"]} {note_html}<span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">点开看大表 🔍</span></h3>'
-                                    f'{build_sf_table_html(cfg)}'
+                                    f'{build_dept_table_html(cfg) if cfg.get("table_kind") == "dept" else build_sf_table_html(cfg)}'
                                     f'<div class="sfx-foot">{cfg.get("foot") or ""}</div></div>')
                     continue
                 # 这里改成了紧凑的拼接，避免缩进报错
@@ -1027,6 +1098,9 @@ h2 a:hover {{ text-decoration: underline; }}
 .sfx-foot {{ font-size: 11px; color: #98989d; margin-top: 8px; line-height: 1.5; }}
 #chart-modal-table .sfx-wrap {{ border: none; }}
 .sfx-big table {{ min-width: 900px; font-size: 13px; }}
+.sfx-dept table {{ min-width: 860px; }}
+.sfx-dept thead th, .sfx-dept tbody td, .sfx-dept tfoot td {{ padding-left: 6px; padding-right: 6px; }}
+.macro-card .sfx-wrap {{ max-height: 456px; overflow-y: auto; }}
 .sfx-big tbody td {{ padding: 9px 12px; }}
 
 /* 返回顶部悬浮按钮 */
@@ -1068,6 +1142,7 @@ h2 a:hover {{ text-decoration: underline; }}
 .chart-modal-content.table-mode .chart-modal-body {{ flex: none; }}
 .chart-modal-content.table-mode .chart-modal-scroll {{ flex: none; }}
 .chart-modal-content.table-mode .chart-modal-inner {{ height: auto; }}
+.chart-modal-content.table-mode #chart-modal-table {{ max-height: calc(84vh - 116px); overflow: auto; }}
 .modal-header {{ display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; }}
 .modal-header h2 {{ margin: 0; font-size: 15px; font-weight: 600; color: #1d1d1f; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .modal-header button {{ flex: 0 0 auto; border: none; background: #f2f2f7; color: #6e6e73; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; line-height: 32px; text-align: center; cursor: pointer; padding: 0; }}
@@ -1469,7 +1544,7 @@ function openTableModal(cardEl) {{
   const src = cardEl.querySelector('.sfx-wrap');
   if (!src || !holder) return;
   if (modalChartInstance) {{ modalChartInstance.destroy(); modalChartInstance = null; }}
-  document.getElementById('chart-modal-title').innerText = cardEl.getAttribute('data-title') || '社融分项明细';
+  document.getElementById('chart-modal-title').innerText = cardEl.getAttribute('data-title') || '数据表';
   if (canvas) canvas.style.display = 'none';
   holder.style.display = 'block';
   holder.innerHTML = '<div class="sfx-wrap sfx-big">' + src.innerHTML + '</div>';

@@ -343,53 +343,55 @@ def dxy_from_fred():
     return labels, [round(float(v), 2) for v in monthly["dxy"]]
 
 
-# 央行《社会融资规模增量统计表》：当年逐月当月值，含「政府债券」分项（商务部那份没有这一列）
-PBC_SF_INDEX = "https://www.pbc.gov.cn/diaochatongjisi/116219/116319/{year}ntjsj/shrzgm/index.html"
+# 央行三份统计表，统一走「年目录 → 子栏目 → 附件」路径：
+#   1) 《社会融资规模增量统计表》(Flow)   —— 11 个分项，含政府债券（商务部那份没有这一列）
+#   2) 《社会融资规模存量统计表》(Stock)  —— 自带「增速(%)」列，用于社融−M2 剪刀差
+#   3) 《金融机构信贷收支表（人民币）》    —— 住户/企事业/非银贷款月度余额，用于拆部门
+# 2026 起目录是英文子目录（{year}ntjsj/shrzgm），往年是数字 ID 且子栏目再嵌一层，
+# 所以维护一份年目录映射；到新年份（如 2027）只需在 PBC_YEAR_DIR 里补一行。
+# 注：往年页面并非 404，只是 URL 是随机数字 ID，无法按年份拼出来，必须查表。
+PBC_BASE = "https://www.pbc.gov.cn/diaochatongjisi/116219/116319"
+PBC_MIN_YEAR = 2024                                       # 已确认能抓到的最早年份，再往前需补 PBC_YEAR_DIR
+PBC_YEAR_DIR = {2024: "5225358", 2025: "5570903"}
+PBC_SUB_ID = {(2024, "sf"): "5225359", (2024, "credit"): "5225362",
+              (2025, "sf"): "5570885", (2025, "credit"): "5570888"}
+PBC_SUB_SLUG = {"sf": "shrzgm", "credit": "jrjgxdsztj"}
 PBC_SF_COLS = ["社融增量", "人民币贷款", "外币贷款", "委托贷款", "信托贷款",
                "未贴现", "企业债券", "政府债券", "股票融资", "ABS", "核销"]
+PBC_SF_STOCK_KEY = "社会融资规模存量"
+PBC_CREDIT_ROWS = {"hh": "1.住户贷款", "ent": "2.企（事）业单位贷款",
+                   "nbfi": "3.非银行业金融机构贷款"}
 
 
-def fetch_pbc_sf_flow(year=None):
-    """抓央行社融增量表，返回 DataFrame[月份(YYYY-MM) + 11 个分项]，单位亿元。
-
-    只覆盖当年（往年页面站点已下线，404），历史月份靠商务部那份长序列兜底。
-    取不到返回 None，不影响其它图表。"""
-    from datetime import datetime as _dt
-    years = [year] if year else [_dt.now().year]
-    page = None
-    for y in years:
-        try:
-            page = _curl_get(PBC_SF_INDEX.format(year=y), timeout=25)
-        except Exception as e:
-            print(f"    央行 {y} 年索引页取不到: {e}")
-            page = None
-        if page and "社会融资规模增量统计表" in page:
-            break
-        page = None
-    if not page:
-        return None
-
-    # 附件里第一个「标题含增量」的 .htm 就是增量表（第二个是存量表，不能用）
-    table_html, table_url = None, None
-    for m in re.finditer(r'href="(/diaochatongjisi/attachDir/[^"]+\.htm)"', page):
-        if "增量" in page[max(0, m.start() - 400):m.start()]:
-            table_url = "https://www.pbc.gov.cn" + m.group(1)
-            break
-    if not table_url:
-        return None
-    try:
-        table_html = _curl_get(table_url, timeout=25)
-    except Exception as e:
-        print(f"    央行增量表取不到: {e}")
-        return None
-
-    rows = []
+def _pbc_table_rows(table_html):
+    """把央行表格 HTML 拆成 [[单元格,...],...]，丢掉空单元格。三份表共用同一套解析。"""
+    out = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S):
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).replace("\xa0", " ").strip()
                  for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
         cells = [c for c in cells if c]
-        if not cells:
-            continue
+        if cells:
+            out.append(cells)
+    return out
+
+
+def fetch_pbc_sf_flow(year=None):
+    """抓央行某年《社会融资规模增量统计表》，返回 DataFrame[月份(YYYY-MM) + 11 个分项]，单位亿元。
+
+    表结构行=月份、列=分项，2024/2025/2026 三年一致。
+    year 为空取当年（北京时间）；main() 会再遍历往年目录补齐历史。取不到返回 None。"""
+    from datetime import datetime as _dt, timedelta as _td
+    y = year or (_dt.utcnow() + _td(hours=8)).year
+    url = _pbc_attach_url(y, "sf", "Flow")
+    if not url:
+        return None
+    try:
+        table_html = _curl_get_gb(url, timeout=25)
+    except Exception as e:
+        print(f"    央行 {y} 年增量表取不到: {e}")
+        return None
+    rows = []
+    for cells in _pbc_table_rows(table_html):
         mm = re.match(r"^(\d{4})\.(\d{1,2})$", cells[0])
         if not mm:
             continue
@@ -408,11 +410,6 @@ def fetch_pbc_sf_flow(year=None):
     return pd.DataFrame(rows).sort_values("月份").reset_index(drop=True)
 
 
-# 央行《社会融资规模存量统计表》：自带「增速(%)」列，是「社融−M2 剪刀差」的标准口径。
-# 同样只有当年页（往年 404），所以必须按月累积存档，明年央行只剩 2027 页时 2026 的数据不会丢。
-PBC_SF_STOCK_KEY = "社会融资规模存量"
-
-
 def _curl_get_gb(url, timeout=25):
     """央行表格页是 gb18030 编码，_curl_get 按 utf-8 解会丢掉中文行名，这里单独按 gb18030 解。"""
     import shutil
@@ -426,61 +423,62 @@ def _curl_get_gb(url, timeout=25):
     if not raw.strip():
         raise RuntimeError(f"curl 无输出（rc={out.returncode}）")
     txt = raw.decode("gb18030", "ignore")
-    if "社会融资" in txt:
+    if "社会融资" in txt or "信贷收支" in txt or "项目" in txt:
         return txt
     return raw.decode("utf-8", "ignore")
 
 
-def _pbc_sf_attach(kind="stock"):
-    """取央行当年社融统计表的附件 HTML。kind='stock' 取存量表，'flow' 取增量表。
-    用附件说明里的英文 Stock / Flow 定位（中文在编码转换时会乱码，英文稳）。
-    年份按北京时间取（Actions 跑在 UTC，跨年时差会取错年），当年页取不到再回退上一年。"""
-    from datetime import datetime as _dt, timedelta as _td
-    y0 = (_dt.utcnow() + _td(hours=8)).year
-    for y in (y0, y0 - 1):
-        try:
-            page = _curl_get(PBC_SF_INDEX.format(year=y), timeout=25) or ""
-        except Exception as e:
-            print(f"    央行 {y} 年索引页取不到: {e}")
-            continue
-        hrefs = re.findall(r'href="(/diaochatongjisi/attachDir/[^"]+\.htm)"', page)
-        if not hrefs:
-            continue
-        want = "Stock" if kind == "stock" else "Flow"
-        url = None
-        for h in hrefs:
-            pos = page.find(h)
-            if want in page[max(0, pos - 400):pos]:
-                url = "https://www.pbc.gov.cn" + h
-                break
-        if url is None:
-            # 兜底：索引页固定顺序为 增量(Flow) → 存量(Stock)
-            url = "https://www.pbc.gov.cn" + hrefs[1 if kind == "stock" else 0]
-        try:
-            html_txt = _curl_get_gb(url, timeout=25)
-        except Exception as e:
-            print(f"    央行 {y} 年{kind}表取不到: {e}")
-            continue
-        if html_txt and "社会融资" in html_txt:
-            return html_txt
-    return None
+def _pbc_attach_url(year, kind, which=""):
+    """返回央行某年统计表的附件 URL。
+    kind='sf'：which='Flow'（增量表）/'Stock'（存量表）——中文在 gb18030 转换时会乱码，用附件说明里的英文定位；
+    kind='credit'：固定取《金融机构信贷收支表（人民币）》，即子页第 5 个附件
+                  （Sources & Uses … (RMB)，排除带 Depository 的存款类机构口径）。"""
+    if year >= 2026:
+        url = f"{PBC_BASE}/{year}ntjsj/{PBC_SUB_SLUG[kind]}/index.html"
+    else:
+        d, s = PBC_YEAR_DIR.get(year), PBC_SUB_ID.get((year, kind))
+        if not d or not s:
+            return None
+        url = f"{PBC_BASE}/{d}/{s}/index.html"
+    try:
+        page = _curl_get_gb(url, timeout=25)
+    except Exception as e:
+        print(f"    央行 {year} 年 {kind} 子页取不到: {e}")
+        return None
+    hrefs = re.findall(r'href="(/diaochatongjisi/attachDir/[^"]+\.htm)"', page)
+    if not hrefs:
+        print(f"    央行 {year} 年 {kind} 子页没有附件链接")
+        return None
+    for h in hrefs:
+        ctx = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[max(0, page.find(h) - 400):page.find(h)]))
+        if kind == "sf":
+            if which in ctx:
+                return "https://www.pbc.gov.cn" + h
+        elif "Sources & Uses" in ctx and "RMB)" in ctx and "Depository" not in ctx:
+            return "https://www.pbc.gov.cn" + h
+    # 兜底：社融子页固定顺序 增量(Flow) → 存量(Stock)；信贷收支子页人民币表固定第 5 个
+    if kind == "sf":
+        return "https://www.pbc.gov.cn" + hrefs[1 if which == "Stock" else 0]
+    return "https://www.pbc.gov.cn" + hrefs[4]
 
 
 def fetch_pbc_sf_stock(year=None):
-    """抓央行《社会融资规模存量统计表》，返回 {YYYY-MM: {"stock": 万亿元, "yoy": %}}。
+    """抓央行某年《社会融资规模存量统计表》，返回 {YYYY-MM: {"stock": 万亿元, "yoy": %}}。
 
-    表结构：行=项目，列=月份×[存量, 增速%]；首行「社会融资规模存量」就是总量行。
-    只覆盖当年（往年页面 404），历史靠 main() 里按月累积。取不到返回 None，不影响其它图表。"""
-    table_html = _pbc_sf_attach("stock")
-    if not table_html:
+    表结构：行=项目，列=月份×[存量, 增速%]，首行「社会融资规模存量」就是总量行。
+    year 为空取当年（北京时间）；main() 会再遍历往年目录补齐历史。取不到返回 None。"""
+    from datetime import datetime as _dt, timedelta as _td
+    y = year or (_dt.utcnow() + _td(hours=8)).year
+    url = _pbc_attach_url(y, "sf", "Stock")
+    if not url:
+        return None
+    try:
+        table_html = _curl_get_gb(url, timeout=25)
+    except Exception as e:
+        print(f"    央行 {y} 年存量表取不到: {e}")
         return None
     months, vals = None, None
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S):
-        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).replace("\xa0", " ").strip()
-                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
-        cells = [c for c in cells if c]
-        if not cells:
-            continue
+    for cells in _pbc_table_rows(table_html):
         if months is None and len(cells) >= 6 and re.match(r"^\d{4}\.\d{1,2}$", cells[0]):
             months = cells                      # 表头行：2026.1 / 2026.2 ...
             continue
@@ -501,6 +499,78 @@ def fetch_pbc_sf_stock(year=None):
             continue
         out[f"{mm.group(1)}-{int(mm.group(2)):02d}"] = {"stock": round(stock, 2), "yoy": round(yoy, 1)}
     return out or None
+
+
+def fetch_pbc_credit(year=None):
+    """抓央行某年《金融机构信贷收支表（人民币）》，返回 {YYYY-MM: {"hh","ent","nbfi"}}，单位亿元。
+
+    表结构：行=项目、列=月份，2024/2025/2026 三年一致，原表精度 0.01 亿。
+    单月增量 = 相邻两月余额差（往年前的 12 月自动丢到这个表里，不需要额外处理）。
+    取不到返回 None。"""
+    from datetime import datetime as _dt, timedelta as _td
+    y = year or (_dt.utcnow() + _td(hours=8)).year
+    url = _pbc_attach_url(y, "credit")
+    if not url:
+        return None
+    try:
+        table_html = _curl_get_gb(url, timeout=25)
+    except Exception as e:
+        print(f"    央行 {y} 年信贷收支表取不到: {e}")
+        return None
+    months, out = None, {}
+    for cells in _pbc_table_rows(table_html):
+        if months is None:
+            if cells[0].startswith("项目") and len(cells) > 6:
+                months = [re.sub(r"^(\d{4})\.(\d{1,2})$",
+                                 lambda g: f"{g.group(1)}-{int(g.group(2)):02d}", c)
+                          for c in cells[1:]]
+            continue
+        name = re.sub(r"\s+", "", cells[0])
+        key = next((k for k, p in PBC_CREDIT_ROWS.items() if name.startswith(p)), None)
+        if not key:
+            continue
+        for i, m in enumerate(months):
+            if i + 1 >= len(cells):
+                break
+            try:
+                out.setdefault(m, {})[key] = round(float(str(cells[i + 1]).replace(",", "")), 2)
+            except Exception:
+                pass
+    return out or None
+
+
+def build_dept_items(sf_items, credit_items):
+    """把「社融分项」+「信贷收支余额」拼成政府/企业/居民/其他四部门的单月社融增量（亿元）。
+
+    口径：
+      政府 = 政府债券
+      企业 = 企（事）业单位贷款 + 企业债券 + 股票融资 + 委托贷款 + 信托贷款 + 未贴现票据
+      居民 = 住户贷款（含房贷、消费贷、经营贷）
+      其他 = 社融 − 政府 − 企业 − 居民（轧差，含 ABS、贷款核销、外币贷款、对非银贷款）
+    企业里的贷款是「企（事）业单位贷款」，央行口径本身含机关团体，无法再拆。
+    四项加总恒等于社融增量，可直接对账。"""
+    inc = {}
+    ms = sorted(credit_items)
+    for i in range(1, len(ms)):
+        cur, prev = credit_items[ms[i]], credit_items[ms[i - 1]]
+        if "hh" not in cur or "hh" not in prev:
+            continue
+        inc[ms[i]] = {"hh": cur["hh"] - prev["hh"],
+                      "ent": (cur.get("ent") or 0) - (prev.get("ent") or 0)}
+    out = {}
+    for m, it in sf_items.items():
+        sf = it.get("社融增量")
+        if sf is None or m not in inc:
+            continue
+        gov = it.get("政府债券") or 0.0
+        ent = (inc[m]["ent"] + (it.get("企业债券") or 0) + (it.get("股票融资") or 0)
+               + (it.get("委托贷款") or 0) + (it.get("信托贷款") or 0) + (it.get("未贴现") or 0))
+        hh = inc[m]["hh"]
+        # 先各自取整再算轧差，保证「政府+企业+居民+其他」严格等于社融增量，可直接对账
+        _sf, _gov, _ent, _hh = round(sf), round(gov), round(ent), round(hh)
+        out[m] = {"sf": _sf, "gov": _gov, "ent": _ent, "hh": _hh,
+                  "oth": _sf - _gov - _ent - _hh}
+    return out
 
 
 def main():
@@ -560,7 +630,15 @@ def main():
                 sf_map[ym] = {"sf": sf_v, "rmb": rmb_v, "gov": None}
             print(f"    商务部历史 {len(sf_map)} 个月，最新 {max(sf_map) if sf_map else '无'}")
 
-        df_pbc = fetch_pbc_sf_flow()
+        # 央行增量表：当年 + 往年目录，一次补齐 2024 起的全部月份（往年表结构相同，可直接复用解析）
+        _now_y = (datetime.utcnow() + timedelta(hours=8)).year
+        frames = []
+        for _y in range(_now_y, PBC_MIN_YEAR - 1, -1):
+            _d = fetch_pbc_sf_flow(_y)
+            if _d is not None and len(_d):
+                frames.append(_d)
+        df_pbc = (pd.concat(frames).drop_duplicates("月份").sort_values("月份")
+                  .reset_index(drop=True) if frames else None)
         if df_pbc is not None:
             for _, r in df_pbc.iterrows():
                 if r.get("社融增量") is None:
@@ -570,7 +648,7 @@ def main():
                     "rmb": None if r.get("人民币贷款") is None else float(r["人民币贷款"]),
                     "gov": None if r.get("政府债券") is None else float(r["政府债券"]),
                 }
-            print(f"    [成功] 央行当年表 {len(df_pbc)} 个月，最新 {df_pbc['月份'].iloc[-1]}："
+            print(f"    [成功] 央行增量表 {len(df_pbc)} 个月（{df_pbc['月份'].iloc[0]} → {df_pbc['月份'].iloc[-1]}），"
                   f"社融 {df_pbc['社融增量'].iloc[-1]:.0f} 亿，政府债券 {df_pbc['政府债券'].iloc[-1]:.0f} 亿")
         elif not sf_map:
             raise ValueError("两个源都没取到")
@@ -661,11 +739,15 @@ def main():
         except Exception:
             old_stock = {}
         stock_items = {k: dict(v) for k, v in old_stock.items() if isinstance(v, dict)}
-        df_stock = fetch_pbc_sf_stock()
+        df_stock = {}
+        for _y in range(_now_y, PBC_MIN_YEAR - 1, -1):
+            _s = fetch_pbc_sf_stock(_y)
+            if _s:
+                df_stock.update(_s)
         if df_stock:
             stock_items.update(df_stock)
             k_new = max(df_stock)
-            print(f"    [成功] 央行存量表 {len(df_stock)} 个月，最新 {k_new}："
+            print(f"    [成功] 央行存量表 {len(df_stock)} 个月（{min(df_stock)} → {k_new}）："
                   f"存量 {df_stock[k_new]['stock']} 万亿，同比 {df_stock[k_new]['yoy']}%")
         if stock_items:
             # M2 同比：直接复用「货币供应量」那张卡里的序列（标签形如 2021年12月份）
@@ -697,9 +779,68 @@ def main():
                 "foot": ("社融存量同比取自央行《社会融资规模存量统计表》自带的「增速(%)」列，"
                          "M2 同比取自央行货币供应量；两者同为存量口径同比，可直接比较，"
                          "差值（社融−M2）即市场常用的「社融−M2 剪刀差」。"
-                         "存量为月末余额，单位万亿元；数据自 2026-01 起按月累积、只增不减。"),
+                         "存量为月末余额，单位万亿元；数据已回溯至 2024-01，此后按月累积、只增不减。"),
             }
             print(f"    [完成] 社融存量同比卡 {len(labels)} 个月（{labels[0]} → {lastk}）")
+
+        # 2d. 社融增量分部门（政府 / 企业 / 居民 / 其他）
+        #     社融表本身是按融资工具分的，不按部门分，所以部门拆分要再引入
+        #     《金融机构信贷收支表（人民币）》的月度余额，用相邻两月余额差当单月增量。
+        old_dept = {}
+        try:
+            old_dept = (old_charts.get("sf_dept") or {}).get("items") or {}
+        except Exception:
+            old_dept = {}
+        dept_items = {k: dict(v) for k, v in old_dept.items() if isinstance(v, dict)}
+        credit_items = {}
+        for _y in range(_now_y, PBC_MIN_YEAR - 1, -1):
+            _c = fetch_pbc_credit(_y)
+            if _c:
+                credit_items.update(_c)
+        if credit_items:
+            print(f"    [成功] 信贷收支表 {len(credit_items)} 个月余额"
+                  f"（{min(credit_items)} → {max(credit_items)}）")
+        if credit_items and items:
+            _fresh = build_dept_items(items, credit_items)
+            dept_items.update(_fresh)
+            print(f"    [成功] 拼出 {len(_fresh)} 个月部门增量（政府/企业/居民/其他）")
+        if dept_items:
+            dept_rows = []
+            for _m in sorted(dept_items.keys()):
+                _it = dept_items[_m]
+                _ly = dept_items.get(f"{int(_m[:4]) - 1}{_m[4:]}")
+                _sf = _it.get("sf")
+                _gov, _ent, _hh = _it.get("gov") or 0, _it.get("ent") or 0, _it.get("hh") or 0
+                dept_rows.append({
+                    "m": _m, "sf": _sf, "gov": _gov, "ent": _ent, "hh": _hh, "oth": _it.get("oth"),
+                    "gov_r": round(_gov / _sf * 100, 1) if _sf else None,
+                    "ent_r": round(_ent / _sf * 100, 1) if _sf else None,
+                    "hh_r": round(_hh / _sf * 100, 1) if _sf else None,
+                    "d_sf": None if not _ly else _sf - (_ly.get("sf") or 0),
+                    "d_hh": None if not _ly else _hh - (_ly.get("hh") or 0),
+                })
+            _last = dept_rows[-1]
+            new_charts["sf_dept"] = {
+                "name": "社融增量分部门 (亿元)",
+                "category": "货币",
+                "type": "table",
+                "table_kind": "dept",
+                "items": dept_items,
+                "rows": dept_rows,
+                "labels": [r["m"] for r in dept_rows],
+                "note": (f"{_last['m']}：政府 {_last['gov']:,} / 企业 {_last['ent']:,} / 居民 {_last['hh']:,}"),
+                "foot": ("部门口径：政府=政府债券；企业=企（事）业单位贷款+企业债券+股票融资+委托贷款"
+                         "+信托贷款+未贴现票据；居民=住户贷款（含房贷、消费贷、经营贷）；"
+                         "其他=社融−上述三项（轧差，含 ABS、贷款核销、外币贷款、对非银金融机构贷款）。"
+                         "四项加总恒等于社融增量。贷款取自央行《金融机构信贷收支表（人民币）》，"
+                         "单月增量为相邻两月余额差（精度 0.01 亿）。"
+                         "「同比」列为与去年同月的增减，正=今年多增、负=今年少增；"
+                         "「占比」在社融增量很小的月份会超过 100% 或出现大负值，属正常。"
+                         "表自 2024-02 起（2024-01 的单月增量需要 2023-12 的余额，未纳入），"
+                         "所以 2024 年的合计数是 2-12 月，与整年不完全可比。"),
+            }
+            print(f"    [完成] 社融分部门表 {len(dept_rows)} 行（{dept_rows[0]['m']} → {_last['m']}），"
+                  f"{_last['m']} 政府 {_last['gov']:,} / 企业 {_last['ent']:,} / 居民 {_last['hh']:,}")
 
     except Exception as e:
         print(f"  [失败] 社融异常: {e}")
@@ -712,6 +853,9 @@ def main():
         if "sf_stock_yoy" in old_charts:
             new_charts["sf_stock_yoy"] = old_charts["sf_stock_yoy"]
             print("    [兜底] 已恢复历史 社融存量同比")
+        if "sf_dept" in old_charts:
+            new_charts["sf_dept"] = old_charts["sf_dept"]
+            print("    [兜底] 已恢复历史 社融分部门表")
     time.sleep(1)
 
     # 3. 遍历其余配置指标（LPR、CPI、PPI等）
