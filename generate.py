@@ -451,6 +451,8 @@ def build_macro_html(macro_data):
                     return 2
                 if c["name"].startswith("社融分项明细"):
                     return 3
+                if c["name"].startswith("社融存量同比"):
+                    return 3.5
                 for i, name in enumerate(desired_order):
                     if name in c["name"]:
                         return i
