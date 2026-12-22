@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 14:50",
+  "updated": "2026-12-22 15:59",
   "earliest": "2026-11-17",
   "days": [
     {
@@ -251,6 +251,16 @@
       "streak": null,
       "up": null,
       "down": null
+    },
+    {
+      "date": "2026-12-22",
+      "zt": 32,
+      "dt": 22,
+      "zb": 28,
+      "zb_rate": 46.7,
+      "streak": 4,
+      "up": 1048.0,
+      "down": 4078.0
     }
   ],
   "hot_days": [
