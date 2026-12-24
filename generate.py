@@ -403,14 +403,14 @@ def build_sentiment_html(data, history=None, fundflow=None, etf=None):
 
     if etf_ser:
         etf_blocks = f'''
-      <div class="card">
-        <div class="sent-h2">宽基 ETF 份额 <span class="sent-h2r">{etf_note}</span></div>
+      <div class="card" onclick="openSentChartModal('etf', '宽基 ETF 份额')" style="cursor:pointer">
+        <div class="sent-h2">宽基 ETF 份额 <span class="sent-h2r">{etf_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart" style="height:230px"><canvas id="sent-etf"></canvas></div>
         <div class="sent-tip">份额增加＝资金净申购，减少＝净赎回。汇金这类大资金入场主要走宽基 ETF 的申购通道（2024 年 2 月、9 月都是），单日几十亿份的净申购散户做不到，所以份额变化可以当作「国家队动向」的代理指标 —— 但它是代理，不是持仓本身。份额是慢变量，会因大额申赎和基金份额折算而跳变，看斜率比看绝对量级更靠谱。</div>
       </div>
 
-      <div class="card">
-        <div class="sent-h2">宽基 ETF 合计规模 <span class="sent-h2r">{etf_scale_note}</span></div>
+      <div class="card" onclick="openSentChartModal('etfTotal', '宽基 ETF 合计规模')" style="cursor:pointer">
+        <div class="sent-h2">宽基 ETF 合计规模 <span class="sent-h2r">{etf_scale_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart sm"><canvas id="sent-etf-total"></canvas></div>
         <div class="sent-tip">份额 × 当日单位净值推算。份额在涨而规模在跌，说明是净值缩水拖累，不是资金撤离。6 只均为沪市标的，深市接口取不到历史份额，故创业板 ETF 未纳入。</div>
       </div>'''
@@ -431,32 +431,32 @@ def build_sentiment_html(data, history=None, fundflow=None, etf=None):
     <div class="sentiment-dashboard">
       <div class="sentiment-time">{header}</div>
 
-      <div class="card">
-        <div class="sent-h2">涨停 / 跌停 <span class="sent-h2r">{zt_note}</span></div>
+      <div class="card" onclick="openSentChartModal('zt', '涨停 / 跌停')" style="cursor:pointer">
+        <div class="sent-h2">涨停 / 跌停 <span class="sent-h2r">{zt_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart"><canvas id="sent-zt"></canvas></div>
         <div class="sent-tip">红柱向上是涨停家数，绿柱向下是跌停家数。两池口径一致（东财，不含北交所）。</div>
       </div>
 
-      <div class="card">
-        <div class="sent-h2">炸板率 <span class="sent-h2r">{zb_note}</span></div>
+      <div class="card" onclick="openSentChartModal('zb', '炸板率')" style="cursor:pointer">
+        <div class="sent-h2">炸板率 <span class="sent-h2r">{zb_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart sm"><canvas id="sent-zb"></canvas></div>
         <div class="sent-tip">炸板 ÷（涨停 + 炸板）。20% 以下封板扎实，50% 以上追高容易被埋。</div>
       </div>
 
-      <div class="card">
-        <div class="sent-h2">主力资金净流入 <span class="sent-h2r">{main_note}</span></div>
+      <div class="card" onclick="openSentChartModal('main', '主力资金净流入')" style="cursor:pointer">
+        <div class="sent-h2">主力资金净流入 <span class="sent-h2r">{main_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart"><canvas id="sent-main"></canvas></div>
         <div class="sent-tip">红柱净流入、绿柱净流出，单位亿元。</div>
       </div>
 
-      <div class="card">
-        <div class="sent-h2">两融融资余额 <span class="sent-h2r">{margin_note}</span></div>
+      <div class="card" onclick="openSentChartModal('margin', '两融融资余额')" style="cursor:pointer">
+        <div class="sent-h2">两融融资余额 <span class="sent-h2r">{margin_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-chart sm"><canvas id="sent-margin"></canvas></div>
         <div class="sent-tip">杠杆资金敢不敢加仓，看这条线的斜率。</div>
       </div>
 
-      <div class="card">
-        <div class="sent-h2">市场宽度 <span class="sent-h2r">{up_note}</span></div>
+      <div class="card" onclick="openSentChartModal('up', '市场宽度')" style="cursor:pointer">
+        <div class="sent-h2">市场宽度 <span class="sent-h2r">{up_note}</span><span class="sent-zoom"><span class="sent-zoomit">点击放大 </span>🔍</span></div>
         <div class="sent-empty" id="sent-up-empty">{up_empty}</div>
         <div class="sent-chart" id="sent-up-wrap"><canvas id="sent-up"></canvas></div>
         <div class="sent-tip" id="sent-up-tip">红线是每个交易日的上涨家数，虚线是 3000 家普涨线，越过虚线即为普涨。</div>
@@ -902,6 +902,8 @@ SENT_CSS = r"""
 .sent-tip { font-size: 10.5px; color: #98989d; margin-top: 8px; line-height: 1.65; }
 .sent-empty { font-size: 12px; color: #98989d; line-height: 1.8; text-align: center; padding: 26px 12px; background: #fafafa; border-radius: 10px; margin-bottom: 10px; }
 .sent-empty[hidden] { display: none; }
+.sent-zoom { font-size: 11px; font-weight: 400; color: #98989d; margin-left: 8px; white-space: nowrap; flex: none; }
+@media (max-width: 560px) { .sent-zoom .sent-zoomit { display: none; } }
 @media (max-width: 560px) { .sent-flow { flex-direction: column; } }
 
 @media (prefers-color-scheme: dark) {
@@ -1141,6 +1143,71 @@ function renderSentimentCharts() {
       }
     });
   }
+}
+
+/* ===== 市场情绪卡片放大：复用宏观那套弹窗容器 =====
+   不重建配置，直接拿已渲染 Chart 实例的 config 复制到弹窗画布，
+   这样梯形图/多线图/正负柱图都能通用，不用为每种图各写一遍。 */
+function openSentChartModal(key, title) {
+  var src = sentChartRefs[key];
+  if (!src) return;                                  // 数据还没攒够时点击无反应
+
+  document.getElementById('chart-modal-overlay').classList.add('show');
+  document.getElementById('chart-modal-content').classList.add('show');
+  document.getElementById('chart-modal-title').innerText = title;
+  document.body.style.overflow = 'hidden';
+
+  var tbl = document.getElementById('chart-modal-table');
+  if (tbl) { tbl.style.display = 'none'; tbl.innerHTML = ''; }
+  document.getElementById('chart-modal-content').classList.remove('table-mode');
+
+  var canvas = document.getElementById('chart-modal-canvas');
+  if (!canvas) return;
+  canvas.style.display = '';
+  if (modalChartInstance) { modalChartInstance.destroy(); modalChartInstance = null; }
+
+  var base = src.config;
+  var bp = (base.options && base.options.plugins) || {};
+  var bs = (base.options && base.options.scales) || {};
+
+  var opts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: (base.options && base.options.interaction) || { mode: 'index', intersect: false },
+    plugins: {
+      legend: (bp.legend && bp.legend.display === false)
+        ? { display: false }
+        : { display: true, position: 'top', align: 'start', labels: { boxWidth: 14, boxHeight: 14, font: { size: 12 }, padding: 10 } },
+      tooltip: bp.tooltip || {}
+    },
+    scales: {}
+  };
+  Object.keys(bs).forEach(function (k) {
+    var sc = bs[k] || {};
+    opts.scales[k] = Object.assign({}, sc, {
+      ticks: Object.assign({}, sc.ticks, { font: { size: 12 }, maxRotation: 45 })
+    });
+  });
+
+  var data = {
+    labels: (base.data.labels || []).slice(),
+    datasets: (base.data.datasets || []).map(function (d) {
+      var c = Object.assign({}, d);
+      c.data = (d.data || []).slice();
+      if ((c.type || base.type) === 'line' && !c.pointRadius) c.pointRadius = 2;
+      return c;
+    })
+  };
+
+  // 借宏观那套「按点数决定画布宽度、超出就横向滚」的逻辑，只要给 labels 就够
+  modalCfgRef = { labels: data.labels };
+  applyModalLayout();
+
+  modalChartInstance = new Chart(canvas.getContext('2d'), { type: base.type, data: data, options: opts });
+
+  // 手机：点开即全屏并尝试锁横屏；桌面：直接按点数排版
+  if (isSmallScreen()) enterChartFullscreen();
+  else applyModalLayout();
 }
 
 /* 首次打开就是情绪 tab 时补一次渲染 */
