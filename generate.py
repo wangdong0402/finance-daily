@@ -11,6 +11,7 @@ SENTIMENT_FILE = "data/sentiment.json"
 MACRO_FILE = "data/macro.json"
 SENTIMENT_HISTORY_FILE = "data/sentiment_history.json"
 FUNDFLOW_FILE = "data/fundflow.json"
+ETF_FILE = "data/etf_share.json"
 OUTPUT_FILE = "dist/index.html"
 
 
@@ -283,12 +284,12 @@ def build_sector_flow_html(data):
           <div style="font-size: 15px; font-weight: bold; color: #1d1d1f; margin-bottom: 12px; padding-left: 8px; border-left: 4px solid #1d1d1f;">
             📅 {title} · 行业累计资金流向
           </div>
-          <div style="display: flex; gap: 12px;">
-            <div style="flex: 1; background: #fff; border-radius: 12px; padding: 14px;">
+          <div class="sent-flow" style="display: flex; gap: 12px;">
+            <div style="flex: 1; min-width: 0; background: #fff; border-radius: 12px; padding: 14px;">
               <div style="font-size: 13px; font-weight: bold; color: #ef4444; margin-bottom: 8px;">流入 TOP10</div>
               {build_sector_rows(inflow)}
             </div>
-            <div style="flex: 1; background: #fff; border-radius: 12px; padding: 14px;">
+            <div style="flex: 1; min-width: 0; background: #fff; border-radius: 12px; padding: 14px;">
               <div style="font-size: 13px; font-weight: bold; color: #10b981; margin-bottom: 8px;">流出 TOP10</div>
               {build_sector_rows(outflow)}
             </div>
@@ -297,7 +298,65 @@ def build_sector_flow_html(data):
     return blocks
 
 
-def build_sentiment_html(data, history=None, fundflow=None):
+ETF_ORDER = ["510300", "510050", "510500", "512100", "588000", "512880"]
+ETF_COLORS = {"510300": "#ef4444", "510050": "#f59e0b", "510500": "#10b981",
+              "512100": "#3b82f6", "588000": "#8b5cf6", "512880": "#ec4899"}
+ETF_WINDOW = 120
+
+
+def build_etf_payload(etf_data):
+    """把 ETF 份额 + 单位净值折成前端序列：份额（亿份）与推算规模（亿元）。"""
+    etfs = (etf_data or {}).get("etfs") or {}
+    payload = {"dates": [], "series": [],
+               "total": {"labels": [], "values": []},
+               "last": "", "updated": (etf_data or {}).get("updated", "")}
+    alld = sorted({d for v in etfs.values() for d in (v.get("shares") or {})})
+    if not alld:
+        return payload
+
+    dates = alld[-ETF_WINDOW:]
+    payload["dates"] = dates
+    payload["last"] = dates[-1]
+
+    tot = [0.0] * len(dates)
+    tot_ok = [True] * len(dates)
+    for code in ETF_ORDER:
+        v = etfs.get(code)
+        if not v:
+            continue
+        sh = v.get("shares") or {}
+        nav = v.get("nav") or {}
+        shares, scale = [], []
+        for i, d in enumerate(dates):
+            s = sh.get(d)
+            shares.append(s)
+            n = nav.get(d)
+            if s is not None and n:
+                sc = round(s * n, 1)          # 亿份 × 元/份 = 亿元
+                scale.append(sc)
+                tot[i] += sc
+            else:
+                scale.append(None)
+                tot_ok[i] = False
+        payload["series"].append({
+            "code": code,
+            "short": v.get("short", code),
+            "name": v.get("name", ""),
+            "color": ETF_COLORS.get(code, "#64748b"),
+            "shares": shares,
+            "scale": scale,
+            "last_shares": next((x for x in reversed(shares) if x is not None), None),
+            "last_scale": next((x for x in reversed(scale) if x is not None), None),
+        })
+
+    payload["total"] = {
+        "labels": dates,
+        "values": [round(tot[i], 1) if tot_ok[i] else None for i in range(len(dates))],
+    }
+    return payload
+
+
+def build_sentiment_html(data, history=None, fundflow=None, etf=None):
     """市场情绪：全部按收盘口径，以历史趋势为主
 
     只画历史曲线，不用盘中快照。一天跑三次，只有晚上收盘那次会改变页面。
@@ -333,6 +392,36 @@ def build_sentiment_html(data, history=None, fundflow=None):
     margin_labels = ((fundflow.get("margin") or {}).get("labels") or [])
     main_note = f"近 60 日 · 截至 {main_labels[-1][5:]}" if main_labels else "近 60 日 · 暂无数据"
     margin_note = f"近 60 日 · 截至 {margin_labels[-1][5:]}" if margin_labels else "近 60 日 · 暂无数据"
+
+    etf = etf or {}
+    etf_ser = etf.get("series") or []
+    etf_last = etf.get("last") or ""
+    etf_note = f"6 只 · 最新 {etf_last[5:]}" if etf_last else "数据积累中"
+    tot_vals = [v for v in ((etf.get("total") or {}).get("values") or []) if v is not None]
+    etf_scale_note = (f"推算 · 最新 {_n(tot_vals[-1], ' 亿')}" if tot_vals
+                      else "推算 · 暂无数据")
+
+    if etf_ser:
+        etf_blocks = f'''
+      <div class="card">
+        <div class="sent-h2">宽基 ETF 份额 <span class="sent-h2r">{etf_note}</span></div>
+        <div class="sent-chart" style="height:230px"><canvas id="sent-etf"></canvas></div>
+        <div class="sent-tip">份额增加＝资金净申购，减少＝净赎回。汇金这类大资金入场主要走宽基 ETF 的申购通道（2024 年 2 月、9 月都是），单日几十亿份的净申购散户做不到，所以份额变化可以当作「国家队动向」的代理指标 —— 但它是代理，不是持仓本身。份额是慢变量，会因大额申赎和基金份额折算而跳变，看斜率比看绝对量级更靠谱。</div>
+      </div>
+
+      <div class="card">
+        <div class="sent-h2">宽基 ETF 合计规模 <span class="sent-h2r">{etf_scale_note}</span></div>
+        <div class="sent-chart sm"><canvas id="sent-etf-total"></canvas></div>
+        <div class="sent-tip">份额 × 当日单位净值推算。份额在涨而规模在跌，说明是净值缩水拖累，不是资金撤离。6 只均为沪市标的，深市接口取不到历史份额，故创业板 ETF 未纳入。</div>
+      </div>'''
+    else:
+        etf_blocks = f'''
+      <div class="card">
+        <div class="sent-h2">宽基 ETF 份额 <span class="sent-h2r">数据积累中</span></div>
+        <div class="sent-empty">首次抓取会回溯约一年，跑完即出图。</div>
+        <div class="sent-tip">跟踪沪深300、上证50、中证500、中证1000、科创50、证券 6 只沪市 ETF 的份额变化，作为国家队进出的代理指标。</div>
+      </div>'''
+
 
     flow_html = build_sector_flow_html(data)
     header = (f"数据截至 {last_date} 收盘 · 共 {len(days)} 个交易日"
@@ -372,6 +461,7 @@ def build_sentiment_html(data, history=None, fundflow=None):
         <div class="sent-chart" id="sent-up-wrap"><canvas id="sent-up"></canvas></div>
         <div class="sent-tip" id="sent-up-tip">红线是每个交易日的上涨家数，虚线是 3000 家普涨线，越过虚线即为普涨。</div>
       </div>
+      {etf_blocks}
 
       <div class="sent-section-title">行业资金流向</div>
       {flow_html}
@@ -812,6 +902,7 @@ SENT_CSS = r"""
 .sent-tip { font-size: 10.5px; color: #98989d; margin-top: 8px; line-height: 1.65; }
 .sent-empty { font-size: 12px; color: #98989d; line-height: 1.8; text-align: center; padding: 26px 12px; background: #fafafa; border-radius: 10px; margin-bottom: 10px; }
 .sent-empty[hidden] { display: none; }
+@media (max-width: 560px) { .sent-flow { flex-direction: column; } }
 
 @media (prefers-color-scheme: dark) {
   .sent-h2, .sent-section-title { color: #f5f5f7; }
@@ -990,6 +1081,66 @@ function renderSentimentCharts() {
       }
     });
   }
+
+  // 6) 宽基 ETF 份额（国家队代理指标）
+  var el6 = document.getElementById('sent-etf');
+  if (el6 && !sentChartRefs.etf && etfData.series && etfData.series.length) {
+    sentChartRefs.etf = new Chart(el6.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: etfData.dates.map(function (s) { return String(s).slice(5); }),
+        datasets: etfData.series.map(function (s) {
+          return {
+            label: s.short, data: s.shares,
+            borderColor: s.color, backgroundColor: s.color + '18',
+            borderWidth: 2, tension: .25, pointRadius: 0, pointHoverRadius: 4,
+            spanGaps: true, fill: false
+          };
+        })
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 10, boxHeight: 10, font: { size: 9 }, padding: 7 } },
+          tooltip: { callbacks: { label: function (ctx) {
+            return ctx.dataset.label + ' ' + (ctx.parsed.y == null ? '—' : ctx.parsed.y.toFixed(1)) + ' 亿份';
+          } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, font: { size: 10 }, callback: function (v) { return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v; } } }
+        }
+      }
+    });
+  }
+
+  // 7) 宽基 ETF 合计规模
+  var el7 = document.getElementById('sent-etf-total');
+  if (el7 && !sentChartRefs.etfTotal && etfData.total && etfData.total.values) {
+    sentChartRefs.etfTotal = new Chart(el7.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: etfData.total.labels.map(function (s) { return String(s).slice(5); }),
+        datasets: [{ data: etfData.total.values, borderColor: '#0ea5e9',
+                     backgroundColor: 'rgba(14,165,233,.12)', borderWidth: 2,
+                     tension: .25, pointRadius: 0, pointHoverRadius: 4, fill: true, spanGaps: true }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) {
+            return '合计规模 ' + (ctx.parsed.y == null ? '—' : ctx.parsed.y.toLocaleString()) + ' 亿元';
+          } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 10 } } },
+          y: { grid: { color: c.grid }, border: { display: false }, ticks: { color: c.text, font: { size: 10 } } }
+        }
+      }
+    });
+  }
 }
 
 /* 首次打开就是情绪 tab 时补一次渲染 */
@@ -1009,6 +1160,7 @@ def main():
     sentiment_data = load_json(SENTIMENT_FILE, {})
     sentiment_history = load_json(SENTIMENT_HISTORY_FILE, {"days": [], "hot_days": []})
     fundflow_data = load_json(FUNDFLOW_FILE, {})
+    etf_data = load_json(ETF_FILE, {})
     macro_data = load_json(MACRO_FILE, {"charts": {}})
 
     news_items = news_data.get("items", [])
@@ -1018,7 +1170,8 @@ def main():
     news_cards_html = build_news_cards(news_items)
     reports_cards_html = build_report_cards(reports_data)
     report_filter_html = build_report_filter(reports_data)
-    sentiment_cards_html = build_sentiment_html(sentiment_data, sentiment_history, fundflow_data)
+    sentiment_cards_html = build_sentiment_html(sentiment_data, sentiment_history, fundflow_data,
+                                                build_etf_payload(etf_data))
     macro_cards_html = build_macro_html(macro_data)
 
     macro_json_str = json.dumps(macro_data.get("charts", {}), ensure_ascii=False)
@@ -1235,6 +1388,7 @@ h2 a:hover {{ text-decoration: underline; }}
 const macroData = {macro_json_str};
 const sentHistory = __SENT_HISTORY__;
 const fundFlow = __FUNDFLOW__;
+const etfData = __ETF__;
 const chartInstances = {{}};
 
 function switchTab(tab) {{
@@ -1688,10 +1842,12 @@ function closeChartModal() {{
         "hot_days": sentiment_history.get("hot_days", []),
     }, ensure_ascii=False).replace("</", "<\\/")
     fund_json = json.dumps(fundflow_data or {}, ensure_ascii=False).replace("</", "<\\/")
+    etf_json = json.dumps(build_etf_payload(etf_data), ensure_ascii=False).replace("</", "<\\/")
     html_doc = (html_doc
                 .replace("</style>", SENT_CSS + "\n</style>")
                 .replace("</body>", SENT_JS + "\n</body>")
                 .replace("__SENT_HISTORY__", sent_hist_json)
+                .replace("__ETF__", etf_json)
                 .replace("__FUNDFLOW__", fund_json))
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:

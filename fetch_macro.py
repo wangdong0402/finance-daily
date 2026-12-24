@@ -875,6 +875,57 @@ def main():
                 print(f"    [兜底] 已恢复历史 {cfg['name']} 数据")
         time.sleep(1)
 
+    # 3b. 保险业资产总额（月度，全国口径）
+    # 保险资金是 A 股重要的长线增量来源，但「投资」「银行存款」两列 2025 年起全部停更，
+    # 只剩「资产总额」连续可用，所以只做总量 + 同比，不做权益仓位细分。
+    print("[信息] 抓取 保险业资产总额 ...")
+    try:
+        df_ins = ak.macro_china_insurance()
+        d = df_ins[df_ins["省市地区"] == "全国"].copy()
+        d["月份"] = d["统计时间"].astype(str).str.replace(".", "-", regex=False)
+        # 注意：字符串排序会把 2026-10 排到 2026-2 前面，必须转成日期再排
+        d["_dt"] = pd.to_datetime(d["月份"], format="%Y-%m", errors="coerce")
+        d["资产总额"] = pd.to_numeric(d["资产总额"], errors="coerce")
+        d = d[d["资产总额"].notna() & d["_dt"].notna()].sort_values("_dt")
+        if len(d) < 12:
+            raise ValueError("有效月份不足 12 个")
+
+        # 同比：按自然月错 12 个月对齐（该表是月末存量，不是累计值）
+        _m = d.set_index("_dt")["资产总额"]
+        yoy = []
+        for _, r in d.iterrows():
+            prev = _m.get(r["_dt"] - pd.DateOffset(years=1))
+            yoy.append(round((r["资产总额"] / prev - 1) * 100, 1)
+                       if prev is not None and prev > 0 else None)
+
+        d = d.tail(60)
+        yoy = yoy[-60:]
+        new_charts["insurance_asset"] = {
+            "name": "保险业资产总额 (万亿元)",
+            "category": "货币",
+            "type": "dual_axis",
+            "note": f"截至 {d['月份'].iloc[-1]} · 投资分项已停更",
+            "foot": ("全国口径，月末存量。保险资金是 A 股重要的长线增量来源，"
+                     "但「投资」「银行存款」两个分项自 2025 年起已停更，"
+                     "因此这里只能看总盘子扩张速度，看不到权益仓位变化。"),
+            "labels": d["月份"].tolist(),
+            "left_title": "万亿元",
+            "right_title": "%",
+            "series": [
+                {"name": "资产总额", "color": "#0ea5e9",
+                 "data": [round(float(v) / 1e8, 2) for v in d["资产总额"]]},
+                {"name": "同比", "color": "#f59e0b", "axis": "right", "data": yoy},
+            ],
+        }
+        print(f"  保险资产总额 {len(d)} 个月，最新 {d['月份'].iloc[-1]} "
+              f"{d['资产总额'].iloc[-1] / 1e8:.2f} 万亿，同比 {yoy[-1]}%")
+    except Exception as e:
+        print(f"  [失败] 保险业资产总额: {e}")
+        if "insurance_asset" in old_charts:
+            new_charts["insurance_asset"] = old_charts["insurance_asset"]
+            print("    [兜底] 已恢复历史 保险业资产总额 数据")
+    time.sleep(1)
+
     # 4. PMI
     print("[信息] 抓取 PMI ...")
     try:

@@ -25,6 +25,7 @@ import json
 import os
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 
 BJ = timezone(timedelta(hours=8))          # 北京时间，全站统一
@@ -392,6 +393,151 @@ def fetch_fundflow():
     return result
 
 
+# ---------------------------------------------------------------- 宽基 ETF 份额
+# 国家队（中央汇金、证金）没有每日披露买卖的义务，只看得到年报/半年报里的持仓，滞后 1~3 个月。
+# 市场通用做法是看宽基 ETF 的份额变化：汇金入场主要走申购沪深300/上证50 这类宽基 ETF 的通道
+# （2024 年 2 月、9 月都是），单只 ETF 单日几十亿份的净申购，散户和普通机构做不到。
+# 所以这里跟的是「代理指标」，不是国家队持仓本身，页面文案必须写清楚。
+#
+# 数据源：上交所《ETF 规模》表，可按日期查任意历史交易日的全部沪市 ETF 份额。
+# 深交所同类接口没有日期参数（只能取最新），补不了历史，所以 6 只全选沪市标的。
+# 注：创业板 ETF（159915）在深市，取不到历史份额，因此不纳入。
+ETF_FILE = "data/etf_share.json"
+ETF_LIST = [
+    ("510300", "沪深300", "沪深300ETF华泰柏瑞"),
+    ("510050", "上证50", "上证50ETF华夏"),
+    ("510500", "中证500", "中证500ETF南方"),
+    ("512100", "中证1000", "中证1000ETF南方"),
+    ("588000", "科创50", "科创50ETF华夏"),
+    ("512880", "证券", "证券ETF国泰"),
+]
+ETF_KEEP = 300          # 本地最多保留多少个交易日（约 14 个月）
+ETF_BOOTSTRAP = 245     # 首次抓取回溯的交易日数（约一年）
+ETF_GAP_MAX = 12        # 日常运行时最多向前补几天缺口
+ETF_WORKERS = 5         # 上交所单次请求要 10~16 秒，必须并发，否则一年要跑一小时
+
+
+def _sse_etf_shares(date_str):
+    """取上交所某日的 ETF 份额，返回 ({代码: 亿份}, 实际统计日期)。取不到返回 (None, None)。
+
+    非交易日调用会返回上一交易日的数据，所以用返回里的「统计日期」做键，重复的自动覆盖。"""
+    df = ak.fund_etf_scale_sse(date=date_str)
+    if df is None or not len(df) or "基金份额" not in getattr(df, "columns", []):
+        return None, None
+    stat = date_str
+    if "统计日期" in df.columns and len(df["统计日期"]):
+        stat = str(df["统计日期"].iloc[0])[:10]
+    want = {c for c, _, _ in ETF_LIST}
+    out = {}
+    for _, r in df.iterrows():
+        c = str(r.get("基金代码", "")).strip()
+        if c in want:
+            try:
+                out[c] = round(float(r["基金份额"]) / 1e8, 3)
+            except Exception:
+                pass
+    return (out or None), stat
+
+
+def fetch_etf_nav(codes):
+    """取这几只 ETF 的单位净值历史，返回 {代码: {日期: 净值}}。失败返回空 dict，不影响份额。"""
+    out = {}
+    end = now_bj().strftime("%Y%m%d")
+    start = (now_bj() - timedelta(days=520)).strftime("%Y%m%d")
+    for c in codes:
+        try:
+            df = ak.fund_exchange_nav_hist_em(fund=c, start_date=start, end_date=end)
+            out[c] = {str(r["净值日期"])[:10]: round(float(r["单位净值"]), 4)
+                      for _, r in df.iterrows() if str(r.get("单位净值", "")).strip()}
+        except Exception as e:
+            print(f"[警告] {c} 净值取不到: {str(e)[:80]}")
+        time.sleep(0.8)
+    return out
+
+
+def _fetch_etf_day(d):
+    """抓一个交易日的 ETF 份额，失败重试一次。返回 (统计日期, {代码: 亿份})。"""
+    for k in range(2):
+        try:
+            vals, stat = _sse_etf_shares(d.replace("-", ""))
+            if vals:
+                return stat, vals
+        except Exception:
+            pass
+        if k == 0:
+            time.sleep(3)
+    return None, None
+
+
+def fetch_etf_share():
+    """宽基 ETF 份额：首次回溯约半年，之后每次只补缺口。
+
+    任何失败都不覆盖已有数据；份额和净值分开存，前端用「份额 × 净值」折算规模。"""
+    old = load_json(ETF_FILE, {})
+    etfs = {}
+    for code, short, name in ETF_LIST:
+        src = (old.get("etfs") or {}).get(code) or {}
+        etfs[code] = {"short": short, "name": name,
+                      "shares": dict(src.get("shares") or {}),
+                      "nav": dict(src.get("nav") or {})}
+
+    have = set()
+    for v in etfs.values():
+        have |= set(v["shares"].keys())
+
+    if not have:
+        probe = recent_trade_dates(ETF_BOOTSTRAP)
+        print(f"[信息] ETF 份额首次抓取，回溯 {len(probe)} 个交易日（约半年），并发 {ETF_WORKERS}")
+    else:
+        last = max(have)
+        probe = [d for d in recent_trade_dates(ETF_GAP_MAX + 5) if d > last]
+        print(f"[信息] ETF 份额已有 {len(have)} 天（截至 {last}），本次补 {len(probe)} 天")
+
+    ok = fail = 0
+    if probe:
+        with ThreadPoolExecutor(max_workers=ETF_WORKERS) as ex:
+            futs = {ex.submit(_fetch_etf_day, d): d for d in probe}
+            for i, f in enumerate(as_completed(futs), 1):
+                try:
+                    stat, vals = f.result()
+                except Exception:
+                    stat, vals = None, None
+                if stat and vals:
+                    for c, v in vals.items():
+                        if c in etfs:
+                            etfs[c]["shares"][stat] = v
+                    ok += 1
+                else:
+                    fail += 1
+                if len(probe) > 20 and (i % 20 == 0 or i == len(probe)):
+                    print(f"  进度 {i}/{len(probe)}，成功 {ok}、失败 {fail}")
+
+    if ok == 0 and not have:
+        print("[警告] ETF 份额首次抓取全部失败，不写文件")
+        return None
+
+    # 净值：每次全量刷新近 520 天，接口快且不漏
+    navs = fetch_etf_nav([c for c, _, _ in ETF_LIST])
+    for c, nd in navs.items():
+        if c in etfs and nd:
+            etfs[c]["nav"].update(nd)
+
+    # 裁剪到最近 ETF_KEEP 个交易日
+    alld = sorted({d for v in etfs.values() for d in v["shares"]})
+    if len(alld) > ETF_KEEP:
+        cut = alld[-ETF_KEEP]
+        for v in etfs.values():
+            v["shares"] = {k: x for k, x in v["shares"].items() if k >= cut}
+            v["nav"] = {k: x for k, x in v["nav"].items() if k >= cut}
+        alld = alld[-ETF_KEEP:]
+
+    out = {"updated": now_bj().strftime("%Y-%m-%d %H:%M"), "etfs": etfs}
+    save_json(ETF_FILE, out)
+    print(f"[成功] ETF 份额 {len(alld)} 个交易日（{alld[0] if alld else '-'} → "
+          f"{alld[-1] if alld else '-'}），本次新增 {ok} 天、失败 {fail} 天")
+    return out
+
+
 # ---------------------------------------------------------------- 主流程
 
 def main():
@@ -478,6 +624,13 @@ def main():
         fetch_fundflow()
     except Exception:
         print("[错误] 资金面失败：")
+        traceback.print_exc()
+
+    # 5) 宽基 ETF 份额（国家队代理指标）
+    try:
+        fetch_etf_share()
+    except Exception:
+        print("[错误] ETF 份额失败：")
         traceback.print_exc()
 
     print("全部完成。")
