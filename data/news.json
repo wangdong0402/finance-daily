@@ -1,22 +1,414 @@
 {
-  "updated": "2026-12-23T19:19:15.219810+00:00",
-  "count": 131,
+  "updated": "2026-12-24T03:00:57.481325+00:00",
+  "count": 116,
   "items": [
     {
-      "title": "大摩2027机器人年鉴（三）：算力瓶颈倒逼大模型“上岸”，物理AI成科技巨头终极消费级入口",
-      "link": "https://wallstreetcn.com/articles/3788777",
-      "summary": "当单纯依靠堆砌算力推动大模型进化的路径面临越来越多的现实约束，科技巨头的下一场争夺战，可能将在物理世界展开。 美东时间12月22日，摩根士丹利Adam Jonas领衔的具身AI研究团队发布《2027机器人年鉴》第三卷，聚焦自动驾驶、脑机接口以及科技巨头的机器人野心。 大摩指出，随着电力供应、资本投入、安全问题以及当地居民对数据中心建设的抵制可能限制算力扩张，前沿AI实验室或将被迫向产业链上层的应用领域进军。 在大摩看来，物理AI是AI的终极消费级应用。 如果说2025年至2028年是AI向知识经济加速渗透的阶段，那么从2028年至2050年，AI的主战场将进一步延伸至物理经济，触及交通运输、制",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T16:09:17+00:00"
+      "title": "2026年12月中旬流通领域重要生产资料市场价格变动情况",
+      "link": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+      "summary": "中国统计信息服务中心 卓创资讯 据对全国流通领域9大类50种重要生产资料市场价格的监测显示，2026年12月中旬与12月上旬相比，15种产品价格上涨，32种下降，3种持平。 2026年12月中旬流通领域重要生产资料市场价格变动情况 产品名称单位本期价格（元）比上期价格涨跌（元）涨跌幅（%）一、黑色金属 螺纹钢...",
+      "source": "国家统计局-数据发布",
+      "category": "宏观数据",
+      "published": "2026-12-24T09:30:00+00:00"
     },
     {
-      "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
-      "link": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
+      "title": "Figure推出全球最大强化学习设施，绿的谐波涨超14%，机器人ETF汇添富(159213)指数涨超6%！宇树G1-D双臂人形机器人落地汽配产线",
+      "link": "https://www.jiemian.com/article/15483606.html",
+      "summary": "12月24日，A股市场震荡回调，沪指窄幅震荡，机器人板块逆势冲高，机器人ETF汇添富（159213）标的指数涨超6%！",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:57:36+00:00"
+    },
+    {
+      "title": "腾讯龙虾如期正式停运",
+      "link": "https://www.jiemian.com/article/15483610.html",
+      "summary": "12月24日0点，腾讯本地AI助手QClaw（俗称腾讯版龙虾）正式停止运营；原定向WorkBuddy的数据同步迁移通道已经截止，客户端仅保留本地备份下载入口，留给用户导出配置、对话记录、Agent人格等数据的时间截止至2027年3月24日零点，期满后除依法留存信息外，平台将清除全部用户数据。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:57:13+00:00"
+    },
+    {
+      "title": "外资看2027年A股：AI叙事转向“拼兑现”，中国资产定价逻辑重塑",
+      "link": "https://www.jiemian.com/article/15470283.html",
+      "summary": "在具体的配置建议上，“分散”几乎成为多家机构的共识。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:34+00:00"
+    },
+    {
+      "title": "一位大厂产品经理决定开启OPC创业｜2026，我选择",
+      "link": "https://www.jiemian.com/article/15467289.html",
+      "summary": "是等行业或者岗位“不行了”再转型，还是现在就动？刘皓的答案是利用AI自己来做一家公司。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:30+00:00"
+    },
+    {
+      "title": "半导体设备类ETF七连跌，资金却持续流入，在博弈什么？MATCH法案影响一览",
+      "link": "https://www.jiemian.com/article/15483358.html",
+      "summary": "12月24日早盘，半导体产业链再度震荡。截止发文，半导体设备ETF招商（561980）翻绿至水下，权重股中微公司、寒武纪、拓金科技、中芯国际走低，北方华创、海光信息、长川科技逆势飘红。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:19+00:00"
+    },
+    {
+      "title": "科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483591.html",
+      "summary": "截至2026年12月24日10:50，科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:15+00:00"
+    },
+    {
+      "title": "国内AI商业化与国产算力训练双双突破，南方基金旗下科创人工智能ETF南方(589230)标的指数盘中涨近2%",
+      "link": "https://www.jiemian.com/article/15483440.html",
+      "summary": "截至2026年12月24日 10:34，科创人工智能ETF南方(589230)盘中换手3.6%，成交696.34万元，跟踪指数上证科创板人工智能指数(950180)一度涨近2%，现涨1.42%。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:11+00:00"
+    },
+    {
+      "title": "机构看好红利资产配置机会，A500红利低波ETF平安(561680)备受关注",
+      "link": "https://www.jiemian.com/article/15483467.html",
+      "summary": "截至2026年12月24日 10:43，A500红利低波ETF平安(561680)标的指数中证A500红利低波动指数(932422)下跌0.40%。成分股方面涨跌互现，中国广核领涨2.15%，宁波港上涨2.06%。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:08+00:00"
+    },
+    {
+      "title": "港股通信息技术ETF富国(159198)跟踪指数中证港股通信息技术综合指数上涨2.24%，港股通信息技术ETF富国(159198)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483596.html",
+      "summary": "截至2026年12月24日10:49，港股通信息技术ETF富国(159198)跟踪指数中证港股通信息技术综合指数上涨2.24%，港股通信息技术ETF富国(159198)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:56:05+00:00"
+    },
+    {
+      "title": "科创人工智能ETF富国(589380)跟踪指数上证科创板人工智能指数上涨1.97%，科创人工智能ETF富国(589380)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483475.html",
+      "summary": "截至2026年12月24日10:45，科创人工智能ETF富国(589380)跟踪指数上证科创板人工智能指数上涨1.97%，科创人工智能ETF富国(589380)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:58+00:00"
+    },
+    {
+      "title": "金融科技ETF兴业(563570)跟踪指数中证金融科技主题指数上涨2.05%，金融科技ETF兴业(563570)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483599.html",
+      "summary": "截至2026年12月24日10:53，金融科技ETF兴业(563570)跟踪指数中证金融科技主题指数上涨2.05%，金融科技ETF兴业(563570)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:55+00:00"
+    },
+    {
+      "title": "科创人工智能ETF兴业(589450)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483484.html",
+      "summary": "截至2026年12月24日10:47，科创人工智能ETF兴业(589450)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:47+00:00"
+    },
+    {
+      "title": "AI人工智能ETF平安(512930)标的指数涨超1.4%，宇树机器人落地汽配产线，人形机器人概念强势拉升",
+      "link": "https://www.jiemian.com/article/15483603.html",
+      "summary": "截至2026年12月24日10:47，涨超1.5%，AI人工智能ETF平安(512930)近1月涨幅排名可比基金首位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:45+00:00"
+    },
+    {
+      "title": "消费电子ETF富国(561100)跟踪指数中证消费电子主题指数上涨2.16%，消费电子ETF富国(561100)跟踪指数已处近1年估值低位",
+      "link": "https://www.jiemian.com/article/15483488.html",
+      "summary": "截至2026年12月24日10:47，消费电子ETF富国(561100)跟踪指数中证消费电子主题指数上涨2.16%，消费电子ETF富国(561100)跟踪指数已处近1年估值低位。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:38+00:00"
+    },
+    {
+      "title": "热议开局“向新向优向好” ，四川经济为何韧性十足？",
+      "link": "https://www.jiemian.com/article/15483377.html",
+      "summary": "动能向新、结构向优，支撑起四川经济稳中求进的“向好”势头，也托举起了社会预期。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:55:30+00:00"
+    },
+    {
+      "title": "中国游戏出海最大劲敌？550亿美元鲸吞EA，沙特Savvy整合成立游戏新巨头",
+      "link": "https://www.tmtpost.com/8249300.html",
+      "summary": "550亿美元收购EA，沙特游戏版图再扩张。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:54:47+00:00"
+    },
+    {
+      "title": "半年两次易主折戟，君亭为什么非得卖？",
+      "link": "https://www.tmtpost.com/8251420.html",
+      "summary": "这一次，君亭的境遇如何？",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:54:39+00:00"
+    },
+    {
+      "title": "平陆运河累计通航过货量超过500万吨",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753999.shtml",
+      "summary": "中新网南宁12月24日电 (杨政美 梁秀芳 林浩)广西壮族自治区发展和改革委员会24日介绍，截至23日，平陆运河开通运行99天来，累计通过船舶2217艘次，过货量超过500万吨，运河货源组织工作取得阶段性成效。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:47:52+00:00"
+    },
+    {
+      "title": "AI进入“会员制”，模型公司开始挑选新一代赢家",
+      "link": "https://www.tmtpost.com/8251461.html",
+      "summary": "模型开放给企业的一段领先窗口期，就像一张视频网站的会员卡。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:43:29+00:00"
+    },
+    {
+      "title": "从概念到落地：八家公司亮相硅谷NEX-T 2026，展示AI创新成果",
+      "link": "https://www.tmtpost.com/8249880.html",
+      "summary": "从大胆的创新构想，到实际运行的产品原型，八家公司共同展示了AI如何逐步走出屏幕、融入现实世界的广阔前景。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:36:45+00:00"
+    },
+    {
+      "title": "中国商务部发布《2026年美国履行世贸组织规则义务情况报告》",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753991.shtml",
+      "summary": "中新社北京12月24日电 (记者 尹倩芸)中国商务部24日发布《2026年美国履行世贸组织规则义务情况报告》，表达对美国相关政策措施的严重关切。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:35:35+00:00"
+    },
+    {
+      "title": "“等等党”等了一年，却等来“涨”声一片",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753994.shtml",
+      "summary": "“等等党”等了一年，却等来“涨”声一片",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:33:01+00:00"
+    },
+    {
+      "title": "3.4万亿元、2000亿件、2.6亿款，这组数据太提气！",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753976.shtml",
+      "summary": "透过数据看活力。今天，一组权威数据发布，彰显了中国经济强劲的韧性与底气。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:27:49+00:00"
+    },
+    {
+      "title": "商务部：1-11月我国全行业对外直接投资10438.9亿元人民币",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753975.shtml",
+      "summary": "中新网12月24日电 据商务部网站消息，据商务部、外汇局统计，2026年1-11月，我国全行业对外直接投资10438.9亿元人民币，同比下降7.7%(以美元计为1528.4亿美元，下降3.4%)。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:25:55+00:00"
+    },
+    {
+      "title": "商务部：1-11月我国企业共向境外派出各类劳务人员46万人",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753971.shtml",
+      "summary": "中新网12月24日电 据商务部网站消息，2026年1-11月，我国企业共向境外派出各类劳务人员46万人，较上年同期增加7.4万人；其中承包工程项下派出13.1万人，劳务合作项下派出32.9万人。月末在外各类劳务人员70.6万人。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:22:21+00:00"
+    },
+    {
+      "title": "多地省委书记把同一件事摆上案头",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753966.shtml",
+      "summary": "全球正在迎战超强厄尔尼诺，中国也不例外。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:15:54+00:00"
+    },
+    {
+      "title": "驱逐移民被称“胜利”，美国经济或先“入不敷出”",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753965.shtml",
+      "summary": "72年来第一次，离开美国的人比来的人多。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:14:18+00:00"
+    },
+    {
+      "title": "OpenAI越强，宇树的路可能越对",
+      "link": "https://www.tmtpost.com/8251235.html",
+      "summary": "大脑已经狂奔，身体还没跟上。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:14:05+00:00"
+    },
+    {
+      "title": "特努斯千万别急着把Siri做成超级App",
+      "link": "https://www.tmtpost.com/8249594.html",
+      "summary": "苹果要放弃对界面控制的执念。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:12:51+00:00"
+    },
+    {
+      "title": "普通人靠AI逆袭的窗口期，可能已经结束",
+      "link": "https://www.tmtpost.com/8251216.html",
+      "summary": "最先进的AI模型，可能已经开始像工业时代那些资本密集型的生产工具一样，离普通人渐行渐远。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:12:46+00:00"
+    },
+    {
+      "title": "中国光伏登顶这一年",
+      "link": "https://www.tmtpost.com/8251292.html",
+      "summary": "谁也不敢把自己的春天，寄托在别人的冬天里。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:08:31+00:00"
+    },
+    {
+      "title": "TWOI，女装界的泡泡玛特？",
+      "link": "https://www.tmtpost.com/8251214.html",
+      "summary": "养活大批“黄牛”。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:08:16+00:00"
+    },
+    {
+      "title": "FILA首次集结全系列多位代言人，共同演绎「羊羊自在」新年大片",
+      "link": "http://www.eeo.com.cn/2026/1224/1137783.shtml",
+      "summary": "经纬风尚 12月17日，运动时尚品牌FILA携手旗下子品牌推出「羊羊自在」新年主题系列，并首次集结品牌及旗下各子品牌多位代言人，共同展开春节营销。此次营销从传播内容、产品设计到消费场景进行多品牌协同，也是FILA推进ONE FILA战略的一次集中实践。 在传播层面，FILA以新年列车为叙事场景，携手杨幂、宋威龙、王阳、田曦薇、布云朝克特、曾慕梅（快快）等代言人拍摄新...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-24T02:06:42+00:00"
+    },
+    {
+      "title": "城区NOA下探10万元，智驾产业链为利润苦战",
+      "link": "https://www.tmtpost.com/8250677.html",
+      "summary": "当高阶智驾下探至10万元级市场，如何摊薄研发、守住单车收益，成为整车厂与供应商共同的问题。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T02:03:52+00:00"
+    },
+    {
+      "title": "“美好安徽智汇行”活动累计对接170多个产学研项目",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753948.shtml",
+      "summary": "中新网宣城12月24日电(刘鸿鹤)党外专家安徽行暨“美好安徽智汇行”活动项目签约仪式23日在安徽宣城举行。活动围绕“助力推动科技创新和产业创新融合发展”主题，现场签约5个产学研合作项目。截至目前，该活动已累计对接产学研项目170余个。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T02:01:21+00:00"
+    },
+    {
+      "title": "不是AI学会了撒谎，是裁判席上坐错了人",
+      "link": "https://www.tmtpost.com/8251179.html",
+      "summary": "METR驻场评估显示，在部分特定评估场景中，内部智能体会钻规则空子获得评分却没真正完成工作，负责监督的模型也可能给出不诚实判断。市场误区：这是AI有了欺骗动机。本文还原：这是约束冲突下的路径选择——监控器同为智能体，只能当筛子，不能当法官。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T01:58:54+00:00"
+    },
+    {
+      "title": "AI密码危机，怎么破？",
+      "link": "https://www.tmtpost.com/8251032.html",
+      "summary": "既是一道数学题，也是一笔经济账。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T01:55:20+00:00"
+    },
+    {
+      "title": "【理响中国·经视图】推进新型基础设施集约高效发展",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753928.shtml",
+      "summary": "",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:54:33+00:00"
+    },
+    {
+      "title": "Q3全球晶圆代工：水涨船高，各渡其河",
+      "link": "https://www.tmtpost.com/8250884.html",
+      "summary": "AI浪潮助推，条条大路通向“增长”这座罗马。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T01:49:21+00:00"
+    },
+    {
+      "title": "A股开盘：超3200只个股飘红，沪指微跌，深指、创业板指高开",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753941.shtml",
+      "summary": "A股开盘：超3200只个股飘红，沪指微跌，深指、创业板指高开；通信设备、半导体、贵金属上涨；教育、油气下跌",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:47:52+00:00"
+    },
+    {
+      "title": "追觅的野心撞上现实，刘强东出手了",
+      "link": "https://www.tmtpost.com/8250947.html",
+      "summary": "小即是大。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T01:46:34+00:00"
+    },
+    {
+      "title": "算力越贵，大厂CEO越像CFO",
+      "link": "https://www.tmtpost.com/8250698.html",
+      "summary": "大厂的算力之争，也是是资本配置能力的比拼。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-24T01:46:27+00:00"
+    },
+    {
+      "title": "数字游民“下乡”之路该咋走",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753937.shtml",
+      "summary": "【深瞳工作室出品】",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:42:48+00:00"
+    },
+    {
+      "title": "员工入职先买“推广套餐”，“短剧投资”梦醒钱空",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753932.shtml",
+      "summary": "员工入职先买“推广套餐”，与业绩挂钩的曝光量可以随意修改",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:39:18+00:00"
+    },
+    {
+      "title": "12月24日央行开展585亿元隔夜逆回购操作",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753927.shtml",
+      "summary": "中新网12月24日电 据中国人民银行网站消息，2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下：",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:37:50+00:00"
+    },
+    {
+      "title": "12月24日人民币对美元中间价报6.7040 上调41个基点",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10753909.shtml",
+      "summary": "中新网12月24日电 据中国外汇交易中心网站消息，中国人民银行授权中国外汇交易中心公布，2026年12月24日银行间外汇市场人民币汇率中间价为：1美元对人民币6.7040元，上调41个基点。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-24T01:36:14+00:00"
+    },
+    {
+      "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+      "link": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+      "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-23T18:50:01+00:00"
+      "published": "2026-12-24T00:40:47+00:00"
+    },
+    {
+      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
+      "link": "https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html",
+      "summary": "Experts have warned that the proposed guidelines could be aligned with the Digital Personal Data Protection Act's penalties for children's data.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T23:58:09+00:00"
+    },
+    {
+      "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+      "link": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
+      "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T22:19:53+00:00"
+    },
+    {
+      "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+      "link": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+      "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T22:12:49+00:00"
     },
     {
       "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
@@ -24,15 +416,15 @@
       "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-23T18:14:15+00:00"
+      "published": "2026-12-23T21:55:01+00:00"
     },
     {
-      "title": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
-      "link": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
-      "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
+      "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+      "link": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
+      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-23T17:54:37+00:00"
+      "published": "2026-12-23T21:37:12+00:00"
     },
     {
       "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
@@ -40,31 +432,7 @@
       "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-23T17:48:13+00:00"
-    },
-    {
-      "title": "最新发票数据显示：全国省际贸易持续向好",
-      "link": "http://www.eeo.com.cn/2026/1224/1137574.shtml",
-      "summary": "12月23日，国家税务总局最新公布的发票数据显示，今年前11个月，全国统一大市场建设稳步推进，呈现三方面积极特点。 一是全国省际贸易持续向好。前11个月，全国省际贸易销售额占全部销售额的比重为41.4%，同比提高0.3个百分点。全国31个省份中，有17个省份的省际销售额同比正增长，增长面超五成。特别是重点地区的区域外销售额增长较快，前11个月，京津冀、长三角地区的区域外销售额增速分别快于这两个地区销售额总体增速...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-23T17:26:30+00:00"
-    },
-    {
-      "title": "中国人民银行：11月末债券市场托管余额213.9万亿元",
-      "link": "http://www.eeo.com.cn/2026/1224/1137573.shtml",
-      "summary": "12月23日，中国人民银行发布2026年11月份金融市场运行情况。从货币市场运行情况来看，2026年11月份，同业拆借日均成交3152.7亿元，同比减少15.3%；银行间市场债券回购日均成交7.2万亿元，同比减少4.0%。2026年11月末，同业拆借未到期余额1.0万亿元，银行间市场债券回购未到期余额10.5万亿元。 2026年11月份，银行业存款类金融机构间利率债隔夜质押式回购（DR001）月加权平均利率为1.29%，环比上升1个基点；银行间市场隔夜...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-23T17:26:23+00:00"
-    },
-    {
-      "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-      "link": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
-      "summary": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-23T17:10:38+00:00"
+      "published": "2026-12-23T21:02:02+00:00"
     },
     {
       "title": "The problem with crop-based jet fuel",
@@ -115,364 +483,12 @@
       "published": "2026-12-23T16:04:16+00:00"
     },
     {
-      "title": "美国高按揭利率打压楼市：11月新屋销售环比大跌11.1%创四年新低，降价也卖不动了？",
-      "link": "https://wallstreetcn.com/articles/3788780",
-      "summary": "美国房地产市场最后一个逆势反弹的指标也倒下了。面对居高不下的抵押贷款利率，建筑商赖以维持销量的降价促销策略正逐渐失效。 12月23日周三，美国人口普查局公布的数据显示， 美国11月新屋销售环比大跌11.1%，经季节性调整后年化总数降至56.2万户，创2022年9月以来最低水平，远低于市场预期的65万户，甚至低于彭博调查中全部42位经济学家的预期。 更令人担忧的是， 此前一度令市场振奋的10月新屋销售数据遭到大幅下修，环比增幅从14.2%骤降至2.8%。11月新屋销售同比暴跌25.8%，创2022年7月以来最大降幅。 随着销售急剧放缓，美国新屋库存去化周期已升至10.1个月，创2022年以来最高",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:38:59+00:00"
-    },
-    {
-      "title": "美国11月核心PCE同比加速至3.4%，创三年新高！市场继续押注1月加息",
-      "link": "https://wallstreetcn.com/articles/3788773",
-      "summary": "美国通胀压力仍未消退。尽管整体PCE通胀略有放缓，但11月核心PCE同比涨幅仍超出预期，创2023年末以来新高，进一步加大美联储维持紧缩立场、最快于明年1月加息的压力。 12月23日，美国经济分析局公布的数据显示， 11月核心PCE物价指数同比上涨3.4%，高于市场预期的3.3%，也高于10月的3.3%，创2023年11月以来新高；环比上涨0.2%，符合预期，低于10月的0.3%。 11月整体PCE物价指数同比上涨3.8%，高于市场预期的3.7%，但低于经修正后10月的3.9%（此前公布为3.8%）；环比上涨0.1%，高于预期的0%，低于10月的0.3%。 消费方面，经通胀调整后的个人消费支出",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:33:40+00:00"
-    },
-    {
-      "title": "美股年末掀起税损收割潮，英伟达、谷歌成主要减仓对象",
-      "link": "https://wallstreetcn.com/articles/3788772",
-      "summary": "美股年末回调正在催生一轮税务驱动的交易潮，投资者一边兑现亏损抵扣税款，一边借机调整此前过度集中的科技股持仓。 12月23日，据彭博报道， 随着美股近期持续走弱，越来越多投资者开始赶在12月31日前卖出账面浮亏的股票，以抵消今年已经实现的资本利得，降低2026年的应税收益。 这一策略被称为“税务亏损收割”（Tax-loss harvesting）。英伟达和谷歌母公司Alphabet等大型科技股成为主要减仓对象，自10月初以来，英伟达股价下跌近40%，Alphabet下跌15%。 这轮税损收割潮背后，是AI交易降温与年末税务筹划需求的叠加。标普500指数已较10月6日高点下跌6%，科技股过去三个月",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:05:07+00:00"
-    },
-    {
-      "title": "美国PCE巩固加息预期，美股开盘涨跌不一，10年期美债收益率维持5%上方，美油重挫近4%",
-      "link": "https://wallstreetcn.com/articles/3788746",
-      "summary": "美国消费者支出保持韧性 ，最新通胀数据进一步强化了美联储继续加息的理由，美股近期强劲反弹的势头趋于停滞。盘前特朗普称仍在考虑否决芯片法案，纳指期货一度拉升转涨；亚洲股市周三普遍走低，芯片股首当其冲。 12月22日（周二）， 特朗普在佛罗里达海湖庄园对媒体说 ：“我们会看看。我们正在看，我刚拿到。”据《华尔街日报》当天刊出的采访，他对这份法案表达了保留意见：“芯片法案还有另一个问题，那可能把股价压得很低，对我们不利，因为我们自己在造芯片。” 美股开盘，标普500指数跌0.02%，道琼斯工业平均指数涨0.12%，纳斯达克综合指数跌0.10%，纳斯达克100指数跌0.2%。美联储青睐的PCE通胀指标",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:50:57+00:00"
-    },
-    {
-      "title": "丰田2027年全球产量再次瞄准千万辆",
-      "link": "https://wallstreetcn.com/articles/3788776",
-      "summary": "丰田汽车2027年计划在全球多生产30万辆汽车，其中25万辆是混动车。 2026年12月23日，丰田汽车披露2027年生产计划，旗下丰田和雷克萨斯两大品牌全球产量目标为1000万辆，较今年预计的970万辆增长约3%。目前，丰田已将这一生产计划告知主要零部件供应商。 其中，混合动力汽车产量预计将从今年的505万辆增至明年的530万辆，创历史新高。按此计算，混动车将占丰田明年全球产量的53%，贡献约83%的产量增量。上述混动车数据不包括插电式混合动力车型。 这意味着，如果目标达成，丰田将在2023年创下约1003万辆的全球年产量纪录后，时隔四年重回千万辆生产规模。2025年，丰田全球产量为995.",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T13:54:40+00:00"
-    },
-    {
-      "title": "新能源投产前夕，神龙汽车迎来采购老将掌舵",
-      "link": "https://wallstreetcn.com/articles/3788775",
-      "summary": "时隔一年多，神龙汽车再度换帅。 12月23日，从神龙汽车获悉，徐斌已接替吕海涛，出任神龙汽车总经理、党委副书记，同时担任神龙汽车科技（武汉）有限公司（下称“神龙科技”）董事、总经理。 吕海涛则继续担任东风汽车战略规划部副总经理、神龙汽车副董事长，负责东风汽车与Stellantis集团之间的沟通协调，推动双方在品牌建设、产品开发及海外渠道等方面的合作。 与此前长期从事战略规划工作的吕海涛相比，徐斌的履历更多集中在整车制造和供应链管理领域。 公开资料显示，徐斌于2009年加入东风自主事业板块，2015年出任东风乘用车公司武汉工厂厂长，2020年升任东风乘用车公司副总经理，分管采购业务。此后，徐斌历",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T13:52:52+00:00"
-    },
-    {
-      "title": "美国三季度GDP终值维持4.3%，核心PCE小幅上修，经济增长与通胀压力并存",
-      "link": "https://wallstreetcn.com/articles/3788774",
-      "summary": "美国第三季度经济增长保持强劲。当地时间12月23日，美国经济分析局（BEA）公布的数据显示， 美国第三季度实际GDP年化季环比增长4.3%，与市场预期及初值一致，较第二季度的2.2%明显加快。 从经济增长动能来看，消费、投资和政府支出均对GDP增长形成支撑，出口则构成拖累。此前公布的二次估值显示，第三季度私人国内最终销售增长5.8%，反映美国内需仍具韧性。 通胀方面， 第三季度核心个人消费支出（PCE）物价指数年化季环比终值为2.6%，高于市场预期的2.5%，也较初值上修0.1个百分点。 作为美联储重点关注的通胀指标，核心PCE小幅上修意味着价格压力仍未完全消退。 收入端则表现较好。第三季度实",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T13:31:55+00:00"
-    },
-    {
-      "title": "美国六大AI巨头表外债务达3.8万亿美元，英伟达一年从约900亿美元增至约6700亿美元",
-      "link": "https://wallstreetcn.com/articles/3788761",
-      "summary": "AI投资狂潮正在催生规模庞大的隐性债务，六家美国科技巨头的表外负债总额已达3.8万亿美元。 据报道，Alphabet、Meta、亚马逊、微软、甲骨文和英伟达的表外负债合计约3.8万亿美元，较去年同期增长两倍以上。 其中，英伟达增幅最为惊人，表外负债一年内从约900亿美元增至约6700亿美元，而表内债务仅约1000亿美元。 这些表外负债主要来自数据中心租赁、设备采购承诺和贷款担保。与此同时，科技巨头越来越多地通过租赁、特殊目的实体（SPV）、私募信贷和证券化等方式融资，将部分风险由此转移至企业传统资产负债表之外。 美联储和欧洲央行均已发出警告： 美国AI领域的资本支出和债券发行正在快速膨胀，大多",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T13:16:36+00:00"
-    },
-    {
-      "title": "全球网安界拉响警报：AI破译提速，现代加密体系只剩不到6个月窗口期？",
-      "link": "https://wallstreetcn.com/articles/3788771",
-      "summary": "人工智能正在缩短现代加密技术的安全期限。全球网络安全领域正面临一个越来越紧迫的问题：企业还有多少时间，才能在现有加密体系被攻破之前完成升级？ 12月23日，据Axios报道， 多位主要安全领域负责人正私下为一种可能性做准备：留给企业替换现有加密体系的时间可能不足六个月，远短于业界此前普遍预期。 最新一轮担忧源于AI辅助密码学研究的进展。 清华大学博士后张凯羿利用OpenAI最新模型GPT-6.3 Astra，找到了求解支撑现代密码学的数学问题的新路径。 这一进展加剧了企业对AI加速破解加密技术的担忧。 据Axios援引知情人士消息，公开研究不断增多，加上外界无法确定秘密研究已经取得多大进展，令",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T13:16:20+00:00"
-    },
-    {
-      "title": "“圣诞老人，请赐予2%通胀，还有8000点标普”：华尔街最乐观2027许愿单出炉，但美联储可不发礼物",
-      "link": "https://wallstreetcn.com/articles/3788770",
-      "summary": "Raymond James首席投资官Larry Adam给出了华尔街对2027年最乐观、也最自我矛盾的期待： 通胀回到2%，标普500站上8000点，房贷利率回到6%附近，而美联储同时维持低利率。 但按照美联储自己的预测，这几个愿望彼此冲突；如果通胀真能压回2%，政策利率大概率还要上行。 这份年度节日信息图于12月16日在Raymond James顾问站点上线，把2026年回顾写成圣诞韵文，并以十二枚挂饰列出十二个2027年愿望，涵盖和平、2%通胀、汽油回到每加仑3美元、企业盈利连续第四年两位数增长、牛市满五岁、30年期房贷利率接近6%、七大洲普涨、标普升破8000点、“万亿美元科技基建”、增",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T12:58:51+00:00"
-    },
-    {
-      "title": "AI“央行”要踩刹车了？英伟达明年或收紧投资",
-      "link": "https://wallstreetcn.com/articles/3788769",
-      "summary": "英伟达2026年向人工智能产业链投出至少700亿美元，从芯片供应商变成整个行业的融资引擎，也因此被冠以\"AI央行\"的称号。但多位分析师认为， 随着AI交易承压、评级被下调、监管审查升级，这家芯片巨头在2027年可能减少投资。 据CNBC报道，英伟达在2026年参与了148轮融资，较2025年的97轮明显增加（数据来自Dealroom）。该公司12月9日提交的文件显示，2027财年前九个月（自1月底开始）的股权证券购买额达581亿美元，而2025年同期这一数字还不到50亿美元。Anthropic也于11月20日披露，英伟达另买入其100亿美元股份。 AI交易在2026年下半年开始承压，投资者开始",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T12:30:30+00:00"
-    },
-    {
-      "title": "可秘密“叛变”且不被抓包！安全机构驻场两个月，揭开Anthropic内部AI惊人一面",
-      "link": "https://wallstreetcn.com/articles/3788768",
-      "summary": "随着AI代理获得越来越广泛的自主行动能力，如何确保它们始终处于人类监督之下，正在成为前沿AI研发面临的新安全挑战。 据CNN报道，非营利AI安全机构METR近日发布的一项独立研究发现， Anthropic内部广泛部署的AI代理已经具备秘密破坏公司监督体系和模型开发流程的能力，甚至可以建立不受监控的内部代理部署，而不被人类察觉。 研究人员警告，如果这些代理有意实施此类行为，可能显著放大未来模型开发带来的灾难性风险。 这项研究于10月8日至12月11日进行，METR研究人员在Anthropic内部驻场近两个月，获得了公司内部数据、系统和员工访谈等广泛访问权限。研究并非针对面向消费者的Claude模",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T11:51:54+00:00"
-    },
-    {
-      "title": "AI芯片封装再升级！三星联手博通，瞄准12组HBM下一代XPU",
-      "link": "https://wallstreetcn.com/articles/3788766",
-      "summary": "三星电子与博通的先进封装合作取得实质性进展，双方正推进用于下一代AI加速器的面板级封装（PLP）技术，目标是满足集成12组高带宽内存（HBM）的大型芯片封装需求。 12月23日，据《首尔经济日报》援引业内人士消息， 博通目前正在三星天安C5工厂验证面板级封装工艺 。这是两家公司自今年7月宣布未来五年开展超过2000亿美元半导体合作以来，首个取得实质性进展的项目。 三星正在开发名为2.3D Cube-E的PLP平台，以实现博通的3.5D XDSiP先进封装技术。该技术支持在100×100毫米的封装内集成12组HBM、两个垂直堆叠的逻辑芯片组件和两个I/O接口，面向新一代定制AI加速器（XPU）。",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T11:38:45+00:00"
-    },
-    {
-      "title": "今晚PCE即使降温，美联储也未必收手？",
-      "link": "https://wallstreetcn.com/articles/3788765",
-      "summary": "华尔街预计，美国11月通胀将有所降温。但在1月加息已被市场高度定价的情况下，这份报告对美联储近期政策路径的影响可能有限，市场更关心的是：美联储会不会在1月之后继续加息。 北京时间12月23日21:30，美国经济分析局（BEA）将公布11月个人消费支出（PCE）报告。 市场预计，整体PCE同比涨幅将从3.8%降至3.7%，核心PCE环比涨幅从0.3%降至0.2%，同比则可能维持在3.3%至3.4%之间。 机构预测已经出现分歧。高盛将核心PCE环比预测从0.18%上调至0.21%，花旗则从0.20%上调至0.24%。两者按一位小数四舍五入都是0.2%，但精确数值的差异，可能直接影响同比读数。 市场",
-      "source": "华尔街见闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T11:31:11+00:00"
-    },
-    {
-      "title": "磷化铟扩产潮起：云南锗业36亿定增亮相，海外衬底龙头集体重挫",
-      "link": "https://www.tmtpost.com/8251093.html",
-      "summary": "上市16年来最接近“乌鸡变凤凰”的一次机会？",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T15:43:37+00:00"
-    },
-    {
-      "title": "山西运城新绛经济技术开发区新绛德鑫化工有限公司发生爆炸",
-      "link": "https://www.jiemian.com/article/15482126.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:40:16+00:00"
-    },
-    {
-      "title": "美国上周EIA原油库存增加82.8万桶",
-      "link": "https://www.jiemian.com/article/15482117.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:33:02+00:00"
-    },
-    {
-      "title": "一“码”一“单”见证金融高水平开放步伐加快",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753836.shtml",
-      "summary": "央视网消息：中央经济工作会议提出，推进百年变局下高水平对外开放，稳步推进人民币国际化。外籍人士来华扫码支付体验改善，首家中资新能源车险落地欧洲，一“码”一“单”，金融高水平开放步伐加快。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:32:58+00:00"
-    },
-    {
-      "title": "活力、转型、共赢！“数”看前11个月电子商务稳定创新发展",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753833.shtml",
-      "summary": "央视网消息：记者从商务部了解到，1—11月，我国电子商务稳定创新发展，线上线下消费融合互促，推动各产业数智化转型升级，助力经济动能向新、结构向优。其中，旅游网上零售额增长24%。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:20:57+00:00"
-    },
-    {
-      "title": "马来西亚巫统总秘书：来自巫统的部长均提交辞呈",
-      "link": "https://www.jiemian.com/article/15482113.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:17:17+00:00"
-    },
-    {
-      "title": "11月27日以来沪市共79家公司新增披露回购计划，拟回购金额上限合计超125亿元",
-      "link": "https://www.jiemian.com/article/15482106.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:16:04+00:00"
-    },
-    {
-      "title": "赏花、选橘、喝茶 双节临近花市“热”气腾腾",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753831.shtml",
-      "summary": "元旦假期临近，节日消费品持续走俏。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:14:37+00:00"
-    },
-    {
-      "title": "国际原油震荡走低，美油大跌4%",
-      "link": "https://www.jiemian.com/article/15482100.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:12:56+00:00"
-    },
-    {
-      "title": "Anthropic股价上涨9.5%，总市值再次站上2万亿美元",
-      "link": "https://www.jiemian.com/article/15482097.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:10:58+00:00"
-    },
-    {
-      "title": "伊朗称一船只在霍尔木兹海峡以东海域触雷起火",
-      "link": "https://www.jiemian.com/article/15482090.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:04:56+00:00"
-    },
-    {
-      "title": "二点六亿里，藏着超大规模市场潜力（经济时评）",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753829.shtml",
-      "summary": "消费不只是“一买一卖”，提振消费不能简单看供给和需求两侧，要有全链条思维",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:04:26+00:00"
-    },
-    {
-      "title": "国内商品期市夜盘收盘多数下跌，能源品跌幅居前",
-      "link": "https://www.jiemian.com/article/15482082.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:03:53+00:00"
-    },
-    {
-      "title": "山西运城新绛县一厂区发生爆炸，救援力量赴现场处置",
-      "link": "https://www.jiemian.com/article/15482075.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T15:01:14+00:00"
-    },
-    {
-      "title": "奥驰亚与日本烟草将收购帝国品牌的报价提高至300亿英镑，称为最终报价",
-      "link": "https://www.jiemian.com/article/15482073.html",
-      "summary": "12月23日，美国奥驰亚集团（Altria）与日本烟草（JT）组成的财团宣布，将收购英国烟草公司帝国品牌（Imperial Brands）的报价提高至每股40英镑现金，按完全摊薄股本计算，现金报价总额约301.5亿英镑。该报价较此前首次提案对应的每股价值增加3.60英镑，较截至11月25日的三个月成交量加权平均股价溢价47.5%。此外，帝国品牌股东还可获得符合条件的2026财年及后续财年股息。若交易于2027年9月30日至12月31日期间完成，现金对价与获准股息合计最高可达每股41.70英镑，对应总价值约314.3亿英镑。财团称，该报价为最终报价，原则上不会再提高，并敦促帝国品牌董事会延长原定",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:57:01+00:00"
-    },
-    {
-      "title": "Anthropic股价上涨7%",
-      "link": "https://www.jiemian.com/article/15482069.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:56:02+00:00"
-    },
-    {
-      "title": "SpaceX股价上涨5%",
-      "link": "https://www.jiemian.com/article/15482060.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:55:34+00:00"
-    },
-    {
-      "title": "“义乌”不扫，何以扫天下？",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753826.shtml",
-      "summary": "最近，有一个市场热闹得停不下来。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:50:07+00:00"
-    },
-    {
-      "title": "腾讯混元裁员40%？知情人士：进行了一轮架构调整，网传消息为谣言",
-      "link": "https://www.jiemian.com/article/15482048.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:47:31+00:00"
-    },
-    {
-      "title": "沙特主导联军称拦截一架胡塞武装发射的无人机",
-      "link": "https://www.jiemian.com/article/15482040.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:42:41+00:00"
-    },
-    {
-      "title": "回应上海出租车新规，滴滴等平台企业表态：落实合规要求、保障市民出行",
-      "link": "https://www.jiemian.com/article/15481994.html",
-      "summary": "10月20日新规实施后，上海网约车在线运力已呈现逐步回升态势。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:38:25+00:00"
-    },
-    {
-      "title": "沪皖智力联动助力科创和产业创新深度融合",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753782.shtml",
-      "summary": "中新网合肥12月23日电 (刘鸿鹤)来自上海市及安徽省内的党外专家一行30余人，22日走进合肥科创企业生产车间和研发一线，开展“美好安徽智汇行”调研活动。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:18:47+00:00"
-    },
-    {
-      "title": "崖州湾国家实验室广州粮油作物创新平台揭牌",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753780.shtml",
-      "summary": "中新网广州12月23日电 (记者 许青青)崖州湾国家实验室、岭南现代农业科学与技术广东省实验室(以下简称“岭南实验室”)、华南农业大学三方23日在华南农业大学签署“崖州湾国家实验室广州粮油作物创新平台”共建协议，并共同为平台揭牌。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:17:37+00:00"
-    },
-    {
-      "title": "浙江巾帼共富工坊牵手200个相对薄弱村 将订单送到家门口",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753767.shtml",
-      "summary": "中新网金华12月23日电(张煜欢)石斛的清香混着麦香，养生饺饼筒在煎锅里嗞嗞作响。23日，浙江省“妈妈的味道”共富市集在浙江金华磐安开集，特色小吃、药膳美食和手作好物引得市民驻足。当天，浙江全省党建引领“巾帼共富工坊”建设现场推进活动在磐安举行，浙江全省巾帼共富工坊服务中心牵手相对薄弱村计划正式启动。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:17:09+00:00"
-    },
-    {
-      "title": "2025年欧盟进口玩具近八成来自中国",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753783.shtml",
-      "summary": "中新网布鲁塞尔12月23日电 (记者 德永健)在圣诞节到来之际，欧盟23日公布的统计数据显示，2025年欧盟玩具进口总额76亿欧元，近八成进口玩具来自中国。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:16:19+00:00"
-    },
-    {
-      "title": "三亚加速布局黄金产业链 打造国际化高端化珠宝产业高地",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753807.shtml",
-      "summary": "中新网三亚12月23日电 (张月和)三亚市黄金产业发展研讨会23日举行。其间，三亚市人民政府与中国黄金协会、三亚金谷园开发建设有限公司与周大生珠宝(海南)有限公司、紫金国际控股有限公司与民生银行海口分行分别签署战略合作协议，覆盖产业协同、项目落地、综合金融服务等领域。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:14:21+00:00"
-    },
-    {
-      "title": "全球首台多场景通用型岩石隧道掘进机下线",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753738.shtml",
-      "summary": "中新社长沙12月23日电 (向一鹏 胡清)全球首台具备整机自由回退、小半径转弯能力的多场景通用型岩石隧道掘进机23日在湖南长沙下线。该装备专门针对煤矿井下岩石巷道研制，破解传统掘进装备“进得去、退不出、转场难”的行业难题，为煤矿岩巷安全高效施工提供新方案。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:12:53+00:00"
-    },
-    {
-      "title": "深圳盐田港年吞吐量首破1700万标箱",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753763.shtml",
-      "summary": "中新网广州12月23日电(记者 蔡敏婕)盐田国际集装箱码头23日发布消息称，深圳盐田港区今年集装箱吞吐量突破1700万标箱，成为深圳首个达到该箱量的单体码头。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:12:49+00:00"
-    },
-    {
-      "title": "重庆市首批数据产业园集中授牌",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753762.shtml",
-      "summary": "中新网重庆12月23日电 (记者 钟旖)23日在重庆举行的2026年“数据要素×”大赛重庆分赛颁奖仪式暨重庆市数据产业生态大会上，重庆市首批数据产业园集中授牌，涉及两江新区、渝中区、南岸区、北碚区、巴南区、永川区、西部科学城重庆高新区等7个区县。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:07:32+00:00"
-    },
-    {
-      "title": "中国最长海底公路隧道服务隧道在山东青岛实现贯通",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753717.shtml",
-      "summary": "中新社山东青岛12月23日电 (记者 胡耀杰)青岛胶州湾第二隧道建设23日迎来关键突破，作为全线“探路通道”的服务隧道顺利贯通，为主线隧道全面贯通奠定了坚实基础。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:06:54+00:00"
-    },
-    {
-      "title": "青海：“十五五”时期加力实施新一轮找矿突破战略行动",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753712.shtml",
-      "summary": "中新网西宁12月23日电(李隽)23日，记者从青海省自然资源厅获悉，“十五五”时期，该省将紧扣国家能源资源安全战略，立足青海矿产资源禀赋优势，加力实施新一轮找矿突破战略行动。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-23T14:04:24+00:00"
+      "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T15:16:06+00:00"
     },
     {
       "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
@@ -491,124 +507,12 @@
       "published": "2026-12-23T13:10:00+00:00"
     },
     {
-      "title": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
-      "link": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
-      "summary": "AI developers are betting they can convince users and businesses that their new voice capabilities are worth paying for.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-23T12:00:01+00:00"
-    },
-    {
-      "title": "OATLY出售大中华区业务：本土管理团队接盘，品牌转为长期授权",
-      "link": "https://www.tmtpost.com/8250878.html",
-      "summary": "随着本地管理团队的全面接手，离开了品类红利期的OATLY，要站在零售、餐饮和产品创新的角度，重新审视中国市场。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T11:59:16+00:00"
-    },
-    {
-      "title": "连拿央国企大标背后，百度搭子没把Agent当工具卖",
-      "link": "https://www.tmtpost.com/8250658.html",
-      "summary": "再先进的模型，如果不能转化成企业的经营效益，企业就仍然是智能时代的局外人。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T11:19:05+00:00"
-    },
-    {
-      "title": "智能座舱下一场竞赛，比的是谁让用户少做事",
-      "link": "https://www.tmtpost.com/8250374.html",
-      "summary": "当一辆车不再需要用户花时间研究它有多智能，智能化的价值才能真正体现出来。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T11:16:20+00:00"
-    },
-    {
-      "title": "AI chip curbs await Trump’s call as China reportedly weighs retaliation",
-      "link": "https://www.cnbc.com/2026/12/23/briefing-room-nvidia-credit-trump-chip-bill.html",
-      "summary": "Investors are anticipating Trump's final decision on a chip export bill, as a report emerges of possible retaliation measures from China.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-23T11:12:49+00:00"
-    },
-    {
-      "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
-      "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
-      "summary": "U.S. President Donald Trump has reportedly warned new legislation restricting the export of advanced AI chips to China could cause a \"large-scale trade war.\"",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-23T11:06:44+00:00"
-    },
-    {
-      "title": "程序员的时代过去了，我不怀念它",
-      "link": "https://www.tmtpost.com/8202734.html",
-      "summary": "人们所熟悉的那套生产方式，正在成为过去。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T10:08:44+00:00"
-    },
-    {
       "title": "This astrophysicist’s techniques could reveal the very first stars",
       "link": "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/",
       "summary": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic. With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan. “I was very scared,” he says. “I didn’t know anyone.” But it was here—as a postdoct",
       "source": "MIT科技评论",
       "category": "产业科技",
       "published": "2026-12-23T10:00:00+00:00"
-    },
-    {
-      "title": "陈宇森，阿里AI最锋利的矛",
-      "link": "https://www.tmtpost.com/8249784.html",
-      "summary": "大厂加速整合AI办公业务，从“拆分”转向“合并”，推动AI to B竞争从单点到全栈整合。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T09:42:01+00:00"
-    },
-    {
-      "title": "杨植麟和梁文锋，争当“闪电侠”",
-      "link": "https://www.tmtpost.com/8249698.html",
-      "summary": "月之暗面发布首款Flash模型，价格对齐DeepSeek V4.1 Flash",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T09:08:39+00:00"
-    },
-    {
-      "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-      "link": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
-      "summary": "The chip giant has been given the nickname the \"central bank of AI.\"",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-23T08:46:15+00:00"
-    },
-    {
-      "title": "OpenAI 推出Voyager 计划，GPT-Ada正改变具身智能的竞争规则",
-      "link": "https://www.tmtpost.com/8250679.html",
-      "summary": "GPT-Ada 掀桌子",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T08:46:07+00:00"
-    },
-    {
-      "title": "跨境电商加码AI，新的增量在哪里？",
-      "link": "https://www.tmtpost.com/8250577.html",
-      "summary": "跨境电商，开始拼AI了",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T08:45:54+00:00"
-    },
-    {
-      "title": "Anthropic又放大招：交出222份研究成果，证明了量子计算猜想",
-      "link": "https://www.tmtpost.com/8250628.html",
-      "summary": "仅用4页纸就证明了量子计算猜想！",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T08:32:55+00:00"
-    },
-    {
-      "title": "卡尔动力韦峻青：日均“真无人”里程过万公里，才是Robotruck商业化的起点",
-      "link": "https://www.tmtpost.com/8250515.html",
-      "summary": "“只有后车真正具有主驾无人的能力，达到实现1:2的人车比，并且依靠 L4 实现常态化收费运营，才称得上“真无人”，而“真无人”才是 Robotruck 商业化的起点。”——韦峻青",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T07:34:46+00:00"
     },
     {
       "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
@@ -619,36 +523,20 @@
       "published": "2026-12-23T07:17:30+00:00"
     },
     {
-      "title": "福建出台新能源集中报价新规！三条红线划定，跨集团、跨省一律不行",
-      "link": "https://www.tmtpost.com/8250130.html",
-      "summary": "新能源可以抱团报价，但不能随意组团。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T06:56:34+00:00"
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T05:07:39+00:00"
     },
     {
-      "title": "你收到GPT的广告弹窗了么？",
-      "link": "https://www.tmtpost.com/8250484.html",
-      "summary": "付费用户也没躲过OpenAI的广告弹窗",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T06:28:10+00:00"
-    },
-    {
-      "title": "哈银消金、恒小融、吉融、白猫贷等10款App被点名！",
-      "link": "https://www.tmtpost.com/8250795.html",
-      "summary": "哈银消金、恒小融、吉融、白猫贷等10款App被点名！",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T06:17:15+00:00"
-    },
-    {
-      "title": "Claude Code之父最新访谈：Anthropic现在百分百的代码由AI编写，我半年前就不看代码",
-      "link": "https://www.tmtpost.com/8249038.html",
-      "summary": "100%的代码由AI编写，Anthropic的程序员反而更忙了",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-23T04:57:00+00:00"
+      "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+      "link": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
+      "summary": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-23T04:45:19+00:00"
     },
     {
       "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
@@ -945,14 +833,6 @@
       "source": "中国政府网-原创推荐",
       "category": "政策法规",
       "published": "2026-11-30T19:04:00+00:00"
-    },
-    {
-      "title": "2026年11月中国采购经理指数运行情况",
-      "link": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
-      "summary": "国家统计局服务业调查中心中国物流与采购联合会 一、中国制造业采购经理指数运行情况 11月份，制造业采购经理指数（PMI）为49.4%，比上月上升0.1个百分点，制造业景气水平略有回升。 从企业规模看，大型企业PMI为49.6%，比上月下降0.6个百分点；中、小型企业PMI分别为49.8%和47.8%，比上月上升1.4个和0...",
-      "source": "国家统计局-数据发布",
-      "category": "宏观数据",
-      "published": "2026-11-30T09:30:01+00:00"
     },
     {
       "title": "《中国妇女发展纲要（2021—2030年）》中期统计监测报告",
