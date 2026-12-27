@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 22:51",
+  "updated": "2026-12-28 02:17",
   "session": "closed",
   "periods": {
     "20d": {
@@ -322,7 +322,7 @@
     }
   },
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "session": "closed",
     "up": null,
     "down": null,
