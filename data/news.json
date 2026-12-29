@@ -1,286 +1,430 @@
 {
-  "updated": "2026-12-29T07:15:14.361067+00:00",
-  "count": 116,
+  "updated": "2026-12-29T15:58:41.137957+00:00",
+  "count": 134,
   "items": [
     {
-      "title": "价格卷到底之后，中国外贸商不再只做“老实人”",
-      "link": "https://www.jiemian.com/article/15496062.html",
-      "summary": "价格一路下探，2026年这批外贸人究竟怎么逼自己换一种活法？",
-      "source": "界面新闻",
+      "title": "美国楼市降温：10月FHFA房价意外下跌0.6%，实际房价连续17个月下跌",
+      "link": "https://wallstreetcn.com/articles/3789157",
+      "summary": "美国房地产市场正在经历一场不易察觉的调整。尽管名义房价仍在缓慢上涨，但通胀正在持续侵蚀房产的实际价值，而高企的抵押贷款利率则令住房交易陷入冰冻。 美东时间12月29日周二，美国联邦住房金融局（FHFA）公布的数据显示， 10月美国房价指数环比意外下跌0.6%，远逊于市场预期的上涨0.1%，9月数据由持平上修至上涨0.1%。同比来看，10月房价仅上涨1.5%。 与此同时，美国10月S&P Cotality Case-Shiller 20座大城市房价指数同比上涨2.45%，略高于预期的2.4%，但较前值2.56%有所放缓。季调后环比上涨0.17%，高于预期的0.03%和前值的0.13%。 据Tra",
+      "source": "华尔街见闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:56:47+00:00"
+      "published": "2026-12-29T15:29:32+00:00"
     },
     {
-      "title": "马斯克否认SpaceX获得英伟达特殊价格优惠，称公司与其他客户支付相同价格",
-      "link": "https://www.jiemian.com/article/15500437.html",
-      "summary": "",
-      "source": "界面新闻",
+      "title": "美国餐饮业陷入破产潮！申请破产保护数量超过疫情时期，大批品牌濒临破产",
+      "link": "https://wallstreetcn.com/articles/3789158",
+      "summary": "美国餐饮业正面临需求走弱、成本高企和融资昂贵的多重挤压，破产压力已超过疫情时期，高负债连锁企业的经营困境仍在加深。 据彭博报道， 截至今年年底，美国餐饮运营商的Chapter 11破产保护申请数量已超过疫情时期水平，数百家餐厅门店被卷入破产程序，涉及主要连锁品牌和区域特许经营商。 餐饮行业顾问Aaron Allen警告称，“有很多品牌正处于破产边缘”。他预计，2027年的Chapter 11申请量将跻身过去30年最高的五个年份之列。 对投资者而言，餐饮企业的经营缓冲空间正在持续收窄。多年涨价后，消费者的价格承受能力接近极限，企业难以继续通过提价转嫁成本，高负债连锁品牌面临的压力尤为突出。 客流",
+      "source": "华尔街见闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:53:15+00:00"
+      "published": "2026-12-29T15:28:02+00:00"
     },
     {
-      "title": "哈电国际沙特纳瑞亚2项目和鲁玛2项目2号燃机完成吊装",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756558.shtml",
-      "summary": "中新网哈尔滨12月29日电 (杜兆辰 东继鑫)近日，由哈尔滨电气国际工程有限责任公司(简称“哈电国际”)承建的沙特纳瑞亚2项目和鲁玛2项目2号燃机相继完成吊装就位，标志着两大海外重点项目设备安装取得关键阶段性成果，为后续机组安装、调试工作稳步推进筑牢根基。",
+      "title": "古巴局势扰动，美股半导体指数跌1%，量子计算股上涨，金油齐涨，美债下挫",
+      "link": "https://wallstreetcn.com/articles/3789121",
+      "summary": "市场风险偏好一度回升，科技股领涨，投资者暂时淡化美国芯片出口限制和古巴空袭带来的冲击，但地缘风险仍是市场不可忽视的变量。随着美股股指期货转跌、美债承压、油价走高，市场对通胀与地缘局势的担忧仍未消退。 周二美股开盘，标普500指数跌0.16%，道琼斯工业平均指数跌0.05%，纳斯达克综合指数跌0.14%，纳斯达克100指数跌0.2%，半导体指数跌1%。 个股方面，英伟达跌0.1%，闪迪、美光、阿斯麦ADR、谷歌A至多跌1.3%，Anthropic涨0.5%，CoreWeave涨2.8%。量子计算概念股Ionq涨12.2%，Quantum Computing涨4%，Arqit Quantum涨7.",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:42:53+00:00"
+    },
+    {
+      "title": "揭秘谷歌AI“爆款工厂”：小团队、快速试错，用几十次小赌注换下一个大赢家",
+      "link": "https://wallstreetcn.com/articles/3789155",
+      "summary": "谷歌正试图通过小团队、高频率的产品实验，从密集的AI创新中寻找下一个消费级爆款。面对OpenAI、Anthropic和Meta等竞争对手，谷歌希望将Gemini的模型能力转化为真正吸引大众用户的产品。 12月29日，据彭博报道， 谷歌实验室（Google Labs）正承担这一任务。该部门专门负责测试实验性AI产品，在员工超过20万人的谷歌内部，以团队精简、快速试错和灵活调整为特点。 谷歌实验室负责人兼Gemini应用负责人Josh Woodward表示，团队正在“追逐未来”，先判断世界将走向何方，再倒推回来，在今天开发相应产品。他同时承认，谷歌不可能在所有领域都领先，智能体技术仍处于早期阶段。",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:22:31+00:00"
+    },
+    {
+      "title": "AI写法案太快，律师改不过来了！美国国会拟大幅扩招法律顾问",
+      "link": "https://wallstreetcn.com/articles/3789153",
+      "summary": "生成式AI正在加速进入专业工作流程，但效率提升也带来了新的审核压力。在美国国会，AI生成法案的速度越来越快，人工核查和修改却耗时更多，负责起草法律文本的立法顾问办公室已面临工作量激增的压力。 据Axios报道，即将出任众议院行政委员会主席的民主党众议员Joe Morelle表示， 该办公室“根本跟不上创意的爆发式增长”，计划大幅扩充人员。 资金已经到位：特朗普12月12日签署的拨款法律，将该办公室2027年经费提高至2370万美元，同比增长26.5%，较此前申请金额还多450万美元。 AI降低了法案起草门槛，却没有同步降低法律审核成本。 AI生成的草案可能遗漏法律条款引用、写错法规编号，甚至出",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:35:21+00:00"
+    },
+    {
+      "title": "4万亿存储巨头诞生、宇树上市、AI请客喝奶茶、脑机接口走进现实……2026中国十大商业事件全盘点",
+      "link": "https://wallstreetcn.com/articles/3789145",
+      "summary": "2026年，中国商业世界诞生了一个又一个打破纪录的时刻。 一家成立不到十年的存储芯片企业，上市首日便超越工商银行登顶A股，随后市值突破4万亿元；一家凭借春晚表演走红的人形机器人公司，在登陆科创板当天获得超过4400亿元的市场定价；中国汽车出口历史性突破1000万辆，创新药海外授权潜在交易规模则突破1800亿美元。 这一年，曾经出现在科幻电影里的场景，也在加速成为现实。国产火箭在40天内先后完成海上和陆地回收，全球首张植入式脑机接口手部运动功能代偿系统的临床处方在上海开出，AI助手开始替数以亿计的消费者点奶茶、买年货。 如果说2025年，DeepSeek的横空出世让全球重新审视中国科技的创新能力",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:06:54+00:00"
+    },
+    {
+      "title": "干掉“AI总控”！微软等发布自管理智能体SMAT：每个AI都能自己招人、退休，3小时写完12.5万行代码横扫全球冠军",
+      "link": "https://wallstreetcn.com/articles/3789152",
+      "summary": "微软亚洲研究院联合华中科技大学、复旦大学发布自管理智能体团队（SMAT）框架，取消中央调度者，让每个AI成员都拥有同等的组织权限，可自主招募、暂停、唤醒和退休队友，并共同维护共享知识库。 论文称，这一设计在多项基准测试中以更低成本超越独立并行运行和固定规模团队，并在3小时内从零构建出一个SMT求解器，在本地评测中于全部五个赛道击败SMT-COMP 2026的冠军方案。 论文显示，在ProgramBench的五项最难任务上，SMAT在预算内平均通过率较16次独立运行的并集（Union@16）高出8.36个百分点，总成本低35.1%；在SWE-sweep上修复率11.60%，高于最强基线Mini-",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T12:59:17+00:00"
+    },
+    {
+      "title": "AI资本开支要放缓？大摩拆解台积电2027年前景：EUV订单明年翻倍，先进制程将再涨价5%-10%",
+      "link": "https://wallstreetcn.com/articles/3789150",
+      "summary": "摩根士丹利最新发布的台积电业绩前瞻报告给出明确判断：AI半导体需求依然强劲，台积电的议价能力正在增强。 据追风交易台，大摩预计， 台积电2026年营收将达5.61万亿新台币，同比增长47.2%；2027年进一步升至7.54万亿新台币，同比增长34.4% 。报告指出，台积电正通过向大客户收取更高价格，以将长期毛利率维持在56%以上，先进制程有望再涨价5%-10%。 在盈利端，大摩预计台积电2026年每股收益为112.10新台币，2027年升至148.64新台币，2028年达189.81新台币。报告认为，台积电当前股价仅对应2027年每股收益的14倍市盈率，低于2018年以来16.5倍的平均前瞻市",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T12:37:59+00:00"
+    },
+    {
+      "title": "跌破2%！高盛下调美国Q4 GDP增速预期：AI硬件进口潮超预期推升逆差",
+      "link": "https://wallstreetcn.com/articles/3789148",
+      "summary": "高盛将美国第四季度GDP增速追踪预期下调0.3个百分点至1.9%，跌破2%关口，AI硬件进口潮导致11月商品贸易逆差远超预期。 据追风交易台消息，高盛12月28日发布的报告，美国11月商品贸易逆差环比扩大130亿美元至1627亿美元（经季节调整），而市场预期为小幅收窄。高盛此前预测为1455亿美元，市场预测中值为1466亿美元，前值为1497亿美元。 逆差扩大的核心推手是进口端。11月商品进口增加65亿美元至3736亿美元，其中资本品进口激增90亿美元，包含与AI建设相关的电子产品。出口端则同步走弱，商品出口减少66亿美元至2109亿美元，主要受工业用品出口下滑拖累。 高盛指出，今年资本品进口",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T12:14:08+00:00"
+    },
+    {
+      "title": "腾讯再战Personal Agent， 小元能借到鹅厂生态的力吗？",
+      "link": "https://wallstreetcn.com/articles/3789147",
+      "summary": "在元宝未能取得预期中的成功后，腾讯元宝团队又推出了一款独立的AI应用。 12月29日，腾讯旗下个人AI助手“小元”已上架苹果App Store及腾讯应用宝，目前仍采取邀请制开放体验。 这是腾讯在Personal Agent（个人智能体）市场投下的一枚新筹码。 过去一个多月，随着Meta旗下Muse、字节跳动旗下小豆等产品相继受到市场关注，能够长期记住用户偏好、主动跟进个人事务并跨应用执行任务的Personal Agent，成为互联网大厂争夺的新市场。 尽管腾讯早已在微信内部孵化了AI助手小微，但在独立应用市场，此前腾讯尚缺少一款能够与Muse、小豆直接对标的Personal Agent产品。 ",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T12:13:30+00:00"
+    },
+    {
+      "title": "美国空袭古巴后，美债为何没能避险？10年期收益率升至5.10%",
+      "link": "https://wallstreetcn.com/articles/3789143",
+      "summary": "美国空袭古巴后，美债未能延续避险买盘。 周二美债全曲线下跌，10年期收益率盘中一度升至5.10%，较前一日上行8个基点，势将创11月中旬以来最高收盘。两年期与10年期收益率同步上行。 债市走弱波及全球：日本10年期国债收益率上行7个基点至2.80%，英国和德国同期收益率分别上行9个基点和6个基点，至5.12%和3.32%。 三井住友信托银行驻东京高级市场策略师Ayako Sera表示， 当前紧张局势出现在伊朗和古巴两条战线，地缘紧张向多个地区扩散，在一定程度上构成通胀压力，也加剧了财政担忧。 亚洲股市三天来首次上涨，削弱了避险需求。这一市场解释与已发生的价格变化应分开看待：美债收益率上行是实际",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T11:36:59+00:00"
+    },
+    {
+      "title": "NAND价格或已见顶！三星、SK海力士据传双双收紧扩产计划",
+      "link": "https://wallstreetcn.com/articles/3789140",
+      "summary": "NAND闪存价格上涨势头可能正在减弱，全球两大存储芯片巨头也开始调整投资策略。随着供需瓶颈逐步缓解、价格见顶风险上升，三星电子和SK海力士正收紧扩产步伐，避免新增供应过快增长。 12月29日，据报道援引消息人士称， 三星电子和SK海力士均计划于2027年改造韩国国内的NAND生产线，但投资重点并非大规模增加晶圆产能，而是通过升级现有产线提升先进制程占比。 三星拟推进平泽工厂第九代（V9）NAND改造，SK海力士则计划升级清州M15工厂，引入第十代（V10）NAND。 这意味着，两大厂商正将NAND投资重心从产能扩张转向技术升级。市场预计，NAND合约价可能于2026年第四季度见顶，并在2027",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T11:32:32+00:00"
+    },
+    {
+      "title": "AI攻击威胁银行支付系统，多国政府呼吁民众备好现金",
+      "link": "https://wallstreetcn.com/articles/3789141",
+      "summary": "多国政府正将网络攻击视为民事紧急事件，并罕见地直接呼吁民众储备现金和应急物资。 加拿大、新西兰、英国已要求公民备足至少三天的食物和水，并持有小面额应急现金。 这一系列动作的背景是，人工智能正被用于发动更频繁、更具破坏性的网络攻击，支付系统和关键供应链的脆弱性被摆上台面。 新西兰国家应急管理署12月14日在其 “Get Ready”网站首次增设网络攻击条目，警告“网络事件或重大技术故障可能在几乎没有预警的情况下中断这些服务” 。该机构称， 一旦电子支付系统、自动取款机或网上银行不可用，“你可能无法取用自己的钱，也无法用银行卡或手机支付必需品”。 加拿大政府12月15日发布 “数字中断清单”，建议",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T11:30:49+00:00"
+    },
+    {
+      "title": "零跑冲上百万辆，朱江明嗅到了危机感",
+      "link": "https://wallstreetcn.com/articles/3789139",
+      "summary": "作者 | 周智宇 年销迈过百万辆门槛这天，零跑汽车创始人、董事长兼CEO朱江明没急着庆功，先把七位核心高管重新排了阵，送进新战场。 12月28日，零跑汽车宣布完成2026年100万辆年度销量目标；按全员信披露口径，2026年以来海外销量增长240%以上、国内增长46%以上。同一天，零跑首设轮值CEO，调整7位核心高管分工，定下2027年全球销量140万辆的目标，并将2027年定义为零跑“智驾元年”。 早在2026年9月被问及高增长后是否担心出现波折时，朱江明就说要居安思危，把困难想得更多一些。 三个月后，这份危机感落到了组织和班底上。把零跑放进中国车企的时间轴里看，这个节点确实来得太快。按进入",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T11:10:37+00:00"
+    },
+    {
+      "title": "2027年，AI巨头最怕听到的三个字：“够用了”",
+      "link": "https://wallstreetcn.com/articles/3789138",
+      "summary": "AI行业的竞争焦点正在从模型能力转向商业效率。当模型之间的性能差距逐渐缩小，企业开始更加关注成本、实际效果和应用体验，顶尖模型的技术领先还能否支撑高昂定价，正成为新的问题。 据彭博近日发布的观点文章分析， 随着“够用就好”的模型加速普及，2027年，AI巨头将面临更严峻的商业化考验：一边是不断攀升的前沿模型研发成本，另一边是越来越难以维持的技术领先优势，如何收回巨额投入将成为关键。 微软已经释放出这一信号。微软AI业务负责人Mustafa Suleyman本月早些时候表示，公司有意落后于绝对前沿大约两到三个月。微软CEO Satya Nadella此前也表示，如果落后能够换来便宜得多的AI，这",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T11:07:22+00:00"
+    },
+    {
+      "title": "（经济观察）“运单”变“信用”，郑州外贸企业“有单不敢接”能否破局？",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756940.shtml",
+      "summary": "中新网郑州12月29日电 (陈贵洋)郑州航空港经济综合实验区(以下简称郑州航空港区)近日在全国首发“丝路通达”“丝路通途”两款物流金融产品，尝试将仓单、运单等真实数据转化为银行授信依据。业内认为，此举瞄准的是通道流量持续走高背后的老问题：不少郑州外贸企业长期“有单不敢接”。",
       "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-12-29T06:52:50+00:00"
+      "published": "2026-12-29T15:31:35+00:00"
     },
     {
-      "title": "机构：预估明年一季度DRAM合约价涨幅收敛，NAND Flash转为下跌",
-      "link": "https://www.jiemian.com/article/15500434.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:52:41+00:00"
-    },
-    {
-      "title": "刘强东内部启动“涅槃计划”：在AI、机器人浪潮下力保京东一线员工岗位",
-      "link": "https://www.jiemian.com/article/15500413.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:49:53+00:00"
-    },
-    {
-      "title": "总投资36亿元！四川一批普通国省干线项目集中开工",
-      "link": "https://www.jiemian.com/article/15500368.html",
-      "summary": "四川年底集中开工4个国省干线项目、总投资36亿元，另8个项目已招标。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:49:51+00:00"
-    },
-    {
-      "title": "30年国债ETF鹏扬(511090)红盘向上，超长债利差压缩逻辑延续",
-      "link": "https://www.jiemian.com/article/15500393.html",
-      "summary": "截至2026年12月29日 14:33，30年国债ETF鹏扬(511090)上涨0.22%。规模方面，30年国债ETF鹏扬最新规模达441.07亿元。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:49:22+00:00"
-    },
-    {
-      "title": "银行ETF鹏华(512730)标的指数涨超1.3%，银行业监督管理法草案三审稿加强数字化监管",
-      "link": "https://www.jiemian.com/article/15500396.html",
-      "summary": "A股银行板块短线走强，消息面上，银行业监督管理法修订草案12月28日提请全国人大常委会会议三次审议。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:49:14+00:00"
-    },
-    {
-      "title": "智元正式发布超拟人高阶智能机器人NORA，商用版预计于2027年推出",
-      "link": "https://www.jiemian.com/article/15500397.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:47:34+00:00"
-    },
-    {
-      "title": "中国生物制造报告：成果转化力正成为创新力分化的关键变量",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756555.shtml",
-      "summary": "中新网广州12月29日电 (记者 张璐)《2026中国生物制造产业创新力分析报告》(以下简称《报告》)28日在第十八届中国生物产业大会上正式发布。",
+      "title": "2026中国跨境电商行业蓝皮书在深首发",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756939.shtml",
+      "summary": "中新网深圳12月29日电 (记者 索有为)由深圳市跨境电子商务协会(简称“深跨协”)主办的2027跨境电商行业数据报告大会29日在深圳举行，《2026年中国跨境电商行业蓝皮书》在会上正式首发，同时深跨协发布2027年度战略规划。",
       "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-12-29T06:43:41+00:00"
+      "published": "2026-12-29T15:30:12+00:00"
     },
     {
-      "title": "沐曦股份：以全栈自研算力底座，跑出民营硬科技的长期之路",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756552.shtml",
-      "summary": "中新网上海12月29日电(范宇斌)从团队怀揣产业报国的理想创业，到成立五年登陆科创板、入选科创50，三年营收增长超30倍，沐曦股份在国产高性能GPU赛道上，走出一条硬核民营科技企业的成长之路。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:41:49+00:00"
-    },
-    {
-      "title": "上海：2028年AI产业规模剑指8500亿！摩尔线程亮出新一代GPU！科创100ETF汇添富(589980)、科创综指ETF汇添富(589080)指数冲高回落",
-      "link": "https://www.jiemian.com/article/15500285.html",
-      "summary": "截至发稿，科创100ETF汇添富（589980）标的指数涨0.6%，科创综指ETF汇添富(589080)标的指数涨0.38%。",
+      "title": "宁家服务24城同步开业，累计完成180城签约",
+      "link": "https://www.jiemian.com/article/15502560.html",
+      "summary": "12月29日，宁家服务直营体验中心在太原、莆田、苏州、防城港、汕头、湘潭、襄阳、岳阳、益阳、恩施、镇江、连云港、南通、洛阳、商丘、濮阳、驻马店、日照、邢台、沧州、秦皇岛、承德、唐山及印度新德里24座城市同步开业。截至目前，宁家服务已布局1501家服务网点，累计完成180城直营站签约，63家直营站开业。",
       "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:41:15+00:00"
+      "published": "2026-12-29T15:29:19+00:00"
     },
     {
-      "title": "360周鸿祎：对此次银企支付ERP被攻击要予以反击",
-      "link": "https://www.jiemian.com/article/15500375.html",
+      "title": "比亚迪腾势Z上市，售价53.99万元起",
+      "link": "https://www.jiemian.com/article/15502553.html",
+      "summary": "12月29日，比亚迪旗下腾势汽车发布纯电超跑腾势Z，新车推出Coupe硬顶版、Spider敞篷版和Racing赛道版三款车型，售价53.99万元至100.99万元。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:26:58+00:00"
+    },
+    {
+      "title": "宁夏电网统调装机突破1亿千瓦 新能源装机占比超65%",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756938.shtml",
+      "summary": "中新网银川12月29日电 (记者 于晶)12月29日，随着中衡直流配套龙轩第一风电场第三批35.75万千瓦风电机组并入电网，宁夏电网统调装机达到10002万千瓦，历史性突破1亿千瓦。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:24:26+00:00"
+    },
+    {
+      "title": "字节跳动推出SeedWorld世界模型",
+      "link": "https://www.jiemian.com/article/15502544.html",
       "summary": "",
       "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:41:03+00:00"
+      "published": "2026-12-29T15:23:58+00:00"
     },
     {
-      "title": "【风向】率先翻红！红利质量ETF招商(159209)怒刷3连涨，贵州茅台、美的集团、招商银行力挺",
-      "link": "https://www.jiemian.com/article/15500309.html",
-      "summary": "12月29日，红利板块整体低迷，质量红利率先翻红。截至14时23分，中证红利质量涨0.15%，红利质量ETF招商(159209)盘中三连升，贵州茅台、美的集团、招商银行力挺。",
+      "title": "张徐民出任中国驻蒙古大使",
+      "link": "https://www.jiemian.com/article/15502538.html",
+      "summary": "",
       "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:41:03+00:00"
+      "published": "2026-12-29T15:19:11+00:00"
     },
     {
-      "title": "资金回流红利资产，国企红利ETF鹏扬(159515)标的指数盘中回调",
-      "link": "https://www.jiemian.com/article/15500317.html",
-      "summary": "截至2026年12月29日14:22，中证国有企业红利指数下跌0.12%。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:40:54+00:00"
-    },
-    {
-      "title": "科创200ETF鹏华(588240)标的指数涨近1%，机器人、芯片、算力、医药等多板块迎来利好，市场关注跨年行情",
-      "link": "https://www.jiemian.com/article/15500331.html",
-      "summary": "消息面上：1、机械设备／人形机器人、工业母机：人形机器人扩产，精密加工设备需求有望提前释放。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:40:45+00:00"
-    },
-    {
-      "title": "眉山市第六次党代会开幕，提出加快建设成都都市圈新兴城市",
-      "link": "https://www.jiemian.com/article/15500280.html",
-      "summary": "眉山明确未来五年发展目标，加快建设天府新区重要支撑区和成都都市圈新兴城市。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:40:23+00:00"
-    },
-    {
-      "title": "眉山最大光储一体化项目并网投运，年节约用电成本约2000万元",
-      "link": "https://www.jiemian.com/article/15500279.html",
-      "summary": "眉山最大光储一体化项目投运，预计每年为企业节约电费约2000万元。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:40:04+00:00"
-    },
-    {
-      "title": "跨域轨交持续上新，带来哪些新变化？",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756551.shtml",
-      "summary": "12月26日起，北京地铁22号线(红庙—平谷)开通试运营，这是京冀首条跨省域城市轨道交通线路。",
+      "title": "浙江力争2030年专利密集型产业增加值占GDP比重达25%",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756931.shtml",
+      "summary": "中新网杭州12月29日电(蓝伊旎)12月29日，浙江省“十五五”市场监管现代化规划新闻发布会在杭州召开。浙江省市场监管局党委书记、局长谢小云在会上表示，浙江将做强质量、标准、品牌、知识产权等支撑，赋能全球先进制造业基地建设。",
       "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-12-29T06:34:39+00:00"
+      "published": "2026-12-29T15:18:48+00:00"
     },
     {
-      "title": "10万网红撑起65亿估值！广东夫妇背后的“网红帝国”，要IPO了",
-      "link": "https://www.tmtpost.com/8256271.html",
-      "summary": "中国“网红工厂”，准备冲刺IPO了。 据证券时报报道，头部MCN机构无忧传媒，近日完成数亿元Pre-IPO轮融资，投前估值达到65亿元，中金资本、海通创意资本等机构成为投资方，公司计划于2027年上半年向港交所递交上市申请。",
+      "title": "未来五年海南自贸港“样板间”怎么建？儋州锚定五大方向",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756930.shtml",
+      "summary": "中新网儋州12月29日电 (陈英清)儋州洋浦是海南自贸港建设的“样板间”。儋州市委宣传部29日举行奋力打造海南自贸港“样板间”新闻发布会介绍，未来五年，儋州将聚焦提升开放能级、建设国际枢纽海港、构建现代化产业体系、厚植绿色低碳发展优势、拓展区域协同发展格局五大重点方向攻坚发力， 以重点领域突破带动自贸港“样板间”全局整体跃升。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:17:10+00:00"
+    },
+    {
+      "title": "活力更足支撑更实 浙江聚力打造营商环境“六景”",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756929.shtml",
+      "summary": "中新网杭州12月29日电(蓝伊旎)12月29日，浙江省“十五五”市场监管现代化规划新闻发布会在杭州召开，会上介绍了浙江省市场监管“十四五”时期的工作成效和“十五五”时期的目标、路径。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:16:00+00:00"
+    },
+    {
+      "title": "国补为何砍掉手机家电？专家解读",
+      "link": "https://www.jiemian.com/article/15502530.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:15:31+00:00"
+    },
+    {
+      "title": "联合国安理会就古巴局势举行紧急会议",
+      "link": "https://www.jiemian.com/article/15502526.html",
+      "summary": "联合国安理会12月29日就古巴局势举行紧急会议。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:13:21+00:00"
+    },
+    {
+      "title": "股价大幅腰斩，亨通光电60亿定增“瘦身”，高融资低分红、弱现金转化之困待解",
+      "link": "https://www.tmtpost.com/8257061.html",
+      "summary": "难消市场疑虑",
       "source": "钛媒体",
       "category": "产业科技",
-      "published": "2026-12-29T06:26:38+00:00"
+      "published": "2026-12-29T15:10:29+00:00"
     },
     {
-      "title": "小米下决心",
-      "link": "https://www.tmtpost.com/8256068.html",
-      "summary": "一个此生仅有的机会。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T06:26:36+00:00"
-    },
-    {
-      "title": "为人形机器人产业发展“立标准",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756421.shtml",
-      "summary": "在标准层面，人形机器人产业发展有了清晰指引。",
-      "source": "中新网-财经",
+      "title": "特朗普称俄乌将交换1400名战俘，于12月31日开始新年停火",
+      "link": "https://www.jiemian.com/article/15502519.html",
+      "summary": "当地时间12月29日，美国总统特朗普表示，根据在阿布扎比会谈上达成的俄乌双方协议，协议涵盖的最后一批1400名战俘将于12月30日和31日在白俄罗斯获释并完成交换，俄乌双方各700人。特朗普称，此次交换完成后，将成为本轮俄乌冲突爆发以来规模最大的一次战俘交换。特朗普还表示，新年停火将于莫斯科时间12月31日0时01分（北京时间12月31日5时01分）开始。他希望俄乌双方全面履行已达成的承诺。29日，俄罗斯总统助理梅金斯基在其社交账号上表示，俄乌双方将继续落实在阿布扎比达成的协议，于12月30日至31日按照“700换700”的方式进行新一轮被关押人员交换。（央视新闻）",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-29T06:23:48+00:00"
+      "published": "2026-12-29T15:09:05+00:00"
     },
     {
-      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+      "title": "古巴国家主席重申：将坚定决心，团结一致抵御侵略",
+      "link": "https://www.jiemian.com/article/15502510.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:07:42+00:00"
+    },
+    {
+      "title": "国内商品期市夜盘收盘涨跌参半，农副产品涨幅居前",
+      "link": "https://www.jiemian.com/article/15502543.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T15:02:19+00:00"
+    },
+    {
+      "title": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
+      "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+      "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-29T06:20:47+00:00"
+      "published": "2026-12-29T14:52:04+00:00"
     },
     {
-      "title": "独家｜华为中国政企换帅，北京代表张东亚接棒吴辉",
-      "link": "https://www.tmtpost.com/8255960.html",
-      "summary": "这场换帅落在中国政企业务刚刚跨过历史门槛之后。2026年3月的华为中国合作伙伴大会上，华为正式披露2025年中国政企业务销售额首次突破1000亿元。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T06:19:54+00:00"
-    },
-    {
-      "title": "商业航天全球首例，昇帆实现柔性太阳翼在轨重复展收｜独家",
-      "link": "https://www.tmtpost.com/8256294.html",
-      "summary": "商业卫星太阳翼正从“一次性部署”迈向“在轨自由展收”，为航天器在复杂太空环境中的灵活运行打开了新的工程空间。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T06:19:19+00:00"
-    },
-    {
-      "title": "广州港货物吞吐量突破7亿吨 商品汽车出口超120万辆",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756529.shtml",
-      "summary": "中新网广州12月29日电 (记者 蔡敏婕)商品汽车出口保障大会29日在广州南沙举行。广州港集团党委书记、董事长黄波在会上公布，2026年广州港预计完成货物吞吐量7.08亿吨，跻身全球、中国第五个年货物吞吐量突破7亿吨的港口；全年商品汽车出口量超120万辆。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:12:07+00:00"
-    },
-    {
-      "title": "元旦假期日均出入境旅客将达236万人次 较去年同期增长7%",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756526.shtml",
-      "summary": "随着移民管理领域改革持续深化，一系列通关便利政策落地见效，元旦假期全国口岸将迎来出入境客流高峰。据国家移民局预测，假期日均出入境旅客将达236万人次，较去年同期增长7%。预计出入境客流高峰主要集中在2026年12月31日晚间和2027年1月1日。大型空港口岸出入境客流将稳步增长，上海浦东、广州白云、北京首都、深圳宝安、北京大兴、成都天府等国际机场日均出入境旅客预计分别为9.6万、6万、4.6万、2万、1.8万、1.7万人次。元旦期间，内地与港澳地区假期重合，粤港澳三地将举办演唱会、跨年演出等多场大型活动，毗邻港澳陆路口岸通关流量将明显增多。其中，深圳罗湖、深圳湾、福田、皇岗、广深港高铁西九龙站",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:06:15+00:00"
-    },
-    {
-      "title": "广东肇庆首个高标准建筑垃圾资源化利用项目动工",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756524.shtml",
-      "summary": "中新网广东肇庆12月29日电 (记者 郭军)广东肇庆首个高标准建筑垃圾资源化利用项目28日在位于广东省中西部的肇庆四会市动工，标志着肇庆建筑垃圾治理由“末端消纳”向“循环利用”迈出关键一步。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:05:09+00:00"
-    },
-    {
-      "title": "市场监管总局2026年发布国家计量技术规范222项",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756525.shtml",
-      "summary": "记者今天了解到，市场监管总局2026年批准发布国家计量技术规范222项、立项409项，连续3年稳步增长。截至目前，现行有效国家计量技术规范2425项。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T06:04:47+00:00"
-    },
-    {
-      "title": "新版《雷雨》：心通意会的叙事",
-      "link": "http://www.eeo.com.cn/2026/1229/1144269.shtml",
-      "summary": "舞台创作的集体，应该更接近“自由人联合体”，而不是工业流水线上的齿轮螺丝钉。对于艺术界的自由人，自大未必就是缺点，可能还是优点。",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-29T05:49:08+00:00"
-    },
-    {
-      "title": "再获权威认可！中国银行高质量发展成色更足",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756509.shtml",
-      "summary": "近日，中国银行荣获国际知名财经媒体《银行家》(The Banker)杂志2026中国年度银行(Bank of the Year China2026)大奖。这是中国银行继2003年首次获奖后，第四次斩获这一被誉为“银行业奥斯卡”的国际权威奖项。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T05:37:49+00:00"
-    },
-    {
-      "title": "热搜！米村拌饭回应“员工疑似被罚站”：已向员工真诚致歉，安排带薪休息1周",
-      "link": "http://www.eeo.com.cn/2026/1229/1144229.shtml",
-      "summary": "12月29日午间，#米村拌饭情况说明 话题冲上微博热搜。 12月27日夜间，一条短视频在社交平台发酵。画面中，一名身着工服的人员在米村拌饭门店外面对墙壁站立，发布者配文“上个班被罚站”，视频定位指向浙江湖州一家米村拌饭门店。相关内容很快引来大量关注和转发。 12月29日午间，米村拌饭就此事发布《关于网传“门店伙伴疑似被罚站”的情况说明》称，对浙江湖州门店员工疑似被罚站事件进行了还原和反思，并公布...",
-      "source": "经济观察网",
-      "category": "产业科技",
-      "published": "2026-12-29T05:26:11+00:00"
-    },
-    {
-      "title": "【理响中国·经视图】做大做强先进制造业怎么看、怎么干",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756442.shtml",
+      "title": "美国再次延长古巴相关空域飞行限制",
+      "link": "https://www.jiemian.com/article/15502501.html",
       "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:50:55+00:00"
+    },
+    {
+      "title": "俄总统普京同古巴国家主席迪亚斯-卡内尔通电话，表达坚定声援",
+      "link": "https://www.jiemian.com/article/15502499.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:48:01+00:00"
+    },
+    {
+      "title": "消费品以旧换新政策突出精准化精细化",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756917.shtml",
+      "summary": "2027年，“国补”迎来新变化。",
       "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-12-29T05:23:24+00:00"
+      "published": "2026-12-29T14:44:42+00:00"
     },
     {
-      "title": "整个2026，AI没有停下来等任何人",
-      "link": "https://www.tmtpost.com/8256201.html",
-      "summary": "往前走，不回头",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T05:20:22+00:00"
+      "title": "利弗莫尔中概股龙头指数盘初跌0.07%",
+      "link": "https://www.jiemian.com/article/15502492.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:33:35+00:00"
     },
     {
-      "title": "BD出海太顺利，有药企“后悔”了",
-      "link": "https://www.tmtpost.com/8256037.html",
-      "summary": "BD的学问",
-      "source": "钛媒体",
+      "title": "美股纳指低开0.1%，芯片股小幅走低",
+      "link": "https://www.jiemian.com/article/15502483.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:31:19+00:00"
+    },
+    {
+      "title": "粤电力A：将于2027年1月19日召开2027年第一次临时股东会",
+      "link": "http://www.eeo.com.cn/2026/1229/1144998.shtml",
+      "summary": "证券日报网讯12月29日，粤电力A发布公告称，公司将于2027年1月19日召开2027年第一次临时股东会。 （编辑 袁冠琳）",
+      "source": "经济观察网",
       "category": "产业科技",
-      "published": "2026-12-29T05:19:00+00:00"
+      "published": "2026-12-29T14:14:57+00:00"
+    },
+    {
+      "title": "深赛格：股东会审议通过《关于修订〈公司章程〉的议案》等议案",
+      "link": "http://www.eeo.com.cn/2026/1229/1144997.shtml",
+      "summary": "证券日报网讯12月29日，深赛格发布公告称，公司于2026年12月29日召开2026年第四次临时股东会，审议通过《关于修订〈公司章程〉的议案》《关于修订〈董事会议事规则〉的议案》《关于修订〈投资管理规定〉的议案》。 （编辑 吴越）",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-29T14:13:28+00:00"
+    },
+    {
+      "title": "教育部发布国家高等教育智慧教育平台2.0",
+      "link": "https://www.jiemian.com/article/15502479.html",
+      "summary": "",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:06:48+00:00"
+    },
+    {
+      "title": "Starbucks to test new food items in 2027 as turnaround gains steam",
+      "link": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
+      "summary": "Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-29T14:03:05+00:00"
+    },
+    {
+      "title": "审计署：2025年度审计已整改问题涉资金1.77万亿元",
+      "link": "https://www.jiemian.com/article/15502472.html",
+      "summary": "今天（12月29日），审计署向十四届全国人大常委会第二十六次会议报告了2025年度中央预算执行和其他财政收支审计查出问题整改情况。报告显示，有关方面已整改问题涉及资金1.77万亿元。截至今年9月底，2025年度审计工作报告要求立行立改的2400多个问题，89%已完成整改，还有部分已报送整改结果，审计机关正按程序审核认定；要求分阶段整改的1700多个、持续整改的700多个问题，已制定了时间表和路线图，明确了具体责任单位和分阶段措施。有关地方、部门和单位共整改问题涉及资金1.77万亿元，制定完善制度1590多项，处理处分1650多人。",
+      "source": "界面新闻",
+      "category": "中文宏观",
+      "published": "2026-12-29T14:02:43+00:00"
+    },
+    {
+      "title": "国内商品期货夜盘开盘涨跌不一",
+      "link": "http://www.eeo.com.cn/2026/1229/1144986.shtml",
+      "summary": "国内商品期货夜盘开盘涨跌不一，纯苯涨0.84%，白糖涨0.76%，苯乙烯涨0.64%，沪锌涨0.56%，燃油跌1.83%，液化气跌1.68%，沥青跌1.6%。(中新经纬APP)",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-29T14:01:53+00:00"
+    },
+    {
+      "title": "《全国城市基础设施建设“十五五”规划》发布",
+      "link": "http://www.eeo.com.cn/2026/1229/1144988.shtml",
+      "summary": "12月29日，住房城乡建设部等6部门发布《全国城市基础设施建设“十五五”规划》（以下简称《规划》）。 《规划》要求，坚持人民至上，守牢安全底线，以整体优化、协同融合为导向，以体制机制改革创新为动力，以推进城市更新为重要抓手，加快构建现代化城市基础设施体系，以好设施支撑好房子、好小区、好社区、好城区建设。 《规划》提出，到2030年，基本建成系统完备、高效实用、智能绿色、安全可靠的现代化城市基础...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-29T14:01:43+00:00"
+    },
+    {
+      "title": "粤宏远A：变更签字注册会计师为雷宇",
+      "link": "http://www.eeo.com.cn/2026/1229/1144978.shtml",
+      "summary": "证券日报网讯12月29日，粤宏远A发布公告称，公司收到广东司农会计师事务所（特殊普通合伙）出具的《关于变更签字注册会计师的函》，原拟委派何国铨、曾崇茜为公司项目签字注册会计师，现由雷宇接替曾崇茜作为公司2026年度审计业务的签字注册会计师，项目其他人员不变。 （编辑 袁冠琳）",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-29T13:52:58+00:00"
+    },
+    {
+      "title": "一“卖”一“买”，读懂中国外贸的两个超级角色",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756903.shtml",
+      "summary": "2026年，中国外贸交出一份亮眼的成绩单：前11个月，货物贸易进出口总值49.8万亿元，同比增长20.8%，规模已超过2025年全年；月度进出口连续9个月站上4万亿元。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:49:56+00:00"
+    },
+    {
+      "title": "2026年广东游戏营收首破3000亿元",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756894.shtml",
+      "summary": "中新社广州12月29日电 (记者 郭军)《2026广东游戏产业发展报告》(以下简称《报告》)29日在广州发布。《报告》显示，2026年，广东游戏营收规模首次突破3000亿元(人民币，下同)大关，达到3007.75亿元，同比增长6.05%，规模占全国的80.98%。其中，广东游戏出海营收达525.79亿元，同比增长13.25%。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:43:54+00:00"
+    },
+    {
+      "title": "科创板做市指南修订 助力市场高质量发展",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756893.shtml",
+      "summary": "中新社上海12月29日电 上海证券交易所29日发布消息称，上交所结合科创板市场运行实际和市场主体诉求，近日修订完善了《上海证券交易所证券交易业务指南第8号——科创板股票做市》，进一步优化做市商管理，引导做市商更加规范、持续、稳定地提供流动性，促进做市商机制更好地发挥功能效果，助力科创板高质量发展。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:43:50+00:00"
+    },
+    {
+      "title": "（经济观察）中国优化“两新”突出精准施策",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756892.shtml",
+      "summary": "中新社北京12月29日电 (记者 王恩博)中国国家发改委、财政部印发的《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》29日对外公布。让资金精准投向更需要的领域，成为明年优化“两新”政策的重点。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:41:50+00:00"
+    },
+    {
+      "title": "二〇二六，世界目光里的中国商业力量",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756891.shtml",
+      "summary": "一",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:32:55+00:00"
+    },
+    {
+      "title": "广西持续发行林业碳票 “碳汇+”应用链条延伸",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756883.shtml",
+      "summary": "中新网广西贺州12月29日电 (尹承颖 潘棣铭)12月28日，广西第四批林业碳票发行上市仪式在贺州市昭平县举行。自开展林业碳汇开发和交易试点以来，广西先后于2024年8月、2025年10月、2026年3月发行三批林业碳票，计入期签发减排量合计12.49万吨。截至本次发行前，累计交易减排量3.54万吨，交易金额225万元。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:12:28+00:00"
+    },
+    {
+      "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-29T13:11:50+00:00"
+    },
+    {
+      "title": "云-端-芯架构赋能新日魔尊智能两轮车量产上市",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756869.shtml",
+      "summary": "12月16日，江苏新日基于开源鸿蒙、上海海思芯片和华为云打造的云-端-芯一体化架构的智能两轮车，正式迎来规模化量产发布。这一落地，为加速崛起的两轮车智能化赛道，写下技术普惠、产业跃迁的崭新注脚。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-29T13:02:25+00:00"
     },
     {
       "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
@@ -288,39 +432,175 @@
       "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
-      "published": "2026-12-29T05:17:31+00:00"
+      "published": "2026-12-29T13:00:11+00:00"
     },
     {
-      "title": "汇丰报告：全球经济增长动能有望逐步拓宽",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756508.shtml",
-      "summary": "中新社上海12月29日电 (记者 姜煜)汇丰中国于2026年12月29日在上海发布汇丰集团2027年全球经济展望报告，预计全球经济增速在2027年和2028年基本保持稳定，继2026年展现出韧性后，全球经济的增长动能有望逐步拓宽。",
+      "title": "2027年中国“两新”政策“上新” 突出精准化精细化要求",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756851.shtml",
+      "summary": "中新社北京12月29日电 (记者 王恩博)中国国家发改委、财政部印发的《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》29日对外公布，明确2027年“两新”政策的支持范围、补助标准、实施方式等。官方称，明年“两新”政策突出精准化精细化要求。",
       "source": "中新网-财经",
       "category": "中文宏观",
-      "published": "2026-12-29T05:11:27+00:00"
+      "published": "2026-12-29T12:45:08+00:00"
     },
     {
-      "title": "聚焦业务平台、数据管理 两项物流数字化国家标准发布",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756479.shtml",
-      "summary": "中新网12月29日电 据国家市场监督管理总局网站消息，近日，市场监管总局(国家标准委)批准发布《物流企业数字化 第2部分：业务平台要求》(GB/T 46239.2—2026)、《物流企业数字化 第3部分：数据管理要求》(GB/T 46239.3—2026)两项国家标准，将自2027年6月1日起正式实施。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T05:09:43+00:00"
-    },
-    {
-      "title": "中国财长：要解决钱从哪里来、钱该怎么用的问题",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756505.shtml",
-      "summary": "中新社北京12月29日电 中国财政部部长蓝佛安近日在媒体发表署名文章说，财税体制深刻影响资源配置，财政政策是宏观调控的重要工具。要加强财政科学管理，要坚持全盘谋划、系统推进。既要解决钱从哪里来、钱该怎么用的问题，又要解决钱用得怎么样、怎样用得更好的问题。要把开源节流、量入为出的理念贯穿“当家理财”全过程，实现精准配置资源、精准约束行为。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T04:57:03+00:00"
-    },
-    {
-      "title": "大模型进入“小步快跑”时代",
-      "link": "https://www.tmtpost.com/8255098.html",
-      "summary": "“快”是一场生态竞速",
+      "title": "重构增长价值链，雅迪给出了穿越周期的方法论",
+      "link": "https://www.tmtpost.com/8255028.html",
+      "summary": "以用户为中心，以科技能力回应用户期待，雅迪用样本答案，拆解出一套可落地的方法论，给出了新需求下，穿越周期，重构增长的新路径。",
       "source": "钛媒体",
       "category": "产业科技",
-      "published": "2026-12-29T04:56:54+00:00"
+      "published": "2026-12-29T12:22:44+00:00"
+    },
+    {
+      "title": "年销百万后，零跑让造车的人去卖车",
+      "link": "https://www.tmtpost.com/8256174.html",
+      "summary": "零跑选择在此时主动求变，恰恰是“领跑”二字更值得琢磨的地方。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T12:22:02+00:00"
+    },
+    {
+      "title": "智元姚卯青：没有人比我们更懂部署，规模化已成护城河",
+      "link": "https://www.tmtpost.com/8255718.html",
+      "summary": "技术叙事主导着2026年上半年整个具身智能行业，那时大家关心的还是技术路线的分歧和优劣：架构的创新、数据的优化、训练的投入、世界模型的引入等等。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T12:13:55+00:00"
+    },
+    {
+      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+      "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-29T12:03:33+00:00"
+    },
+    {
+      "title": "又双叒叕折价“甩卖”不动产，230亿“防水茅”怎么了？",
+      "link": "https://www.tmtpost.com/8255765.html",
+      "summary": "频频折价“卖房”之际，东方雨虹在业绩层面正面临着“增收不增利”的尴尬局面。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T12:00:57+00:00"
+    },
+    {
+      "title": "互联网医疗三巨头退回货架",
+      "link": "https://www.tmtpost.com/8255691.html",
+      "summary": "三家公司即便仍能靠卖药和履约赚取利润，在产业链里的位置也正在退回货架。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:52:19+00:00"
+    },
+    {
+      "title": "中国造了全球一半的新船，希腊船东为何仍是运力第一？",
+      "link": "https://www.tmtpost.com/8255847.html",
+      "summary": "中国船队逼近希腊，是谁在给谁加杠杆？",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:52:15+00:00"
+    },
+    {
+      "title": "大模型走过2026年：国产份额破八成，使用成本是怎么卷下来的？",
+      "link": "https://www.tmtpost.com/8255757.html",
+      "summary": "挤完泡沫之后，应用层迎来新一轮增长。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:52:11+00:00"
+    },
+    {
+      "title": "中国500强的AI时刻",
+      "link": "https://www.tmtpost.com/8256407.html",
+      "summary": "AI办公在企业端的规模效应已经显现。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:31:04+00:00"
+    },
+    {
+      "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+      "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-29T11:19:30+00:00"
+    },
+    {
+      "title": "微软加入 “被遗忘的四十只”，还有哪些股票可押注2027年",
+      "link": "https://www.tmtpost.com/8256879.html",
+      "summary": "价值股专家乔纳森·博亚尔表示，微软和Salesforce明年有望反弹。银行股也值得关注。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:16:32+00:00"
+    },
+    {
+      "title": "西贝第11个子品牌遇挫！贾国龙押注鲜羊店，为何仅撑了4个月？",
+      "link": "https://www.tmtpost.com/8256435.html",
+      "summary": "全国首店已暂停营业。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:15:45+00:00"
+    },
+    {
+      "title": "超市卖货不够，还要开火做饭？一批商超把1/3面积给了餐饮",
+      "link": "https://www.tmtpost.com/8256312.html",
+      "summary": "一批商超集体加码餐饮。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T11:15:43+00:00"
+    },
+    {
+      "title": "Markets shrug off U.S. strike on Cuba",
+      "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+      "summary": "The U.S. strike on Cuba has led to a muted market reaction, even as it raises questions about what the Trump administration plans to do next on the island.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-29T11:05:10+00:00"
+    },
+    {
+      "title": "LibTV、updream和即梦，让视频模型成了新时代供应商？",
+      "link": "https://www.tmtpost.com/8256717.html",
+      "summary": "AI 视频行业正在走向同样的成熟形态。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T10:56:58+00:00"
+    },
+    {
+      "title": "生于星链死于星链",
+      "link": "https://www.tmtpost.com/8256464.html",
+      "summary": "猎鹰9号整整一个月没发星链。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T10:46:41+00:00"
+    },
+    {
+      "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+      "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+      "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-29T10:23:53+00:00"
+    },
+    {
+      "title": "机器人“教官”：时薪10元，宝妈是主力",
+      "link": "https://www.tmtpost.com/8256603.html",
+      "summary": "数据采集，正顺着数据采集众包平台，下沉到县城宝妈、失意小老板、待岗中年人的手里。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-29T10:11:31+00:00"
+    },
+    {
+      "title": "How will we know when we’ve found life beyond Earth?",
+      "link": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+      "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. Fifty years ago, an ungainly robot stood alone on the cold dry plains of Mars’s Chryse Planitia, extended its",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-12-29T10:00:00+00:00"
+    },
+    {
+      "title": "Four predictions for cybersecurity in 2027",
+      "link": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "summary": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-disco",
+      "source": "MIT科技评论",
+      "category": "产业科技",
+      "published": "2026-12-29T10:00:00+00:00"
     },
     {
       "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
@@ -329,62 +609,6 @@
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-29T04:42:42+00:00"
-    },
-    {
-      "title": "这一年，AI办公里的钱、人和时间",
-      "link": "https://www.tmtpost.com/8256163.html",
-      "summary": "时代洪流之AI支流",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T04:24:14+00:00"
-    },
-    {
-      "title": "湖北出台措施打造国家脑机接口医工交叉转化枢纽",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756496.shtml",
-      "summary": "中新网武汉12月29日电 (梁婷 向玫 姜胜来)记者29日从湖北省科技厅获悉，湖北省委科技委员会近日正式印发《湖北省加快推动脑机接口创新发展行动计划(2026—2030年)》和《湖北省推动脑机接口创新发展政策措施(2026年版)》。以医工交叉转化为核心特色，系统部署脑机接口技术创新与产业发展，提出力争到2030年全省脑机接口产业综合实力进入全国前列。",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-29T04:21:20+00:00"
-    },
-    {
-      "title": "开了一场选题会，够三个AI干多少活？",
-      "link": "https://www.tmtpost.com/8256102.html",
-      "summary": "知识库提纯结论，会议室保留现场",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T04:11:03+00:00"
-    },
-    {
-      "title": "安芯网盾姜向前：AI安全时代，一根火柴就可能点燃一栋大楼",
-      "link": "https://www.tmtpost.com/8255946.html",
-      "summary": "AI可能进一步放大网络安全攻守双方的力量差距。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T03:45:34+00:00"
-    },
-    {
-      "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-      "link": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-      "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-29T03:44:43+00:00"
-    },
-    {
-      "title": "OpenAI连发8篇论文，剑指世界七大数学难题之一",
-      "link": "https://www.tmtpost.com/8256147.html",
-      "summary": "公开8篇相互关联的研究手稿，共计2478页。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T03:42:45+00:00"
-    },
-    {
-      "title": "盘点丨2026年，谁的IPO梦碎了？",
-      "link": "https://www.tmtpost.com/8256023.html",
-      "summary": "98家企业告别A股IPO。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T03:03:11+00:00"
     },
     {
       "title": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
@@ -419,60 +643,12 @@
       "published": "2026-12-29T03:00:00+00:00"
     },
     {
-      "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-29T02:47:37+00:00"
-    },
-    {
-      "title": "当所有人穿同一件黑羽绒服：冬季穿搭的\"去统一化\"实验",
-      "link": "https://www.tmtpost.com/8256028.html",
-      "summary": "冬天的街头，正在从一种颜色变成明媚的多种色彩。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T02:32:09+00:00"
-    },
-    {
-      "title": "今日图表：美国运通可能会迎来强势回归",
-      "link": "https://www.tmtpost.com/8256075.html",
-      "summary": "尽管盈利持续增长、消费者支出依然强劲，美国运通的股价今年仍下跌了17%。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T02:16:10+00:00"
-    },
-    {
-      "title": "从四轮到两轮，这届打工人不再困在通勤里",
-      "link": "https://www.tmtpost.com/8255604.html",
-      "summary": "跳出“最后一公里接驳工具”的窄门，以九号为代表的智能电动两轮车品牌，正在通过智能化、安全性和产品体验的升级，重新定义两轮出行的体验边界。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-29T02:07:08+00:00"
-    },
-    {
-      "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-      "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-29T01:13:25+00:00"
-    },
-    {
       "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
       "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
       "summary": "U.S. investors, dealt a regulatory blow after funding Indian online gaming companies, are now backing domestic prediction markets instead.",
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-28T22:02:35+00:00"
-    },
-    {
-      "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-      "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-      "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-28T19:49:20+00:00"
     },
     {
       "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
@@ -553,14 +729,6 @@
       "source": "CNBC 国际头条",
       "category": "国际财经",
       "published": "2026-12-28T06:00:01+00:00"
-    },
-    {
-      "title": "Japan’s megabanks are betting billions on India’s credit boom",
-      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-      "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-28T02:01:54+00:00"
     },
     {
       "title": "Asia’s year in review: Who had it best — and who had it worst — in 2026",
@@ -675,28 +843,12 @@
       "published": "2026-12-23T13:10:00+00:00"
     },
     {
-      "title": "This astrophysicist’s techniques could reveal the very first stars",
-      "link": "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/",
-      "summary": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic. With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan. “I was very scared,” he says. “I didn’t know anyone.” But it was here—as a postdoct",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-12-23T10:00:00+00:00"
-    },
-    {
       "title": "Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik",
       "link": "https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html",
       "summary": "Len Blavatnik's AI Media Investments will own a 33.3% share of voting power in the media company.",
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-12-22T21:19:22+00:00"
-    },
-    {
-      "title": "The Download: The year’s worst tech and biology’s AI reckoning",
-      "link": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
-      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our a",
-      "source": "MIT科技评论",
-      "category": "产业科技",
-      "published": "2026-12-22T13:10:00+00:00"
     },
     {
       "title": "Capital One to buy Cars.com for about $993 million",
@@ -777,14 +929,6 @@
       "source": "CNBC Business",
       "category": "国际财经",
       "published": "2026-12-17T14:46:22+00:00"
-    },
-    {
-      "title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
-      "link": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
-      "summary": "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-17T14:30:01+00:00"
     },
     {
       "title": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
