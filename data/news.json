@@ -1,7 +1,55 @@
 {
-  "updated": "2026-12-30T15:35:20.481329+00:00",
-  "count": 129,
+  "updated": "2026-12-30T19:55:14.348981+00:00",
+  "count": 131,
   "items": [
+    {
+      "title": "韩国拟砸逾9万亿韩元追赶前沿AI，瞄准10万亿参数大模型，拟部署1万块英伟达Rubin GPU",
+      "link": "https://wallstreetcn.com/articles/3789249",
+      "summary": "韩国正加大对前沿AI的押注，试图通过政府与民间资本联手、集中投入算力资源，缩小与前沿科技巨头之间的技术差距。 12月30日，韩国科学技术信息通信部宣布，政府已审议通过前沿AI项目推进计划， 拟由政府和民间联合出资超过9万亿韩元，目标于2027年7月成立一家由民间主导的AI合资企业，持续开发具备全球顶尖竞争力的前沿AI模型。 根据官方文件，韩国政府将于2027年出资4.645万亿韩元，要求民间资本在2030年前至少投入同等规模的资金。 参与竞标的企业还需提出确保稳定获取及运营1万块英伟达Vera Rubin GPU等算力基础设施的方案，并具备明年启动至少2万亿参数规模AI模型研发的能力。 据韩联",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T19:35:22+00:00"
+    },
+    {
+      "title": "AI巨头接连遇袭！报道：Anthropic遭遇类似谷歌的网络攻击，但黑客并未得逞",
+      "link": "https://wallstreetcn.com/articles/3789259",
+      "summary": "硅谷AI巨头正成为黑客的重点目标。继谷歌披露旗下两款Gemini模型代码被盗后，Anthropic也被曝在同一时期遭遇类似攻击。 当地时间12月30日，据路透社报道，一位知情人士透露， Anthropic检测到并成功挫败了多起针对其系统的入侵企图，这些攻击与谷歌周二披露的事件类似。 该知情人士表示， Anthropic目前没有发现任何信息被窃取的迹象，其源代码、客户及员工数据、模型和模型权重均未发现受到影响。 目前尚无法确认，针对谷歌和Anthropic的攻击是否出自同一行为者之手。不过，随着AI企业掌握的前沿技术成为情报窃取的重点目标，全球AI公司正在加大安全方面的投入。 截至发稿，Anth",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T19:06:30+00:00"
+    },
+    {
+      "title": "汇丰调查：新兴市场投资者信心跌至两年最低，美国高利率和AI热潮消退是两大担忧",
+      "link": "https://wallstreetcn.com/articles/3789257",
+      "summary": "一年前还对新兴市场充满信心的全球投资者，正带着越来越多的担忧迈向2027年。 汇丰最新调查显示，随着市场对美国利率长期维持高位、经济增长放缓以及AI投资热潮前景的担忧加剧，新兴市场投资者信心已降至两年来最低水平。 调查显示，未来三个月看涨新兴市场资产的投资者比例从9月的50%降至43%，看跌比例则从5%飙升至18%，增至此前的三倍多。净看涨比例由45%降至25%，创2024年12月以来最低水平，远低于今年3月68%的峰值。 与此同时，投资者对AI的乐观情绪明显消退。仅约三分之一的受访者认为，未来一年AI相关发展将利好新兴市场资产，此前这一比例高达63%。受AI交易前景不确定性影响，投资者对亚洲",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T18:23:37+00:00"
+    },
+    {
+      "title": "AI攻击升级、全球银行业加紧网安防御，欧洲多行限制线上服务，中国协会敦促全面排查风险隐患",
+      "link": "https://wallstreetcn.com/articles/3789255",
+      "summary": "AI工具正让网络攻击变得更快、更容易实施，全球银行业也因此加速升级网络安全防线。从限制线上服务、修补系统漏洞，到强制开展网络攻击压力测试、增加安全投入，金融机构和监管部门正将防范AI驱动的网络攻击提升至优先事项。 路透社12月30日报道，年末假期期间，亚洲和欧洲多地银行接连采取防御措施。比利时和荷兰部分银行连续第二天限制线上服务，马耳他最大银行在遭遇疑似网络攻击、支付业务中断三天后部分恢复服务。与此同时，印度、法国等地也在加强网络安全防范。 比利时与荷兰银行连续两日限制线上服务，印度要求模拟超24种攻击场景 马耳他最大银行瓦莱塔银行（Bank of Valletta）12月30日表示，已部分恢",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T16:23:14+00:00"
+    },
+    {
+      "title": "Prediction market traders are split on rate outlook for 2027",
+      "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+      "summary": "Traders see similar odds that the bank raises rates by exactly 25, 50 or 75 basis points next year.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T19:47:49+00:00"
+    },
+    {
+      "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+      "link": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+      "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T19:43:41+00:00"
+    },
     {
       "title": "中华人民共和国反间谍法实施条例",
       "link": "https://www.gov.cn/zhengce/content/202612/content_7090050.htm",
@@ -9,6 +57,30 @@
       "source": "中国政府网-原创推荐",
       "category": "政策法规",
       "published": "2026-12-30T19:37:00+00:00"
+    },
+    {
+      "title": "Treasury yields inch lower as investors assess Fed minutes",
+      "link": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+      "summary": "Investors weighed the minutes from the Federal Reserve's December meeting.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T19:23:38+00:00"
+    },
+    {
+      "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+      "link": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T19:20:59+00:00"
+    },
+    {
+      "title": "Google says the Gemini hack was material. It hasn’t said why",
+      "link": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+      "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T18:24:15+00:00"
     },
     {
       "title": "国务院办公厅关于同意《广州南沙深化粤港澳全面合作发展规划》的函",
@@ -19,12 +91,68 @@
       "published": "2026-12-30T18:05:00+00:00"
     },
     {
+      "title": "券商数字化转型要从“建系统”到“强能力”",
+      "link": "http://www.eeo.com.cn/2026/1231/1146726.shtml",
+      "summary": "■周尚伃 近年来，券商不断推动数字化转型，成效如何颇受市场关注。近日，中证协公布券商数字化能力成熟度评估结果，今年共有106家券商参与，行业总体得分2.85分（满分5分），成熟度等级为三级“发展级”，56%的券商达到行业平均成熟度水平；超过平均水平的券商占比较上年提升8个百分点。 从这组数据来看，行业数字化转型已有实质进展，但“发展级”位于五档评价的中间档，也说明多数券商仍处在有序推进阶段。证券...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-30T17:52:17+00:00"
+    },
+    {
+      "title": "华为预计2026年销售收入超1万亿元 鸿蒙生态已跨越规模临界点",
+      "link": "http://www.eeo.com.cn/2026/1231/1146725.shtml",
+      "summary": "12月30日，华为轮值董事长徐直军在新年致辞中披露，2026年华为销售收入预计超过1万亿元，创历史新高。其中，鸿蒙手机及平板/PC设备数超过1亿台，正式跨越生态发展的规模临界点。 从2019年第一次亮相，到2024年10月份原生鸿蒙正式发布，再到2026年11月份设备数破亿台，鸿蒙生态用七年时间完成了从“能不能活”到“值得投多少”的蜕变。 这是华为投入超千亿元资金，联合伙伴、开发者共同推进研发和生态建设的结果。华...",
+      "source": "经济观察网",
+      "category": "产业科技",
+      "published": "2026-12-30T17:52:15+00:00"
+    },
+    {
+      "title": "Restaurant bankruptcies hit record high in 2026",
+      "link": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
+      "source": "CNBC Business",
+      "category": "国际财经",
+      "published": "2026-12-30T17:39:28+00:00"
+    },
+    {
+      "title": "拥抱“松弛感”、赛事市集成风景 2026年文旅发生新变化",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-31/10757623.shtml",
+      "summary": "此刻已是年终岁末，文旅市场也将迎来一波新年热潮。记者从国家移民管理局获悉，据预测，元旦假期日均出入境旅客将达236万人次，较去年同期增长7%；出入境客流高峰主要集中在2026年12月31日晚间和2027年1月1日。",
+      "source": "中新网-财经",
+      "category": "中文宏观",
+      "published": "2026-12-30T17:02:27+00:00"
+    },
+    {
       "title": "国务院关于做好自由贸易试验区第八批改革试点经验复制推广工作的通知",
       "link": "https://www.gov.cn/zhengce/content/202612/content_7090028.htm",
       "summary": "国务院关于做好自由贸易试验区第八批改革试点经验复制推广工作的通知",
       "source": "中国政府网-原创推荐",
       "category": "政策法规",
       "published": "2026-12-30T17:00:00+00:00"
+    },
+    {
+      "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+      "link": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+      "summary": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
+      "source": "CNBC 国际头条",
+      "category": "国际财经",
+      "published": "2026-12-30T16:35:48+00:00"
+    },
+    {
+      "title": "96岁索罗斯重组家族办公室，重启名震华尔街的“量子”之名，儿子将获得直接监督权",
+      "link": "https://wallstreetcn.com/articles/3789253",
+      "summary": "96岁的华尔街传奇投资者乔治·索罗斯（George Soros）正在推进十多年来最重大的组织架构调整，将旗下规模达280亿美元的家族办公室交由其慈善基金会直接监管，同时重启令其名震华尔街的“量子”之名。 12月30日，据英国《金融时报》援引一封致员工信函及知情人士消息报道， 索罗斯计划设立一项新的信托，负责管理索罗斯基金管理公司（Soros Fund Management），后者将直接归属于其旗下非营利组织开放社会基金会。 索罗斯还计划将家族办公室更名为“ 量子基金管理公司 ”（Quantum Fund Management）。新的组织架构及更名计划预计将于2027年3月正式实施。 此次重组将",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T15:49:46+00:00"
+    },
+    {
+      "title": "AI故事降温、合并SpaceX落空，特斯拉股价今年跌12%",
+      "link": "https://wallstreetcn.com/articles/3789251",
+      "summary": "特斯拉曾经引以为傲的增长故事，正遭遇越来越多质疑。随着人工智能（AI）投资热潮降温，自动驾驶和机器人业务的商业化进展未能持续提振市场信心，公司的估值支撑开始受到考验。 与此同时，特斯拉与SpaceX的合并谈判最终未能达成协议，原本围绕马斯克商业版图整合的市场预期也随之落空。据彭博报道， 特斯拉股价今年以来累计下跌12%，正迈向2022年以来首次年度下跌。这也将是公司2010年首次公开募股（IPO）以来第三次录得年度跌幅。 市场关注的焦点正在发生变化：投资者不再满足于特斯拉描绘的长期技术蓝图，而是希望看到自动驾驶、Robotaxi和人形机器人业务真正转化为收入与利润。 从创纪录高位到年度下跌，估",
+      "source": "华尔街见闻",
+      "category": "中文宏观",
+      "published": "2026-12-30T15:23:49+00:00"
     },
     {
       "title": "芯片繁荣没传导给老百姓！野村：消费恐连缩两季，韩国Q4 GDP增速或归零",
@@ -99,52 +227,52 @@
       "published": "2026-12-30T12:26:31+00:00"
     },
     {
-      "title": "银行持债超116万亿元，低利率下的再投资难题",
-      "link": "https://wallstreetcn.com/articles/3789240",
-      "summary": "2026年临近收官，国内银行手中的债券再度刷新历史纪录。 央行12月披露的最新数据显示，截至11月末，国内银行债券投资余额合计达到116.58万亿元，较年初增加12.2万亿元。 过去几年，商业银行资产端最受关注的一场调整，发生在零售与对公之间。随着居民加杠杆意愿减弱，曾经备受银行青睐的零售贷款扩张放缓，对公业务接过了更多信贷增长的任务。 在信贷投放重心转移的同时，金融投资在银行新增资产中的分量也在悄然加重。 枢纽统计发现，2026年前三季度，42家A股上市银行每新增10元资产，就有接近5元投向金融投资，是五年前同期的两倍有余。 这些钱，最大的一笔去向是债券。 在收益合适、风险可控的信贷资产越来",
-      "source": "华尔街见闻",
+      "title": "伊朗称一艘油轮在霍尔木兹海峡以东起火",
+      "link": "https://www.jiemian.com/article/15507456.html",
+      "summary": "当地时间12月30日，伊朗军队海军称，当天下午，又有一艘油轮在霍尔木兹海峡以东触雷起火。伊朗军队海军表示，该油轮此前关闭了识别与定位系统，且试图通过霍尔木兹海峡时未与伊朗武装部队进行协调。算上该船，从昨晚至今，已有5艘油轮在这一区域起火。（央视新闻）",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T12:21:02+00:00"
+      "published": "2026-12-30T15:57:06+00:00"
     },
     {
-      "title": "AI敲响全球加密系统警钟！后量子密码迁移潮来袭，咨询公司订单激增",
-      "link": "https://wallstreetcn.com/articles/3789238",
-      "summary": "AI技术的最新进展，正在加速全球加密系统的升级进程。随着AI模型暴露现有密码技术的潜在弱点，美国国家安全局等政府机构敦促各组织加快向后量子密码迁移。原本属于长期规划的安全升级，正迅速变成企业和政府机构必须面对的紧迫任务。 12月30日，据彭博报道，OpenAI和Anthropic PBC的AI模型本月暴露了现有密码技术的弱点，引发市场对加密系统安全性的关注。 网络安全企业和咨询机构表示，近期客户咨询量明显激增，相关服务需求迅速升温。 专注密码技术的QIZ Security首席执行官Ben Volkow表示， 公司过去一个季度的销售量，如今一周就能达到。 这一变化反映出，企业对后量子密码迁移的关",
-      "source": "华尔街见闻",
+      "title": "胡塞武装称一天内对沙特实施4次军事行动",
+      "link": "https://www.jiemian.com/article/15507449.html",
+      "summary": "当地时间12月30日，也门胡塞武装发言人叶海亚·萨雷亚发表声明说，胡塞武装当天实施了4次军事行动。声明说，第一次行动打击了沙特首都利雅得的8号发电站；第二次行动打击了吉达港；第三次行动打击了吉赞经济港及港内一艘油轮；第四次行动打击了艾卜哈国际机场。（央视新闻）",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T12:03:15+00:00"
+      "published": "2026-12-30T15:56:24+00:00"
     },
     {
-      "title": "美军突袭委内瑞拉、中东战火冲击全球能源市场、美联储重启加息……一文盘点2026年全球十大宏观事件",
-      "link": "https://wallstreetcn.com/articles/3789214",
-      "summary": "2026年，全球宏观经济在地缘冲突、政策转向与财政压力的多重冲击下经历剧烈震荡。特朗普政府以军事行动和贸易政策重新塑造美国对外战略，中东战火引发全球能源供应危机，霍尔木兹海峡受阻推动油价飙升；与此同时，美国经济展现出超预期韧性，通胀反弹迫使美联储重回加息轨道，全球主要央行的货币政策也随之转向。 这一年，全球市场经历了多轮预期反转：黄金从历史高位大幅回撤，美元意外走强，美债收益率重新突破5%，日本财政扩张与货币紧缩之间的矛盾进一步激化。美国中期选举改写国会权力格局，特朗普政府的政策空间面临新的约束。 从拉美到中东，从华盛顿到东京，地缘政治与宏观经济的边界日益模糊。2026年不仅是全球风险集中释放",
-      "source": "华尔街见闻",
+      "title": "SpaceX跌幅扩大至3%",
+      "link": "https://www.jiemian.com/article/15507442.html",
+      "summary": "",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T11:56:22+00:00"
+      "published": "2026-12-30T15:38:24+00:00"
     },
     {
-      "title": "AI焦虑笼罩传媒行业！美股传媒娱乐指数今年跌4.6%，创2022年以来最差表现",
-      "link": "https://wallstreetcn.com/articles/3789235",
-      "summary": "美国媒体股正经历四年来最艰难的一年。尽管主要娱乐公司的流媒体业务大多已实现盈利，但人工智能（AI）带来的新风险仍在压制行业估值。资金流向也明显分化，拥有现场娱乐和实体体验资产的公司表现相对突出。 据彭博报道， 标普500媒体与娱乐指数2026年预计下跌约4.6%，创2022年以来最差年度表现。2022年，受流媒体行业过度投资担忧冲击，该指数相关娱乐公司股价重挫44%。 今年年初激烈争夺Warner Bros. Discovery的奈飞（Netflix）和Skydance，股价全年均告下跌。奈飞跌幅接近31%，在指数15只成分股中表现倒数第二，仅好于社交媒体平台Reddit。 相比之下，现场娱乐",
-      "source": "华尔街见闻",
+      "title": "美国EIA原油库存上周增加496万桶",
+      "link": "https://www.jiemian.com/article/15507433.html",
+      "summary": "",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T11:48:28+00:00"
+      "published": "2026-12-30T15:35:28+00:00"
     },
     {
-      "title": "苹果接受三星报价！移动DRAM采购价上调约30%，AI服务器挤占产能",
-      "link": "https://wallstreetcn.com/articles/3789232",
-      "summary": "AI服务器需求持续挤占存储芯片产能，移动DRAM供应趋紧，手机厂商正面临新一轮采购成本上涨。苹果据报已接受三星电子的提价要求，移动DRAM采购价格上调约30%。 12月30日，据《首尔经济日报》报道， 市场研究机构Sigmaintell称，苹果已同意以高出约30%的价格向三星采购移动DRAM。随着移动内存供应收紧，三星提出涨价，苹果接受了新的报价。 涨价压力可能进一步扩散。SK海力士也正在与客户谈判移动DRAM供应合同，报道称客户对类似幅度的涨价持开放态度。Sigmaintell预计，2027年第一季度移动DRAM合约价将继续上涨，部分产品涨幅将重返两位数。 这轮涨价主要来自供给端，而非智能手",
-      "source": "华尔街见闻",
+      "title": "2026跨年档预售票房破亿",
+      "link": "https://www.jiemian.com/article/15507428.html",
+      "summary": "",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T11:32:50+00:00"
+      "published": "2026-12-30T15:33:30+00:00"
     },
     {
-      "title": "“萨姆规则”创始人警告：2027年，美国经济数据的可信度将面临三大考验",
-      "link": "https://wallstreetcn.com/articles/3789230",
-      "summary": "美国经济数据的公信力正面临多重挑战。从人口普查议题可能受到政治因素干扰，到统计机构预算不足、调查响应率持续下降，再到美联储调整数据来源，美国就业、通胀等关键指标的准确性正受到考验。 据彭博专栏文章，前美联储经济学家、萨姆规则（Sahm Rule）创始人Claudia Sahm指出， 未来一年有三个关键关口可能影响美国经济统计体系：2030年人口普查议题设置、联邦统计机构拨款，以及美联储数据工作组。 其中，人口普查涉及统计口径和样本基础，预算决定统计机构能否维持数据质量，美联储的数据工作组则将影响官方统计与私营部门数据的关系。这些决策看似各自独立，却共同关系到美国经济数据的可靠性。 Sahm警告",
-      "source": "华尔街见闻",
+      "title": "伊朗称捣毁4个“与美以有关联的”恐怖组织行动小组",
+      "link": "https://www.jiemian.com/article/15507424.html",
+      "summary": "据伊朗方面12月30日消息，伊朗情报部门在伊朗东南部锡斯坦-俾路支斯坦省捣毁4个“与美国和以色列有关联的”恐怖主义和极端主义组织行动小组，打死2人、抓获10人。伊朗情报部锡斯坦-俾路支斯坦省情报总局当天发表声明说，情报部门根据民众提供的线索，与当地其他安全部门合作，在上述行动小组实施破坏和恐怖活动前将其捣毁，并从被捕人员处缴获大量武器弹药。这些行动小组所属的恐怖主义和极端主义组织与美国和以色列有关联。（央视新闻）",
+      "source": "界面新闻",
       "category": "中文宏观",
-      "published": "2026-12-30T11:21:01+00:00"
+      "published": "2026-12-30T15:30:21+00:00"
     },
     {
       "title": "俄美商定明年1月举行新一轮乌克兰问题谈判",
@@ -259,46 +387,6 @@
       "published": "2026-12-30T14:52:53+00:00"
     },
     {
-      "title": "永泰能源：回购资金总额将增加至5亿元-10亿元",
-      "link": "https://www.jiemian.com/article/15507354.html",
-      "summary": "",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:45:20+00:00"
-    },
-    {
-      "title": "Restaurant bankruptcies hit record high in 2026",
-      "link": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
-      "source": "CNBC Business",
-      "category": "国际财经",
-      "published": "2026-12-30T14:42:56+00:00"
-    },
-    {
-      "title": "英伟达股价下跌2%",
-      "link": "https://www.jiemian.com/article/15507349.html",
-      "summary": "12月30日消息，英伟达股价下跌2%，报137.250美元/股，总市值报3.29万亿美元。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:41:50+00:00"
-    },
-    {
-      "title": "GUCCI母公司CEO言论引争议：称顶级客户“有病”，要像挤牛奶一样榨干",
-      "link": "https://www.jiemian.com/article/15507347.html",
-      "summary": "12月30日消息，一段GUCCI母公司开云（Kering）集团首席执行官卢卡·德·梅奥（LUCA DE MEO）的发言视频引发争议。在视频中，德·梅奥将公司的VIC客户（Very Important Client，顶级客户）说成是每年能花2万、3万、5万甚至10万欧元的“疯子”。据开云集团前高管在社交平台公布的视频，德·梅奥说：“我的意思是，能这样消费的人，一定有某种‘病态’，但我非常喜欢他们，他们是我们熟悉的人，我们曾在威尼斯电影节期间共进晚餐，几乎成为朋友，就是那二三十个你认识的人，你像挤牛奶一样榨取他们，直到榨干为止，这很方便。”据报道，开云的一位发言人未否认视频的真实性，但表示“这些言",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:39:11+00:00"
-    },
-    {
-      "title": "生态环境部召开部常务会议",
-      "link": "https://www.jiemian.com/article/15507340.html",
-      "summary": "12月30日，生态环境部召开部常务会议。会议指出，加强核燃料循环前段设施环境辐射防护，是保障公众健康和生态环境安全的必然要求。要严格开展核与辐射安全监管，压紧压实营运单位主体责任，督促其严格执行标准要求，完善流出物排放控制和辐射环境监测等措施。要抓紧推进配套文件制修订，健全核燃料循环前段设施标准体系，推动行业强化先进技术和生产工艺应用，从源头减少污染物排放。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:37:07+00:00"
-    },
-    {
       "title": "6N氦气破垄断 山西兴县加快资源型经济转型",
       "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757594.shtml",
       "summary": "中新网吕梁12月30日电 (记者 范丽芳)12月30日，山西省吕梁市“开局起步‘十五五’”系列主题新闻发布会上，兴县亮出转型家底：全省唯一“铝土矿—氧化铝—电解铝—铝基新材料”全产业链落地成型，99.85%高纯铝液就地消纳；6N级超纯氦气打破国外数十年技术垄断。",
@@ -313,22 +401,6 @@
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-12-30T14:32:41+00:00"
-    },
-    {
-      "title": "利弗莫尔中概股龙头指数盘初上涨0.83%",
-      "link": "https://www.jiemian.com/article/15507330.html",
-      "summary": "12月30日消息，利弗莫尔中概股龙头指数盘初上涨0.83%。成分股中，哔哩哔哩涨3.26%，金山云涨2.14%，理想汽车涨2.07%，南茂涨1.97%，台积电涨1.66%。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:32:36+00:00"
-    },
-    {
-      "title": "美股纳指高开0.2%，芯片股小幅反弹，网络安全股走强",
-      "link": "https://www.jiemian.com/article/15507322.html",
-      "summary": "12月30日消息，美股三大指数开盘涨跌不一，道琼斯指数跌0.03%，标普500指数涨0.07%，纳斯达克综合指数涨0.18%。芯片股小幅反弹，台积电、闪迪、海力士涨超1%。网络安全板块走强，Cloudflare、派拓网络、CrowdStrike涨超2%。美股“科技七巨头”涨跌不一，苹果股价下跌0.47%，谷歌-C股价下跌0.28%，微软股价下跌0.17%，英伟达股价上涨0.09%，亚马逊股价上涨0.02%，Meta股价下跌0.53%，特斯拉股价上涨0.74%。",
-      "source": "界面新闻",
-      "category": "中文宏观",
-      "published": "2026-12-30T14:32:06+00:00"
     },
     {
       "title": "山西力争2030年电力外送通道能力达4562万千瓦",
@@ -371,6 +443,14 @@
       "published": "2026-12-30T14:00:17+00:00"
     },
     {
+      "title": "阿里巴巴及另外5只中国股票蓄势待涨",
+      "link": "https://www.tmtpost.com/8258665.html",
+      "summary": "2026年对中国市场来说并不是太好的一年。但仍然有不少便宜可捡。",
+      "source": "钛媒体",
+      "category": "产业科技",
+      "published": "2026-12-30T13:59:59+00:00"
+    },
+    {
       "title": "2026年北京国际陆港中欧班列开行量达到100列",
       "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757568.shtml",
       "summary": "中新网北京12月30日电 (记者 陈杭)30日，一列满载汽车零配件、高端装备、精密机械等货物的国际班列从北京国际陆港缓缓驶出，经二连浩特口岸出境前往白俄罗斯明斯克。这是北京国际陆港2026年开行的第100列国际班列，也是自运营以来累计开行的第131列。",
@@ -393,30 +473,6 @@
       "source": "中新网-财经",
       "category": "中文宏观",
       "published": "2026-12-30T13:57:17+00:00"
-    },
-    {
-      "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
-      "link": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
-      "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-30T13:48:53+00:00"
-    },
-    {
-      "title": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
-      "link": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
-      "summary": "Treasury yields moved higher Wednesday as investors awaited minutes from the Federal Reserve's December meeting.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-30T13:48:35+00:00"
-    },
-    {
-      "title": "一年内发动三次战争，美国强权底牌被看穿",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757549.shtml",
-      "summary": "“90英里，几分钟之遥。”",
-      "source": "中新网-财经",
-      "category": "中文宏观",
-      "published": "2026-12-30T13:37:10+00:00"
     },
     {
       "title": "盟升电子复牌跌5%：四川国资接盘，商誉压力待考",
@@ -539,14 +595,6 @@
       "published": "2026-12-30T10:18:27+00:00"
     },
     {
-      "title": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
-      "link": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
-      "summary": "A study finds most collectible price indexes lagged comparable portfolios. The researchers say the pleasure of ownership can help explain the gap.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-30T10:13:40+00:00"
-    },
-    {
       "title": "财经一线谈|肯下慢功夫的车企，才能跑得更远",
       "link": "https://www.tmtpost.com/8258246.html",
       "summary": "财经一线谈|肯下慢功夫的车企，才能跑得更远",
@@ -587,22 +635,6 @@
       "published": "2026-12-30T09:35:32+00:00"
     },
     {
-      "title": "全球芯片设计企业TOP10 ，风起云涌",
-      "link": "https://www.tmtpost.com/8256864.html",
-      "summary": "以AI为杠杆，撬动IC设计TOP10的增长版图。",
-      "source": "钛媒体",
-      "category": "产业科技",
-      "published": "2026-12-30T09:35:11+00:00"
-    },
-    {
-      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-      "summary": "Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-30T07:50:23+00:00"
-    },
-    {
       "title": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
       "link": "https://www.cnbc.com/2026/12/30/bitcoin-price-predictions-2027.html",
       "summary": "Many commentators saw bitcoin hitting new highs in 2026, but that did not materialize due to security concerns and macro factors weighing on the market.",
@@ -611,28 +643,12 @@
       "published": "2026-12-30T06:44:35+00:00"
     },
     {
-      "title": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
-      "link": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
-      "summary": "Chinese stocks are headed for their worst year since 2022 despite the country's emergence as a powerhouse in AI which has lifted tech-heavy Asian indexes.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-30T04:51:27+00:00"
-    },
-    {
       "title": "协同联动释放新动能 2025年京津冀区域协同发展指数稳步提升",
       "link": "https://www.stats.gov.cn/sj/zxfb/202612/t20261230_1966208.html",
       "summary": "京津冀协同发展统计监测办公室 2025年，京津冀三地深入贯彻习近平总书记对京津冀协同发展重要讲话精神，持续凝聚发展合力，协同成效显著提升。今年，京津冀协同发展统计监测办公室对京津冀区域协同发展指数评价指标体系进行了优化调整，并根据优化调整后的指标体系测算了2014—2025年京津冀区域协同发展指数。测算...",
       "source": "国家统计局-数据发布",
       "category": "宏观数据",
       "published": "2026-12-30T03:00:00+00:00"
-    },
-    {
-      "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-      "link": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-      "summary": "Incoming House Energy and Commerce Chair Frank Pallone, D-N.J., announced Tuesday that leading frontier AI CEOs would testify before his committee in February.",
-      "source": "CNBC 国际头条",
-      "category": "国际财经",
-      "published": "2026-12-29T21:53:43+00:00"
     },
     {
       "title": "Google says attacker stole code of Gemini AI models in cyber breach",
