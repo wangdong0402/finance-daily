@@ -9,6 +9,9 @@ NEWS_FILE = "data/news.json"
 REPORTS_FILE = "data/reports.json"
 SENTIMENT_FILE = "data/sentiment.json"
 MACRO_FILE = "data/macro.json"
+RATE_CHAIN_FILE = "data/rate_chain.json"
+# 利率传导页顶部的口径说明（季度项的报告期，季报披露后改这一处）
+RTM_QUARTER = "2026Q4"
 SENTIMENT_HISTORY_FILE = "data/sentiment_history.json"
 FUNDFLOW_FILE = "data/fundflow.json"
 ETF_FILE = "data/etf_share.json"
@@ -577,9 +580,329 @@ def build_dept_table_html(cfg):
     return f'<div class="sfx-wrap sfx-dept"><table>{head}<tbody>{"".join(body)}</tbody>{foot}</table></div>'
 
 
-def build_macro_html(macro_data):
+# ===== 利率传导链 / 收益率阶梯 =====
+# 数据来自 data/rate_chain.json（fetch_macro.py 每日子任务产出），缺文件时用 RTM_DEFAULT 兜底
+RTM_CSS = r"""
+<style>
+/* 页面顶部口径说明 */
+.rtm-upd { font-size: 12px; color: #98989d; line-height: 1.6; margin: -4px 0 14px; padding-left: 10px; border-left: 2px solid #d2d2d7; }
+.rtm-upd b { color: #6e6e73; font-weight: 600; }
+
+/* ══════ 利率传导链 · 样式（.rtm 前缀隔离，不会污染现有样式） ══════ */
+.rtm{
+  --i1:#1d1d1f; --i2:#6e6e73; --i3:#98989d;
+  --line:rgba(0,0,0,.14); --line2:rgba(0,0,0,.07);
+  --track:rgba(0,0,0,.05); --bg:#fff;
+  --ok:rgba(10,125,79,.85); --warn:rgba(154,107,0,.85); --bad:rgba(192,49,39,.85);
+}
+@media (prefers-color-scheme: dark){
+  .rtm{
+    --i1:#f5f5f7; --i2:#c7c7cc; --i3:#98989d;
+    --line:rgba(255,255,255,.18); --line2:rgba(255,255,255,.10);
+    --track:rgba(255,255,255,.07); --bg:#1c1c1e;
+    --ok:rgba(61,220,151,.9); --warn:rgba(240,178,62,.9); --bad:rgba(255,107,96,.9);
+  }
+}
+
+.rtm .rtm-note{font-size:10.5px;line-height:1.75;color:var(--i2);
+  border-left:2px solid var(--bad);padding:1px 0 1px 9px;margin:-6px 0 14px}
+.rtm .rtm-note b{color:var(--i1)}
+
+/* ---- 纵向链条 ---- */
+.rtm .rtm-flow{margin:0}
+.rtm .rtm-step{display:flex;gap:9px;align-items:flex-start;padding:6px 0}
+.rtm .rtm-dot{flex:none;width:9px;height:9px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--bg);margin:5px 0 0 7px}
+.rtm .rtm-b{flex:1;min-width:0}
+.rtm .rtm-h{display:flex;align-items:baseline;gap:6px}
+.rtm .lv{flex:none;width:64px;font-size:9.5px;letter-spacing:.06em;color:var(--i3)}
+.rtm .nm{font-size:12px;font-weight:600;color:var(--i1)}
+.rtm .val{margin-left:auto;font-size:16px;font-weight:700;color:var(--i1);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.rtm .val .u{font-size:9.5px;font-weight:500;color:var(--i3);margin-left:1px}
+.rtm .rtm-d{font-size:10px;line-height:1.6;color:var(--i3);margin-top:2px}
+.rtm .rtm-d b{color:var(--i2)}
+
+.rtm .rtm-gap{position:relative;padding-left:26px;height:24px;display:flex;
+  align-items:center;gap:7px;font-size:9.5px}
+.rtm .rtm-gap::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:1px;background:var(--line)}
+.rtm .rtm-gap.brk::before{background:repeating-linear-gradient(to bottom,var(--bad) 0 3px,transparent 3px 6px)}
+.rtm .rtm-gap .gt{color:var(--i3);font-weight:600;white-space:nowrap}
+
+.rtm .rtm-pill{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+.rtm .p-bad{color:var(--bad);background:rgba(192,49,39,.12)}
+.rtm .p-warn{color:var(--warn);background:rgba(154,107,0,.13)}
+.rtm .p-ok{color:var(--ok);background:rgba(10,125,79,.12)}
+.rtm .p-flat{color:var(--i2);background:var(--track)}
+
+/* ---- 三条路径 ---- */
+.rtm .rtm-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.rtm .rtm-tile{border:1px solid var(--line2);border-top:2px solid var(--tc);
+  border-radius:8px;padding:8px 9px 9px}
+.rtm .rtm-tile .t{display:flex;justify-content:space-between;align-items:baseline;gap:4px;
+  font-size:9.5px;color:var(--i3)}
+.rtm .rtm-tile .t b{color:var(--tc);font-weight:700;font-size:10px}
+.rtm .rtm-tile .v{font-size:15px;font-weight:700;color:var(--i1);margin:1px 0 3px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rtm .rtm-tile .v u{font-size:9px;font-weight:500;color:var(--i3);text-decoration:none;margin-left:1px}
+.rtm .rtm-tile .s{font-size:9.5px;line-height:1.55;color:var(--i2)}
+
+/* ---- 断点 ---- */
+.rtm .rtm-pts{display:flex;flex-direction:column;gap:7px;margin-top:12px;
+  padding-top:11px;border-top:1px solid var(--line2)}
+.rtm .rtm-pt{display:flex;gap:7px;font-size:10px;line-height:1.65;color:var(--i2)}
+.rtm .rtm-pt .n{flex:none;width:14px;height:14px;border-radius:3px;margin-top:1px;
+  background:var(--bad);color:#fff;font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.rtm .rtm-pt.w .n{background:var(--warn)}
+.rtm .rtm-pt b{color:var(--i1)}
+
+.rtm .rtm-foot{font-size:9px;line-height:1.7;color:var(--i3);margin-top:11px;
+  padding-top:9px;border-top:1px solid var(--line2)}
+
+/* ---- 收益率阶梯 ---- */
+.rtm .rtm-rows{margin:-4px 0 0}
+.rtm .rtm-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:10px}
+.rtm .rtm-row .lb{flex:none;width:124px;color:var(--i2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.rtm .rtm-row .tk{flex:1;height:11px;background:var(--track);border-radius:3px;overflow:hidden}
+.rtm .rtm-row .tk i{display:block;height:100%;border-radius:3px}
+.rtm .rtm-row .vv{flex:none;width:40px;text-align:right;font-weight:700;color:var(--i1);
+  font-variant-numeric:tabular-nums}
+.rtm .rtm-row.k .lb{color:var(--i1);font-weight:600}
+.rtm .rtm-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:9px;color:var(--i3)}
+.rtm .rtm-legend span{display:flex;align-items:center;gap:4px}
+.rtm .rtm-legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.rtm .rtm-lcap{font-size:10px;line-height:1.7;color:var(--i2);margin-top:10px;
+  padding-top:9px;border-top:1px solid var(--line2)}
+.rtm .rtm-lcap b{color:var(--i1)}
+
+@media (max-width:520px){
+  .rtm .rtm-tiles{grid-template-columns:1fr}
+  .rtm .rtm-row .lb{width:118px}
+  .rtm .lv{width:56px}
+}
+</style>
+"""
+
+
+RTM_DEFAULT = {
+    "y1": 1.0369, "y3": 1.1546, "y5": 1.2598, "y10": 1.5313, "y30": 1.9100,
+    "curve_date": "2026-12-29", "y10_low": 1.4908, "y10_low_date": "12-17",
+    "cd1y": 1.4000, "cd_date": "2026-12-29",
+    "lpr1": 3.00, "lpr5": 3.50, "lpr_date": "2026-12-21", "lpr_ytd_changed": False,
+    "fdr001": 1.2500, "fdr007": 1.3600, "repo_date": "2026-12-29",
+    "shibor_on": 1.2560, "shibor_date": "2026-12-29",
+    "omo": 1.25, "corridor": [1.00, 1.50], "reanchor": "2026-11-02",
+    "dep_demand": 0.05, "dep_y1": 0.95, "dep_y3": 1.25, "dep_y5": 1.30,
+    "dep_y3_mkt": 1.663, "dep_asof": "2025-05-20",
+    "wealth_scale": 35.37, "wealth_yoy": 10.08, "wealth_divins": 94.4,
+    "wealth_term": 74.7, "wealth_asof": "2026Q3",
+    "nim_industry": 1.41, "nim_bigbank": 1.31,
+}
+
+
+def _rf(v, nd=4):
+    """去掉末尾多余的 0，至少保留两位小数（1.25 → 1.25，3.5 → 3.50）"""
+    if v is None:
+        return "—"
+    s = f"{float(v):.{nd}f}".rstrip("0")
+    if s.endswith("."):
+        s += "00"
+    elif len(s.split(".")[1]) == 1:
+        s += "0"
+    return s
+
+
+def _bp(v):
+    if v is None:
+        return "—"
+    if abs(v) < 0.5:
+        return "≈0 bp"
+    return ("+" if v > 0 else "−") + f"{abs(v):.1f}".rstrip("0").rstrip(".") + " bp"
+
+
+def _bp1(v):
+    return "—" if v is None else f"{abs(v):.1f}".rstrip("0").rstrip(".")
+
+
+def build_rtm_html(rate_chain=None):
+    """把 data/rate_chain.json 渲染成「利率传导链」两张卡（纯 HTML+CSS，无 JS）"""
+    d = dict(RTM_DEFAULT)
+    if isinstance(rate_chain, dict):
+        d.update({k: v for k, v in (rate_chain.get("auto") or {}).items() if v is not None})
+        d.update({k: v for k, v in (rate_chain.get("manual") or {}).items() if v is not None})
+
+    D = d
+    omo = D["omo"]
+    s_money = (D["fdr001"] - omo) * 100
+    s_10y = (D["y10"] - D["fdr001"]) * 100
+    s_10yp = (D["y10"] - omo) * 100
+    s_lpr = (D["lpr5"] - D["y10"]) * 100
+    s_addon = (D["lpr1"] - omo) * 100
+    s_dep = (D["dep_y3"] - D["y10"]) * 100
+    s_cd = (D["dep_y1"] - D["cd1y"]) * 100
+    cover_bp = D["y10"] / 8.7 * 100          # 10Y 一年票息能覆盖的上行幅度（久期 8.7）
+    month = (D.get("curve_date") or "2026-12-29")[:7]
+    _vs_policy = "" if abs(s_10y - s_10yp) < 0.3 else f"；对政策利率 {_bp1(s_10yp)}bp"
+
+    def pill_class(v):
+        return "p-flat" if abs(v) < 0.5 else "p-bad"
+
+    if D.get("lpr_ytd_changed"):
+        _rng = D.get("lpr_ytd_range") or []
+        _lpr_tail = "年内已调整" + (f"（{_rf(_rng[0])}–{_rf(_rng[1])}%）" if len(_rng) == 2 else "")
+    else:
+        _lpr_tail = "全年逐月持平，<b>年内零调整</b>"
+
+    rows = [
+        ("活期存款", D["dep_demand"], "#9aa7b0", False),
+        ("1 年定存（大行）", D["dep_y1"], "#9aa7b0", False),
+        ("1Y 国债", D["y1"], "#c9a961", False),
+        ("3 年定存 = 政策利率", D["dep_y3"], "#9aa7b0", True),
+        ("5 年定存（大行）", D["dep_y5"], "#9aa7b0", False),
+        ("1Y AAA 存单", D["cd1y"], "#7d93a3", False),
+        ("10Y 国债", D["y10"], "#c9a961", True),
+        ("3 年定存（市场均值）", D["dep_y3_mkt"], "#9aa7b0", False),
+        ("30Y 国债", D["y30"], "#c9a961", False),
+        ("1Y LPR（借钱成本）", D["lpr1"], "#c98a80", False),
+        ("5Y 以上 LPR（借钱成本）", D["lpr5"], "#c98a80", True),
+    ]
+    rows = sorted(rows, key=lambda r: r[1])
+    vmax = max(r[1] for r in rows) or 1
+    rows_html = "".join(
+        f'<div class="rtm-row{" k" if key else ""}"><span class="lb">{lb}</span>'
+        f'<span class="tk"><i style="width:{v / vmax * 100:.2f}%;background:{c}"></i></span>'
+        f'<span class="vv">{_rf(v)}</span></div>'
+        for lb, v, c, key in rows
+    )
+
+    cards = f'''
+<div class="macro-card rtm">
+  <h3>利率传导链：钱走到哪一环停住了 <span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">{month} 截面</span></h3>
+
+  <div class="rtm-upd">日频读数每日自动更新；季度项（理财、净息差、存款挂牌）为 <b>{RTM_QUARTER}</b> 口径，待季报披露后补充</div>
+
+  <div class="rtm-note">
+    <b>短端保流动性，长端防风险。</b>央行四季度例会把“关注长期收益率的变化”改成“密切关注主要投资者的非理性交易行为”，同期 MLF 缩量、3M 买断式逆回购净投放——松，只松在前半段。（政策事件为人工记录，其余读数每日自动更新）
+  </div>
+
+  <div class="rtm-flow">
+
+    <div class="rtm-step">
+      <span class="rtm-dot"></span>
+      <div class="rtm-b">
+        <div class="rtm-h"><span class="lv">L1 · 源头</span><span class="nm">政策利率</span><span class="val">{_rf(omo)}<span class="u">%</span></span></div>
+        <div class="rtm-d">隔夜逆回购 · 走廊 {_rf(D["corridor"][0])}–{_rf(D["corridor"][1])}% · {D["reanchor"]} 由 7 天期换锚</div>
+      </div>
+    </div>
+
+    <div class="rtm-gap">
+      <span class="rtm-pill {pill_class(s_money)}">{_bp(s_money)}</span><span class="gt">贴地板</span>
+    </div>
+
+    <div class="rtm-step">
+      <span class="rtm-dot"></span>
+      <div class="rtm-b">
+        <div class="rtm-h"><span class="lv">L2 · 银行间</span><span class="nm">资金价格</span><span class="val">{_rf(D["fdr001"])}<span class="u">%</span></span></div>
+        <div class="rtm-d">FDR001（银银间回购定盘）{D["repo_date"]} ｜ FDR007 {_rf(D["fdr007"])} ｜ Shibor 隔夜 {_rf(D["shibor_on"])} ｜ 1Y AAA 存单 {_rf(D["cd1y"])}</div>
+      </div>
+    </div>
+
+    <div class="rtm-gap">
+      <span class="rtm-pill {pill_class(s_10y)}">{_bp(s_10y)}</span><span class="gt">期限溢价被榨干</span>
+    </div>
+
+    <div class="rtm-step">
+      <span class="rtm-dot" style="border-color:rgba(192,49,39,.55)"></span>
+      <div class="rtm-b">
+        <div class="rtm-h"><span class="lv">L3 · 定价锚</span><span class="nm">国债曲线 10Y</span><span class="val">{_rf(D["y10"])}<span class="u">%</span></span></div>
+        <div class="rtm-d">{D["curve_date"]} ｜ 1Y {_rf(D["y1"])} ｜ 30Y {_rf(D["y30"])} ｜ 近 30 日低点 {_rf(D["y10_low"])}（{D["y10_low_date"]}）</div>
+      </div>
+    </div>
+
+    <div class="rtm-gap brk">
+      <span class="rtm-pill p-bad">{_bp(s_lpr)}</span><span class="gt" style="color:rgba(192,49,39,.9)">✕ 未传导</span>
+    </div>
+
+    <div class="rtm-step">
+      <span class="rtm-dot" style="border-color:rgba(192,49,39,.55);border-style:dashed"></span>
+      <div class="rtm-b">
+        <div class="rtm-h"><span class="lv">L4 · 实体</span><span class="nm">贷款 LPR（5Y 以上）</span><span class="val">{_rf(D["lpr5"])}<span class="u">%</span></span></div>
+        <div class="rtm-d">1Y {_rf(D["lpr1"])}% ｜ {D["lpr_date"]} 报价 ｜ 5Y 以上{_lpr_tail}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rtm-tiles">
+    <div class="rtm-tile" style="--tc:rgba(192,49,39,.85)">
+      <div class="t"><b>① 实体融资</b><span>断点</span></div>
+      <div class="v">{_rf(D["lpr5"])}<u>%</u></div>
+      <div class="s">LPR 与 10Y 国债的缺口 {_bp1(s_lpr)}bp；加点 {_bp1(s_addon)}bp 把降息吃回去了</div>
+    </div>
+    <div class="rtm-tile" style="--tc:rgba(154,107,0,.85)">
+      <div class="t"><b>② 存款</b><span>倒挂</span></div>
+      <div class="v">{_rf(D["dep_y3"])}<u>%</u></div>
+      <div class="s">大行 3 年挂牌恰等于政策利率，比 10Y 国债还低 {_bp1(s_dep)}bp</div>
+    </div>
+    <div class="rtm-tile" style="--tc:rgba(10,125,79,.75)">
+      <div class="t"><b>③ 类存款</b><span>承接</span></div>
+      <div class="v">{_rf(D["wealth_scale"], 2)}<u>万亿</u></div>
+      <div class="s">理财 +{_rf(D["wealth_yoy"], 1)}%、分红险保费 +{_rf(D["wealth_divins"], 1)}%，钱在低风险容器里搬家</div>
+    </div>
+  </div>
+
+  <div class="rtm-pts">
+    <div class="rtm-pt">
+      <span class="n">1</span>
+      <div><b>期限溢价只剩 {_bp1(s_10y)}bp</b>（换锚前经验区间 70–150bp{_vs_policy}）。长端价格里不含保险费：10Y 一年票息 {_rf(D["y10"])}% 只能覆盖约 {cover_bp:.0f}bp 上行，而 2027 预期区间 1.50–1.75%——向上十几 bp、向下二三十 bp，<b>赔率是反的</b>。</div>
+    </div>
+    <div class="rtm-pt">
+      <span class="n">2</span>
+      <div><b>LPR 加点 {_bp1(s_addon)}bp</b>（1Y {_rf(D["lpr1"])} − 政策利率 {_rf(omo)}）。LPR 改革以来这个加点长期在 95bp 附近，现在走阔一倍——<b>降息被加点吃了回去</b>，名义宽松 ≠ 实际宽松。</div>
+    </div>
+    <div class="rtm-pt w">
+      <span class="n">3</span>
+      <div><b>负债成本倒挂</b>：3 年定存 {_rf(D["dep_y3"])}% 低于 10Y 国债 {_rf(D["y10"])}%，银行净息差已到 {_rf(D["nim_industry"], 2)}%（大行 {_rf(D["nim_bigbank"], 2)}%）。<b>低利率先向金融体系收税</b>，储户在为息差买单，而 62.9% 的居民仍倾向“更多储蓄”。</div>
+    </div>
+  </div>
+
+  <div class="rtm-foot">
+    政策利率 {D["reanchor"]} 起 ｜ 资金面 {D["repo_date"]} ｜ 曲线 {D["curve_date"]} ｜ LPR {D["lpr_date"]} ｜ 存款挂牌 {D["dep_asof"]} 起 ｜ 理财 {D["wealth_asof"]}。利率读数每日自动抓取（中债 / 交易中心 / 东财），存款挂牌、理财、净息差、政策事件为人工维护；截面拼接，各环日期不同属正常。
+  </div>
+</div>
+
+
+<div class="macro-card rtm">
+  <h3>收益率阶梯：钱能拿到的，和钱要付的 <span style="font-size:12px; font-weight:normal; color:#98989d; float:right;">{month} · %</span></h3>
+
+  <div class="rtm-rows">
+    {rows_html}
+  </div>
+
+  <div class="rtm-legend">
+    <span><i style="background:#9aa7b0"></i>存款</span>
+    <span><i style="background:#7d93a3"></i>银行存单</span>
+    <span><i style="background:#c9a961"></i>国债</span>
+    <span><i style="background:#c98a80"></i>贷款</span>
+  </div>
+
+  <div class="rtm-lcap">
+    最高的那根（{_rf(vmax)}%）是别人借钱的成本，你拿不到；最低的几根（{_rf(D["dep_demand"])}%–{_rf(D["dep_y3_mkt"])}%）才是你的钱能挣到的。中间约 {_bp1(s_lpr)}bp 的空白，就是“宽货币到宽信用”一直没跨过去的地方，也是资产荒的全部来源。<br>
+    再看 1 年定存 {_rf(D["dep_y1"])}% 与 1Y 存单 {_rf(D["cd1y"])}%：<b>银行向储户借钱，比向同业借钱还便宜 {_bp1(s_cd)}bp</b>——负债端已经压到极限了。
+  </div>
+</div>
+'''
+    return cards + RTM_CSS
+
+
+
+def build_macro_html(macro_data, rate_chain=None):
     charts = macro_data.get("charts", {})
     categories = {
+        "利率": "📉 利率传导",
         "货币": "💵 货币与信用",
         "物价": "📈 物价与通胀",
         "居民": "🏠 居民与消费",
@@ -602,6 +925,11 @@ def build_macro_html(macro_data):
         display = "block" if first_content else "none"
         first_content = False
         
+        # 「📉 利率传导」是独立子页，整页就是一张静态模块（无 Chart.js）
+        if cat_id == "利率":
+            cat_contents += f'<div id="subtab-{cat_id}" class="sub-tab-content" style="display: {display};">{build_rtm_html(rate_chain)}</div>'
+            continue
+
         cat_charts = [v for k, v in charts.items() if v["category"] == cat_id]
         if cat_id == "货币":
             desired_order = ["货币供应量", "新增人民币贷款", "社融", "社会融资规模", "存款余额", "存贷款余额", "存贷比", "LPR"]
@@ -1229,6 +1557,7 @@ def main():
     fundflow_data = load_json(FUNDFLOW_FILE, {})
     etf_data = load_json(ETF_FILE, {})
     macro_data = load_json(MACRO_FILE, {"charts": {}})
+    rate_chain = load_json(RATE_CHAIN_FILE, {})
 
     news_items = news_data.get("items", [])
     news_updated = html.escape(format_relative_time(news_data.get("updated", "")))
@@ -1239,7 +1568,7 @@ def main():
     report_filter_html = build_report_filter(reports_data)
     sentiment_cards_html = build_sentiment_html(sentiment_data, sentiment_history, fundflow_data,
                                                 build_etf_payload(etf_data))
-    macro_cards_html = build_macro_html(macro_data)
+    macro_cards_html = build_macro_html(macro_data, rate_chain)
 
     macro_json_str = json.dumps(macro_data.get("charts", {}), ensure_ascii=False)
 

@@ -573,6 +573,134 @@ def build_dept_items(sf_items, credit_items):
     return out
 
 
+# ============================================================
+# 利率传导链（独立文件 data/rate_chain.json，不写进 macro.json）
+# 自动：中债国债曲线 / LPR / 银银间回购定盘 FDR / Shibor 隔夜
+# 手工：政策利率、存款挂牌、理财、净息差、政策事件
+# ============================================================
+import datetime as _dt
+
+RATE_CHAIN_FILE = "data/rate_chain.json"
+
+# 手工维护项（半年内基本不变；变了改这里）
+RC_MANUAL = {
+    "omo": 1.25,                # 政策利率：隔夜逆回购中标利率（2026-11-02 由 7 天期换锚）
+    "corridor": [1.00, 1.50],   # 利率走廊
+    "reanchor": "2026-11-02",
+    "dep_demand": 0.05,         # 活期挂牌
+    "dep_y1": 0.95,             # 1 年定存挂牌（大行）
+    "dep_y3": 1.25,             # 3 年定存挂牌（大行）
+    "dep_y5": 1.30,             # 5 年定存挂牌（大行）
+    "dep_y3_mkt": 1.663,        # 3 年期市场均值（2026-11）
+    "dep_asof": "2025-05-20",
+    "wealth_scale": 35.37,      # 理财存续（万亿，2026Q3）
+    "wealth_yoy": 10.08,
+    "wealth_divins": 94.4,      # 分红险原保费同比
+    "wealth_term": 74.7,        # 居民定期存款占比
+    "wealth_asof": "2026Q3",
+    "nim_industry": 1.41,
+    "nim_bigbank": 1.31,
+}
+
+
+def rc_num(x):
+    try:
+        v = float(x)
+        return None if pd.isna(v) else round(v, 4)
+    except Exception:
+        return None
+
+
+def rc_curve():
+    """中债收益率曲线：国债 1/3/5/10/30 年 + 商业银行普通债 AAA 1 年（存单近似）"""
+    end = _dt.date.today()
+    start = end - _dt.timedelta(days=45)
+    df = ak.bond_china_yield(start_date=start.strftime("%Y%m%d"), end_date=end.strftime("%Y%m%d"))
+    df["日期"] = pd.to_datetime(df["日期"])
+    out = {}
+
+    gov = df[df["曲线名称"].astype(str).str.contains("国债")].sort_values("日期")
+    if not gov.empty:
+        last = gov.iloc[-1]
+        out.update({
+            "y1": rc_num(last.get("1年")), "y3": rc_num(last.get("3年")), "y5": rc_num(last.get("5年")),
+            "y10": rc_num(last.get("10年")), "y30": rc_num(last.get("30年")),
+            "curve_date": last["日期"].strftime("%Y-%m-%d"),
+        })
+        y10_hist = pd.to_numeric(gov["10年"], errors="coerce").dropna()
+        if len(y10_hist):
+            out["y10_low"] = round(float(y10_hist.tail(30).min()), 4)
+            out["y10_low_date"] = gov.loc[y10_hist.tail(30).idxmin(), "日期"].strftime("%m-%d")
+
+    bank = df[df["曲线名称"].astype(str).str.contains("商业银行普通债")]
+    if not bank.empty:
+        out["cd1y"] = rc_num(bank.sort_values("日期").iloc[-1].get("1年"))
+        out["cd_date"] = bank.sort_values("日期").iloc[-1]["日期"].strftime("%Y-%m-%d")
+    return out
+
+
+def rc_lpr():
+    df = ak.interest_rate_lpr_em()
+    df["日期"] = pd.to_datetime(df["日期"])
+    df = df.sort_values("日期")
+    last = df.iloc[-1]
+    # 判断 5Y LPR 今年以来是否变过
+    ytd = df[df["日期"] >= pd.Timestamp(_dt.date.today().year.__str__() + "-01-01")]
+    changed = bool(ytd["5年期以上LPR"].nunique() > 1) if not ytd.empty else False
+    return {
+        "lpr1": rc_num(last["1年期LPR"]), "lpr5": rc_num(last["5年期以上LPR"]),
+        "lpr_date": last["日期"].strftime("%Y-%m-%d"),
+        "lpr_ytd_changed": changed,
+        "lpr_ytd_range": [float(ytd["5年期以上LPR"].min()), float(ytd["5年期以上LPR"].max())] if not ytd.empty else None,
+    }
+
+
+def rc_repo():
+    """银银间回购定盘利率 FDR001 / FDR007（DR 系列的官方定盘口径）"""
+    df = ak.interest_rate_repo_query_cm(symbol="银银间回购定盘利率")
+    df["date"] = pd.to_datetime(df["date"])
+    last = df.sort_values("date").iloc[-1]
+    return {"fdr001": rc_num(last["FDR001"]), "fdr007": rc_num(last["FDR007"]),
+            "repo_date": last["date"].strftime("%Y-%m-%d")}
+
+
+def rc_shibor_on():
+    df = ak.interest_rate_interbank_em(market="上海银行同业拆借市场", symbol="Shibor人民币", indicator="隔夜")
+    df["报告日"] = pd.to_datetime(df["报告日"])
+    last = df.sort_values("报告日").iloc[-1]
+    return {"shibor_on": rc_num(last["利率"]), "shibor_date": last["报告日"].strftime("%Y-%m-%d")}
+
+
+def fetch_rate_chain():
+    old = {}
+    if os.path.exists(RATE_CHAIN_FILE):
+        try:
+            old = json.load(open(RATE_CHAIN_FILE, encoding="utf-8"))
+        except Exception:
+            old = {}
+
+    auto = dict(old.get("auto") or {})
+    fails = []
+    for name, fn in (("国债曲线", rc_curve), ("LPR", rc_lpr), ("回购定盘", rc_repo), ("Shibor", rc_shibor_on)):
+        try:
+            got = fn()
+            auto.update({k: v for k, v in got.items() if v is not None})
+            print(f"  [OK] {name}: {got}")
+        except Exception as e:
+            fails.append(f"{name}: {type(e).__name__} {str(e)[:80]}")
+            print(f"  [失败] {name}: {e}（沿用上次读数）")
+
+    payload = {
+        "updated": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "auto": auto,
+        "manual": RC_MANUAL,
+        "failed": fails,
+    }
+    os.makedirs("data", exist_ok=True)
+    json.dump(payload, open(RATE_CHAIN_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"利率传导链数据完成 → {RATE_CHAIN_FILE}（失败 {len(fails)} 项）")
+
+
 def main():
     old_charts = {}
     if os.path.exists("data/macro.json"):
@@ -1406,6 +1534,12 @@ def main():
     with open("data/macro.json", "w", encoding="utf-8") as f:
         json.dump(macro_data, f, ensure_ascii=False, indent=2)
     print(f"宏观数据完成，共 {len(new_charts)} 个图表（含兜底恢复）。")
+
+    # 利率传导链（写 data/rate_chain.json，供「📉 利率传导」子页使用）
+    try:
+        fetch_rate_chain()
+    except Exception as e:
+        print(f"[警告] 利率传导链抓取失败，页面沿用上次读数：{e}")
 
 if __name__ == "__main__":
     main()
