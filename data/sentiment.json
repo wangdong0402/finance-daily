@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01 04:16",
-  "session": "closed",
+  "updated": "2027-01-01 15:06",
+  "session": "close",
   "periods": {
     "20d": {
       "inflow": [
@@ -323,16 +323,21 @@
   },
   "today": {
     "date": "2027-01-01",
-    "session": "closed",
-    "up": 4432.0,
-    "down": 683.0,
-    "flat": 104.0,
-    "suspend": 7.0,
-    "zt_all": 80.0,
-    "dt_all": 30.0,
-    "zt_real": 72.0,
-    "dt_real": 12.0,
-    "activity": "84.81%",
-    "source_note": "涨跌家数取自乐咕（含北交所）；涨停/跌停/炸板取自东财池子（不含北交所）"
+    "session": "close",
+    "up": null,
+    "down": null,
+    "flat": null,
+    "suspend": null,
+    "zt_all": null,
+    "dt_all": null,
+    "zt_real": null,
+    "dt_real": null,
+    "activity": null,
+    "source_note": "涨跌家数取自乐咕（含北交所）；涨停/跌停/炸板取自东财池子（不含北交所）",
+    "zt": 77,
+    "dt": 16,
+    "zb": 18,
+    "zb_rate": 18.9,
+    "streak": 3
   }
 }
